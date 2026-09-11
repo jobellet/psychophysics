@@ -78,6 +78,7 @@ class PartialReportTrial {
 
     const letterPositions = [];
     let gridElement = null;
+    let gridCells = [];
     let cueOnsetTime = null;
     let timedOut = false;
     let responseTimeoutHandle = null;
@@ -116,6 +117,7 @@ class PartialReportTrial {
       grid.style.setProperty('--rows', GRID_ROWS);
       grid.style.setProperty('--cols', GRID_COLS);
 
+      const cells = [];
       for (let r = 0; r < GRID_ROWS; r++) {
         for (let c = 0; c < GRID_COLS; c++) {
           const letter = showLetters
@@ -128,17 +130,18 @@ class PartialReportTrial {
             cell.firstChild.classList.add('letter-mask');
           }
           grid.appendChild(cell);
+          cells.push(cell);
         }
       }
+      gridCells = cells;
 
       return grid;
     }
 
     function recordLetterPositions() {
       if (!gridElement) return;
-      const cells = gridElement.querySelectorAll('.letter-cell');
       letterPositions.length = 0;
-      cells.forEach(cell => {
+      gridCells.forEach(cell => {
         const rect = cell.getBoundingClientRect();
         letterPositions.push({
           row: Number(cell.dataset.row),
@@ -165,7 +168,7 @@ class PartialReportTrial {
 
     function hideStimulus() {
       if (!gridElement) return;
-      gridElement.querySelectorAll('.letter-cell').forEach(cell => {
+      gridCells.forEach(cell => {
         cell.innerHTML = '';
       });
 
@@ -183,7 +186,7 @@ class PartialReportTrial {
 
     function clearMask() {
       if (gridElement) {
-        gridElement.querySelectorAll('.letter-cell').forEach(cell => {
+        gridCells.forEach(cell => {
           cell.innerHTML = '';
         });
       }
@@ -202,10 +205,9 @@ class PartialReportTrial {
         stimulusArea.appendChild(gridElement);
       }
 
-      const cells = gridElement.querySelectorAll('.letter-cell');
       cuedPositions.forEach(({ row, col }) => {
         const index = row * GRID_COLS + col;
-        const cell = cells[index];
+        const cell = gridCells[index];
         if (!cell) return;
         const cue = document.createElement('div');
         cue.className = 'cue-square';
