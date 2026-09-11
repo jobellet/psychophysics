@@ -78,6 +78,8 @@ class PartialReportTrial {
 
     const letterPositions = [];
     let gridElement = null;
+    let cachedGridElementForPositions = null;
+    let cachedCellsForPositions = null;
     let cueOnsetTime = null;
     let timedOut = false;
     let responseTimeoutHandle = null;
@@ -136,7 +138,11 @@ class PartialReportTrial {
 
     function recordLetterPositions() {
       if (!gridElement) return;
-      const cells = gridElement.querySelectorAll('.letter-cell');
+      if (gridElement !== cachedGridElementForPositions) {
+        cachedGridElementForPositions = gridElement;
+        cachedCellsForPositions = gridElement.querySelectorAll('.letter-cell');
+      }
+      const cells = cachedCellsForPositions;
       letterPositions.length = 0;
       cells.forEach(cell => {
         const rect = cell.getBoundingClientRect();
