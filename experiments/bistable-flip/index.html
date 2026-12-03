@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Turn it upright</title>
     <link rel="stylesheet" href="https://unpkg.com/jspsych@8.0.0/css/jspsych.css" />
     <style>
@@ -23,6 +23,19 @@
       .bf-btn:active { background: #dbeafe; }
       .bf-hint { color: #6b7280; font-size: 14px; margin-top: 6px; }
       .bf-small { font-size: 14px; color: #4b5563; }
+
+      /* ---- phones / tablets: fixed thumb buttons, no zoom/scroll/selection ---- */
+      body { -webkit-tap-highlight-color: transparent; }
+      .bf-go { font-size: 20px; padding: 12px 34px; border-radius: 12px; border: 2px solid #1f2937; background: #f3f4f6; cursor: pointer; touch-action: manipulation; }
+      body.bf-mobile { overflow: hidden; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+      body.bf-mobile .jspsych-content { max-width: 100vw; }
+      body.bf-mobile #bf-buttons { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; gap: 10px;
+                                   padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); background: #fff; z-index: 10; }
+      body.bf-mobile .bf-btn { flex: 1 1 0; min-width: 0; height: 22vh; min-height: 84px; font-size: 22px; font-weight: 700; border-radius: 16px; }
+      body.bf-mobile .bf-hint { display: none; }
+      body.bf-landscape #bf-buttons { top: 0; bottom: 0; padding: 8px calc(8px + env(safe-area-inset-right)) 8px calc(8px + env(safe-area-inset-left));
+                                      justify-content: space-between; background: transparent; pointer-events: none; }
+      body.bf-landscape .bf-btn { pointer-events: auto; flex: none; width: 21vw; height: calc(100vh - 16px); }
       .bf-status-ok { color: #15803d; } .bf-status-warn { color: #b45309; }
     </style>
   </head>

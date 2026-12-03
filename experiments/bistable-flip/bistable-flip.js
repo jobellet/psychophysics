@@ -129,6 +129,23 @@
     return { seed: e.seed, type, file: e[type], mirrored, correct };
   }
 
+  // ------------------------------------------------------------------ layout
+  // Phones/tablets (coarse pointer or narrow screen): the two turn buttons are fixed at the bottom
+  // (side by side, thumb-sized). Phones held in landscape: one button on each side of the picture.
+  // Desktop: buttons under the picture, keys <- / ->.
+  function computeLayout() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const mobile = window.matchMedia("(pointer: coarse), (max-width: 700px)").matches;
+    const landscape = mobile && w > h && h < 520;
+    let side;
+    if (!mobile) side = Math.min(560, w - 16);
+    else if (landscape) side = Math.min(w * 0.56, h - 48);
+    else side = Math.min(560, w - 8, h * 0.74 - 56);
+    side = Math.max(160, Math.floor(side));
+    const img = Math.floor(Math.min(CONFIG.imageCssPx, side));
+    return { mobile, landscape, side, img, hudW: landscape ? side : Math.min(560, w - 16) };
+  }
+
   // ------------------------------------------------------------------ trial plugin
   class BistableFlipPlugin {
     constructor(jsPsych) { this.jsPsych = jsPsych; }
@@ -141,17 +158,20 @@
       const trialInBlock = st.trialInBlock;
       const trialGlobal = st.trialGlobal;
 
+      const L = computeLayout();
+      document.body.classList.toggle("bf-mobile", L.mobile);
+      document.body.classList.toggle("bf-landscape", L.landscape);
       const remaining = st.practice ? Infinity : st.blockMs - (performance.now() - st.blockStart);
       const deadline = Math.max(150, Math.min(CONFIG.maxTrialMs > 0 ? CONFIG.maxTrialMs : Infinity, remaining));
       const hudLeft = st.practice ? `Training: ${st.streak}/${CONFIG.trainStreak} correct in a row` : `Score: <span id="bf-score">${st.score}</span>`;
 
       display_element.innerHTML = `
-        <div id="bf-hud"><span>${hudLeft}</span><span id="bf-time"></span></div>
-        <div id="bf-timebar"><div id="bf-timefill"></div></div>
-        <div id="bf-stage">
+        <div id="bf-hud" style="width:${L.hudW}px"><span>${hudLeft}</span><span id="bf-time"></span></div>
+        <div id="bf-timebar" style="width:${L.hudW}px"><div id="bf-timefill"></div></div>
+        <div id="bf-stage" style="width:${L.side}px;height:${L.side}px">
           <div id="bf-flash"></div>
           <div id="bf-rot" style="transform: translate(-50%, -50%) rotate(0deg);">
-            <img id="bf-img" src="stimuli/${stim.file}" width="${CONFIG.imageCssPx}" height="${CONFIG.imageCssPx}"
+            <img id="bf-img" src="stimuli/${stim.file}" width="${L.img}" height="${L.img}"
                  style="${stim.mirrored ? "transform: scaleX(-1);" : ""}" alt="">
           </div>
         </div>
@@ -159,7 +179,7 @@
           <button class="bf-btn" data-side="left">&#x27F2; Turn left</button>
           <button class="bf-btn" data-side="right">Turn right &#x27F3;</button>
         </div>
-        <div class="bf-hint">&larr; / &rarr; keys, or tap the buttons</div>`;
+        <div class="bf-hint">&larr; / &rarr; keys, or click the buttons</div>`;
 
       const img = display_element.querySelector("#bf-img");
       const rot = display_element.querySelector("#bf-rot");
@@ -227,7 +247,10 @@
             block_score: st.blockScore,
             onset_epoch_ms: onsetEpoch,
             block_elapsed_ms: st.practice ? null : Math.round(onsetEpoch - st.blockStartEpoch),
-            image_css_px: CONFIG.imageCssPx,
+            image_css_px: L.img,
+            mobile_layout: L.mobile,
+            landscape_layout: L.landscape,
+            max_touch_points: navigator.maxTouchPoints,
             viewport_w: window.innerWidth,
             viewport_h: window.innerHeight,
             dpr: window.devicePixelRatio,
@@ -264,7 +287,10 @@
         const onBtn = (e) => { e.preventDefault(); respond(e.currentTarget.dataset.side, "pointer", e.timeStamp); };
 
         document.addEventListener("keydown", onKey, true);
-        display_element.querySelectorAll(".bf-btn").forEach((b) => b.addEventListener("pointerdown", onBtn));
+        display_element.querySelectorAll(".bf-btn").forEach((b) => {
+          b.addEventListener("pointerdown", onBtn);
+          b.addEventListener("contextmenu", (ev) => ev.preventDefault()); // no long-press menu on phones
+        });
 
         const start = () => {
           // two animation frames: t0 is taken after the stimulus has been painted
@@ -322,8 +348,13 @@
   }
 
   // --------------------------------------------------------------- timeline
+  // Scroll/zoom lock is only needed while the task runs; text screens must stay scrollable on small phones.
+  const unlockPage = () => document.body.classList.remove("bf-mobile", "bf-landscape");
+  // "Continue" button: dispatches a space keydown so keyboard users and touch users share one path.
+  const GO = `<p><button class="bf-go" onclick="(document.querySelector('.jspsych-display-element')||document).dispatchEvent(new KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true}))">Continue</button></p>`;
   const kb = (html, extra = {}) => ({
-    type: jsPsychHtmlKeyboardResponse, stimulus: html, choices: [" "], ...extra,
+    type: jsPsychHtmlKeyboardResponse, stimulus: html + GO, choices: [" "], ...extra,
+    on_start: (t) => { unlockPage(); if (extra.on_start) extra.on_start(t); },
   });
 
   function blockTimeline(blockIdx, practice) {
@@ -333,7 +364,7 @@
       STATE.blockIdx = blockIdx; STATE.practice = practice; STATE.trialInBlock = 0; STATE.blockScore = 0; STATE.streak = 0;
     };
     return [
-      kb(`<h2>${label}</h2><p>${length}</p><p>Press <b>space</b> to start.</p>`, { on_start: begin }),
+      kb(`<h2>${label}</h2><p>${length}</p><p>Press <b>space</b> or tap Continue to start.</p>`, { on_start: begin }),
       {
         type: jsPsychHtmlKeyboardResponse, stimulus: "<h1>Get ready</h1>", choices: "NO_KEYS", trial_duration: 1200,
         on_finish: () => { STATE.blockStart = performance.now(); STATE.blockStartEpoch = Date.now(); },
@@ -354,15 +385,15 @@
                 done();
               }),
             },
-            kb("<h2>Training done</h2><p>Now the real task begins. Press <b>space</b> to continue.</p>"),
+            kb("<h2>Training done</h2><p>Now the real task begins. Press <b>space</b> or tap Continue.</p>"),
           ]
         : [
             { type: jsPsychCallFunction, async: true, func: (done) => saveProgress().then(() => done()) },
             {
-              type: jsPsychHtmlKeyboardResponse, choices: [" "],
+              type: jsPsychHtmlKeyboardResponse, choices: [" "], on_start: unlockPage,
               stimulus: () => `<h2>${label} finished</h2><p>Block score: <b>${STATE.blockScore}</b> &nbsp; Total: <b>${STATE.score}</b></p>
                 <p class="bf-small">Data saving: ${STATE.saveStatus}</p>
-                <p>${blockIdx < CONFIG.nBlocks ? "Take a short break. Press <b>space</b> for the next block." : "Press <b>space</b> to finish."}</p>`,
+                <p>${blockIdx < CONFIG.nBlocks ? "Take a short break, then press <b>space</b> or tap Continue for the next block." : "Press <b>space</b> or tap Continue to finish."}</p>` + GO,
             },
           ]),
     ];
@@ -388,7 +419,7 @@
         <p><b>&larr;</b> (or the <b>Turn left</b> button) turns the picture 45&deg; to the left,<br>
            <b>&rarr;</b> (or the <b>Turn right</b> button) turns it 45&deg; to the right.</p>
         <p>You collect points: try to get as many as possible.</p>
-        <p>First comes a short training. Press <b>space</b> to begin.</p>`),
+        <p>First comes a short training.</p>`),
       ...blockTimeline(0, true),
     ];
     for (let b = 1; b <= CONFIG.nBlocks; b++) timeline.push(...blockTimeline(b, false));
@@ -401,7 +432,7 @@
       });
     }
     timeline.push({
-      type: jsPsychHtmlButtonResponse, choices: ["Close"],
+      type: jsPsychHtmlButtonResponse, choices: ["Close"], on_start: unlockPage,
       stimulus: () => `<h2>Thank you!</h2><p>Your final score: <b>${STATE.score}</b></p>
         <p class="${/^(ok|sent)/.test(STATE.saveStatus) ? "bf-status-ok" : "bf-status-warn"}">Data saving: ${STATE.saveStatus}</p>
         <p class="bf-small">If saving failed, please ${downloadLink()} and send it to the experimenter.</p>`,
@@ -411,6 +442,6 @@
     jsPsych.run(timeline);
   }
 
-  window.__bistableFlip = { nextStimulus, STATE, CONFIG, BistableFlipPlugin, mulberry32 }; // test hook
+  window.__bistableFlip = { computeLayout, nextStimulus, STATE, CONFIG, BistableFlipPlugin, mulberry32 }; // test hook
   main();
 })();
