@@ -1,16 +1,17 @@
 /*
- * Turn it upright — speeded orientation task with bistable (duck/rabbit) images.
+ * Turn it upright — speeded orientation task with bistable images (stimulus sets: duck_rabbit, vehicle_animal, ...;
+ * choose with ?set=<name>, files in stimuli/<name>.json and stimuli/<name>/).
  *
  * Every image is shown tilted by 45 degrees. The participant turns it 45 degrees
  * to the left (counter-clockwise: <- key or "Turn left" button) or to the right
  * (clockwise: -> key or "Turn right" button) to make it upright, as fast as possible.
  *
  *   control images (single animal)  correct turn  +1 point, wrong turn  -1 point
- *   bistable images (duck + rabbit) any turn      +1 point (shown exactly like controls)
+ *   bistable images (percept A + percept B) any turn  +1 point (shown exactly like controls)
  *
  * Geometry (verified against the generator's upright images):
- *   bistable / control_a (duck)    : 45 deg CLOCKWISE turn  -> duck upright
- *   bistable / control_b (rabbit)  : 45 deg COUNTER-CLOCKWISE turn -> rabbit upright
+ *   bistable / control_a (percept A, e.g. duck / vehicle)  : 45 deg CLOCKWISE turn         -> A upright
+ *   bistable / control_b (percept B, e.g. rabbit / animal) : 45 deg COUNTER-CLOCKWISE turn -> B upright
  * Mirroring an image left-right swaps these sides (a vertical flip would leave the
  * animal upside down, so it cannot be used to balance the sides). Mirroring is
  * balanced by shuffled bags, so duck/rabbit and left/right are equally frequent.
@@ -35,6 +36,7 @@
     holdMs: 100,                                // image stays 100 ms after the tilt, then disappears
     itiMs: 0,                                   // next image follows immediately
     trialFeedback: params.get("feedback") !== "0", // +1 / -1 flash after each image
+    stimSet: (params.get("set") || "duck_rabbit").replace(/[^A-Za-z0-9_-]/g, ""), // stimuli/<set>.json + stimuli/<set>/*.png
     imageCssPx: num("img_px", 364),            // native stimulus size is 364 px
 
     // ---- where the data go (see README.md) ----
@@ -76,6 +78,7 @@
   // ------------------------------------------------------------------- state
   const STATE = {
     stimuli: [],
+    set: { name: "", percept_a: "A", percept_b: "B" }, // labels of the two percepts (from stimuli/<set>.json)
     bags: {},
     pools: {},
     lastSeed: null,
@@ -171,7 +174,7 @@
         <div id="bf-stage" style="width:${L.side}px;height:${L.side}px">
           <div id="bf-flash"></div>
           <div id="bf-rot" style="transform: translate(-50%, -50%) rotate(0deg);">
-            <img id="bf-img" src="stimuli/${stim.file}" width="${L.img}" height="${L.img}"
+            <img id="bf-img" src="stimuli/${CONFIG.stimSet}/${stim.file}" width="${L.img}" height="${L.img}"
                  style="${stim.mirrored ? "transform: scaleX(-1);" : ""}" alt="">
           </div>
         </div>
@@ -214,13 +217,14 @@
             if (stim.type === "bistable") points = 1;
             else { correct = resp.side === stim.correct; points = correct ? 1 : -1; }
           }
-          let percept = null;
+          // Percept A is upright after a 45 deg clockwise (right) turn, percept B after a counter-clockwise (left)
+          // turn; mirroring the image swaps the sides.
+          let perceptCode = null;
           if (stim.type === "bistable" && !timedOut) {
-            // un-mirrored: right/clockwise turn -> duck, left/counter-clockwise -> rabbit; mirroring swaps
-            const duckSide = stim.mirrored ? "left" : "right";
-            percept = resp.side === duckSide ? "duck" : "rabbit";
+            const sideA = stim.mirrored ? "left" : "right";
+            perceptCode = resp.side === sideA ? "A" : "B";
           }
-          if (stim.type !== "bistable" && !timedOut) percept = stim.type === "control_a" ? "duck" : "rabbit"; // what the image is
+          const perceptLabel = perceptCode === "A" ? st.set.percept_a : perceptCode === "B" ? st.set.percept_b : null;
           if (!st.practice) { st.score += points; st.blockScore += points; }
           else st.streak = correct === true ? st.streak + 1 : 0; // timeout or wrong turn resets the streak
 
@@ -231,7 +235,8 @@
             trial_in_block: trialInBlock,
             trial_global: trialGlobal,
             seed: stim.seed,
-            stim_type: stim.type,            // bistable | control_a (duck) | control_b (rabbit)
+            stim_set: CONFIG.stimSet,
+            stim_type: stim.type,            // bistable | control_a (percept A) | control_b (percept B)
             stim_file: stim.file,
             mirrored: stim.mirrored,         // image flipped left-right
             correct_response: stim.correct,  // left | right | null (bistable)
@@ -241,7 +246,8 @@
             timed_out: timedOut,
             timeout_reason: timedOut ? resp.reason : null,
             correct: correct,                // controls only
-            percept_chosen: stim.type === "bistable" ? percept : null, // bistable: duck | rabbit
+            percept_chosen: perceptLabel,    // bistable only: label of the percept made upright (e.g. duck | rabbit, vehicle | animal)
+            percept_chosen_code: perceptCode, // bistable only: A (clockwise-turn percept) | B (counter-clockwise)
             points: points,
             score_total: st.score,
             block_score: st.blockScore,
@@ -414,16 +420,27 @@
   }
 
   async function main() {
-    STATE.stimuli = await (await fetch("stimuli.json")).json();
+    let setJson;
+    try {
+      const resp = await fetch(`stimuli/${CONFIG.stimSet}.json`);
+      if (!resp.ok) throw new Error(resp.status);
+      setJson = await resp.json();
+    } catch (e) {
+      document.body.innerHTML = `<p style="padding:2em">Unknown stimulus set "${CONFIG.stimSet}".</p>`;
+      return;
+    }
+    STATE.stimuli = setJson.items;
+    STATE.set = { name: setJson.name, percept_a: setJson.percept_a, percept_b: setJson.percept_b };
     const images = [];
-    STATE.stimuli.forEach((s) => images.push(`stimuli/${s.bistable}`, `stimuli/${s.control_a}`, `stimuli/${s.control_b}`));
+    STATE.stimuli.forEach((s) => images.push(`stimuli/${CONFIG.stimSet}/${s.bistable}`, `stimuli/${CONFIG.stimSet}/${s.control_a}`, `stimuli/${CONFIG.stimSet}/${s.control_b}`));
 
     const timeline = [
       { type: jsPsychPreload, images, message: "<p>Loading images…</p>" },
       {
         type: jsPsychCallFunction, func: () => {},
         data: {
-          event: "session_info", session_seed: sessionSeed, start_iso: startIso, filename,
+          event: "session_info", stim_set: CONFIG.stimSet, percept_a: STATE.set.percept_a, percept_b: STATE.set.percept_b,
+          session_seed: sessionSeed, start_iso: startIso, filename,
           user_agent: navigator.userAgent, screen_w: screen.width, screen_h: screen.height,
           config_json: JSON.stringify({ ...CONFIG, appsScriptToken: undefined }),
         },

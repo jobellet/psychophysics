@@ -1,0 +1,609 @@
+{
+ "name": "duck_rabbit",
+ "percept_a": "duck",
+ "percept_b": "rabbit",
+ "prompt_a": "a black and white drawing of a duck on a white background",
+ "prompt_b": "a black and white drawing of a rabbit on a white background",
+ "items": [
+  {
+   "seed": 1,
+   "bistable": "s0001_bistable.png",
+   "control_a": "s0001_control_a.png",
+   "control_b": "s0001_control_b.png"
+  },
+  {
+   "seed": 15,
+   "bistable": "s0015_bistable.png",
+   "control_a": "s0015_control_a.png",
+   "control_b": "s0015_control_b.png"
+  },
+  {
+   "seed": 19,
+   "bistable": "s0019_bistable.png",
+   "control_a": "s0019_control_a.png",
+   "control_b": "s0019_control_b.png"
+  },
+  {
+   "seed": 26,
+   "bistable": "s0026_bistable.png",
+   "control_a": "s0026_control_a.png",
+   "control_b": "s0026_control_b.png"
+  },
+  {
+   "seed": 52,
+   "bistable": "s0052_bistable.png",
+   "control_a": "s0052_control_a.png",
+   "control_b": "s0052_control_b.png"
+  },
+  {
+   "seed": 70,
+   "bistable": "s0070_bistable.png",
+   "control_a": "s0070_control_a.png",
+   "control_b": "s0070_control_b.png"
+  },
+  {
+   "seed": 93,
+   "bistable": "s0093_bistable.png",
+   "control_a": "s0093_control_a.png",
+   "control_b": "s0093_control_b.png"
+  },
+  {
+   "seed": 111,
+   "bistable": "s0111_bistable.png",
+   "control_a": "s0111_control_a.png",
+   "control_b": "s0111_control_b.png"
+  },
+  {
+   "seed": 114,
+   "bistable": "s0114_bistable.png",
+   "control_a": "s0114_control_a.png",
+   "control_b": "s0114_control_b.png"
+  },
+  {
+   "seed": 131,
+   "bistable": "s0131_bistable.png",
+   "control_a": "s0131_control_a.png",
+   "control_b": "s0131_control_b.png"
+  },
+  {
+   "seed": 151,
+   "bistable": "s0151_bistable.png",
+   "control_a": "s0151_control_a.png",
+   "control_b": "s0151_control_b.png"
+  },
+  {
+   "seed": 155,
+   "bistable": "s0155_bistable.png",
+   "control_a": "s0155_control_a.png",
+   "control_b": "s0155_control_b.png"
+  },
+  {
+   "seed": 176,
+   "bistable": "s0176_bistable.png",
+   "control_a": "s0176_control_a.png",
+   "control_b": "s0176_control_b.png"
+  },
+  {
+   "seed": 177,
+   "bistable": "s0177_bistable.png",
+   "control_a": "s0177_control_a.png",
+   "control_b": "s0177_control_b.png"
+  },
+  {
+   "seed": 187,
+   "bistable": "s0187_bistable.png",
+   "control_a": "s0187_control_a.png",
+   "control_b": "s0187_control_b.png"
+  },
+  {
+   "seed": 200,
+   "bistable": "s0200_bistable.png",
+   "control_a": "s0200_control_a.png",
+   "control_b": "s0200_control_b.png"
+  },
+  {
+   "seed": 207,
+   "bistable": "s0207_bistable.png",
+   "control_a": "s0207_control_a.png",
+   "control_b": "s0207_control_b.png"
+  },
+  {
+   "seed": 218,
+   "bistable": "s0218_bistable.png",
+   "control_a": "s0218_control_a.png",
+   "control_b": "s0218_control_b.png"
+  },
+  {
+   "seed": 229,
+   "bistable": "s0229_bistable.png",
+   "control_a": "s0229_control_a.png",
+   "control_b": "s0229_control_b.png"
+  },
+  {
+   "seed": 244,
+   "bistable": "s0244_bistable.png",
+   "control_a": "s0244_control_a.png",
+   "control_b": "s0244_control_b.png"
+  },
+  {
+   "seed": 250,
+   "bistable": "s0250_bistable.png",
+   "control_a": "s0250_control_a.png",
+   "control_b": "s0250_control_b.png"
+  },
+  {
+   "seed": 251,
+   "bistable": "s0251_bistable.png",
+   "control_a": "s0251_control_a.png",
+   "control_b": "s0251_control_b.png"
+  },
+  {
+   "seed": 256,
+   "bistable": "s0256_bistable.png",
+   "control_a": "s0256_control_a.png",
+   "control_b": "s0256_control_b.png"
+  },
+  {
+   "seed": 263,
+   "bistable": "s0263_bistable.png",
+   "control_a": "s0263_control_a.png",
+   "control_b": "s0263_control_b.png"
+  },
+  {
+   "seed": 270,
+   "bistable": "s0270_bistable.png",
+   "control_a": "s0270_control_a.png",
+   "control_b": "s0270_control_b.png"
+  },
+  {
+   "seed": 299,
+   "bistable": "s0299_bistable.png",
+   "control_a": "s0299_control_a.png",
+   "control_b": "s0299_control_b.png"
+  },
+  {
+   "seed": 302,
+   "bistable": "s0302_bistable.png",
+   "control_a": "s0302_control_a.png",
+   "control_b": "s0302_control_b.png"
+  },
+  {
+   "seed": 313,
+   "bistable": "s0313_bistable.png",
+   "control_a": "s0313_control_a.png",
+   "control_b": "s0313_control_b.png"
+  },
+  {
+   "seed": 324,
+   "bistable": "s0324_bistable.png",
+   "control_a": "s0324_control_a.png",
+   "control_b": "s0324_control_b.png"
+  },
+  {
+   "seed": 345,
+   "bistable": "s0345_bistable.png",
+   "control_a": "s0345_control_a.png",
+   "control_b": "s0345_control_b.png"
+  },
+  {
+   "seed": 352,
+   "bistable": "s0352_bistable.png",
+   "control_a": "s0352_control_a.png",
+   "control_b": "s0352_control_b.png"
+  },
+  {
+   "seed": 362,
+   "bistable": "s0362_bistable.png",
+   "control_a": "s0362_control_a.png",
+   "control_b": "s0362_control_b.png"
+  },
+  {
+   "seed": 363,
+   "bistable": "s0363_bistable.png",
+   "control_a": "s0363_control_a.png",
+   "control_b": "s0363_control_b.png"
+  },
+  {
+   "seed": 369,
+   "bistable": "s0369_bistable.png",
+   "control_a": "s0369_control_a.png",
+   "control_b": "s0369_control_b.png"
+  },
+  {
+   "seed": 390,
+   "bistable": "s0390_bistable.png",
+   "control_a": "s0390_control_a.png",
+   "control_b": "s0390_control_b.png"
+  },
+  {
+   "seed": 394,
+   "bistable": "s0394_bistable.png",
+   "control_a": "s0394_control_a.png",
+   "control_b": "s0394_control_b.png"
+  },
+  {
+   "seed": 413,
+   "bistable": "s0413_bistable.png",
+   "control_a": "s0413_control_a.png",
+   "control_b": "s0413_control_b.png"
+  },
+  {
+   "seed": 430,
+   "bistable": "s0430_bistable.png",
+   "control_a": "s0430_control_a.png",
+   "control_b": "s0430_control_b.png"
+  },
+  {
+   "seed": 451,
+   "bistable": "s0451_bistable.png",
+   "control_a": "s0451_control_a.png",
+   "control_b": "s0451_control_b.png"
+  },
+  {
+   "seed": 457,
+   "bistable": "s0457_bistable.png",
+   "control_a": "s0457_control_a.png",
+   "control_b": "s0457_control_b.png"
+  },
+  {
+   "seed": 458,
+   "bistable": "s0458_bistable.png",
+   "control_a": "s0458_control_a.png",
+   "control_b": "s0458_control_b.png"
+  },
+  {
+   "seed": 470,
+   "bistable": "s0470_bistable.png",
+   "control_a": "s0470_control_a.png",
+   "control_b": "s0470_control_b.png"
+  },
+  {
+   "seed": 480,
+   "bistable": "s0480_bistable.png",
+   "control_a": "s0480_control_a.png",
+   "control_b": "s0480_control_b.png"
+  },
+  {
+   "seed": 482,
+   "bistable": "s0482_bistable.png",
+   "control_a": "s0482_control_a.png",
+   "control_b": "s0482_control_b.png"
+  },
+  {
+   "seed": 491,
+   "bistable": "s0491_bistable.png",
+   "control_a": "s0491_control_a.png",
+   "control_b": "s0491_control_b.png"
+  },
+  {
+   "seed": 500,
+   "bistable": "s0500_bistable.png",
+   "control_a": "s0500_control_a.png",
+   "control_b": "s0500_control_b.png"
+  },
+  {
+   "seed": 519,
+   "bistable": "s0519_bistable.png",
+   "control_a": "s0519_control_a.png",
+   "control_b": "s0519_control_b.png"
+  },
+  {
+   "seed": 523,
+   "bistable": "s0523_bistable.png",
+   "control_a": "s0523_control_a.png",
+   "control_b": "s0523_control_b.png"
+  },
+  {
+   "seed": 532,
+   "bistable": "s0532_bistable.png",
+   "control_a": "s0532_control_a.png",
+   "control_b": "s0532_control_b.png"
+  },
+  {
+   "seed": 536,
+   "bistable": "s0536_bistable.png",
+   "control_a": "s0536_control_a.png",
+   "control_b": "s0536_control_b.png"
+  },
+  {
+   "seed": 542,
+   "bistable": "s0542_bistable.png",
+   "control_a": "s0542_control_a.png",
+   "control_b": "s0542_control_b.png"
+  },
+  {
+   "seed": 551,
+   "bistable": "s0551_bistable.png",
+   "control_a": "s0551_control_a.png",
+   "control_b": "s0551_control_b.png"
+  },
+  {
+   "seed": 568,
+   "bistable": "s0568_bistable.png",
+   "control_a": "s0568_control_a.png",
+   "control_b": "s0568_control_b.png"
+  },
+  {
+   "seed": 573,
+   "bistable": "s0573_bistable.png",
+   "control_a": "s0573_control_a.png",
+   "control_b": "s0573_control_b.png"
+  },
+  {
+   "seed": 578,
+   "bistable": "s0578_bistable.png",
+   "control_a": "s0578_control_a.png",
+   "control_b": "s0578_control_b.png"
+  },
+  {
+   "seed": 590,
+   "bistable": "s0590_bistable.png",
+   "control_a": "s0590_control_a.png",
+   "control_b": "s0590_control_b.png"
+  },
+  {
+   "seed": 608,
+   "bistable": "s0608_bistable.png",
+   "control_a": "s0608_control_a.png",
+   "control_b": "s0608_control_b.png"
+  },
+  {
+   "seed": 626,
+   "bistable": "s0626_bistable.png",
+   "control_a": "s0626_control_a.png",
+   "control_b": "s0626_control_b.png"
+  },
+  {
+   "seed": 645,
+   "bistable": "s0645_bistable.png",
+   "control_a": "s0645_control_a.png",
+   "control_b": "s0645_control_b.png"
+  },
+  {
+   "seed": 651,
+   "bistable": "s0651_bistable.png",
+   "control_a": "s0651_control_a.png",
+   "control_b": "s0651_control_b.png"
+  },
+  {
+   "seed": 653,
+   "bistable": "s0653_bistable.png",
+   "control_a": "s0653_control_a.png",
+   "control_b": "s0653_control_b.png"
+  },
+  {
+   "seed": 666,
+   "bistable": "s0666_bistable.png",
+   "control_a": "s0666_control_a.png",
+   "control_b": "s0666_control_b.png"
+  },
+  {
+   "seed": 670,
+   "bistable": "s0670_bistable.png",
+   "control_a": "s0670_control_a.png",
+   "control_b": "s0670_control_b.png"
+  },
+  {
+   "seed": 674,
+   "bistable": "s0674_bistable.png",
+   "control_a": "s0674_control_a.png",
+   "control_b": "s0674_control_b.png"
+  },
+  {
+   "seed": 687,
+   "bistable": "s0687_bistable.png",
+   "control_a": "s0687_control_a.png",
+   "control_b": "s0687_control_b.png"
+  },
+  {
+   "seed": 699,
+   "bistable": "s0699_bistable.png",
+   "control_a": "s0699_control_a.png",
+   "control_b": "s0699_control_b.png"
+  },
+  {
+   "seed": 707,
+   "bistable": "s0707_bistable.png",
+   "control_a": "s0707_control_a.png",
+   "control_b": "s0707_control_b.png"
+  },
+  {
+   "seed": 710,
+   "bistable": "s0710_bistable.png",
+   "control_a": "s0710_control_a.png",
+   "control_b": "s0710_control_b.png"
+  },
+  {
+   "seed": 718,
+   "bistable": "s0718_bistable.png",
+   "control_a": "s0718_control_a.png",
+   "control_b": "s0718_control_b.png"
+  },
+  {
+   "seed": 736,
+   "bistable": "s0736_bistable.png",
+   "control_a": "s0736_control_a.png",
+   "control_b": "s0736_control_b.png"
+  },
+  {
+   "seed": 743,
+   "bistable": "s0743_bistable.png",
+   "control_a": "s0743_control_a.png",
+   "control_b": "s0743_control_b.png"
+  },
+  {
+   "seed": 762,
+   "bistable": "s0762_bistable.png",
+   "control_a": "s0762_control_a.png",
+   "control_b": "s0762_control_b.png"
+  },
+  {
+   "seed": 763,
+   "bistable": "s0763_bistable.png",
+   "control_a": "s0763_control_a.png",
+   "control_b": "s0763_control_b.png"
+  },
+  {
+   "seed": 768,
+   "bistable": "s0768_bistable.png",
+   "control_a": "s0768_control_a.png",
+   "control_b": "s0768_control_b.png"
+  },
+  {
+   "seed": 774,
+   "bistable": "s0774_bistable.png",
+   "control_a": "s0774_control_a.png",
+   "control_b": "s0774_control_b.png"
+  },
+  {
+   "seed": 804,
+   "bistable": "s0804_bistable.png",
+   "control_a": "s0804_control_a.png",
+   "control_b": "s0804_control_b.png"
+  },
+  {
+   "seed": 817,
+   "bistable": "s0817_bistable.png",
+   "control_a": "s0817_control_a.png",
+   "control_b": "s0817_control_b.png"
+  },
+  {
+   "seed": 820,
+   "bistable": "s0820_bistable.png",
+   "control_a": "s0820_control_a.png",
+   "control_b": "s0820_control_b.png"
+  },
+  {
+   "seed": 831,
+   "bistable": "s0831_bistable.png",
+   "control_a": "s0831_control_a.png",
+   "control_b": "s0831_control_b.png"
+  },
+  {
+   "seed": 832,
+   "bistable": "s0832_bistable.png",
+   "control_a": "s0832_control_a.png",
+   "control_b": "s0832_control_b.png"
+  },
+  {
+   "seed": 840,
+   "bistable": "s0840_bistable.png",
+   "control_a": "s0840_control_a.png",
+   "control_b": "s0840_control_b.png"
+  },
+  {
+   "seed": 843,
+   "bistable": "s0843_bistable.png",
+   "control_a": "s0843_control_a.png",
+   "control_b": "s0843_control_b.png"
+  },
+  {
+   "seed": 844,
+   "bistable": "s0844_bistable.png",
+   "control_a": "s0844_control_a.png",
+   "control_b": "s0844_control_b.png"
+  },
+  {
+   "seed": 847,
+   "bistable": "s0847_bistable.png",
+   "control_a": "s0847_control_a.png",
+   "control_b": "s0847_control_b.png"
+  },
+  {
+   "seed": 854,
+   "bistable": "s0854_bistable.png",
+   "control_a": "s0854_control_a.png",
+   "control_b": "s0854_control_b.png"
+  },
+  {
+   "seed": 868,
+   "bistable": "s0868_bistable.png",
+   "control_a": "s0868_control_a.png",
+   "control_b": "s0868_control_b.png"
+  },
+  {
+   "seed": 882,
+   "bistable": "s0882_bistable.png",
+   "control_a": "s0882_control_a.png",
+   "control_b": "s0882_control_b.png"
+  },
+  {
+   "seed": 902,
+   "bistable": "s0902_bistable.png",
+   "control_a": "s0902_control_a.png",
+   "control_b": "s0902_control_b.png"
+  },
+  {
+   "seed": 927,
+   "bistable": "s0927_bistable.png",
+   "control_a": "s0927_control_a.png",
+   "control_b": "s0927_control_b.png"
+  },
+  {
+   "seed": 929,
+   "bistable": "s0929_bistable.png",
+   "control_a": "s0929_control_a.png",
+   "control_b": "s0929_control_b.png"
+  },
+  {
+   "seed": 930,
+   "bistable": "s0930_bistable.png",
+   "control_a": "s0930_control_a.png",
+   "control_b": "s0930_control_b.png"
+  },
+  {
+   "seed": 939,
+   "bistable": "s0939_bistable.png",
+   "control_a": "s0939_control_a.png",
+   "control_b": "s0939_control_b.png"
+  },
+  {
+   "seed": 946,
+   "bistable": "s0946_bistable.png",
+   "control_a": "s0946_control_a.png",
+   "control_b": "s0946_control_b.png"
+  },
+  {
+   "seed": 955,
+   "bistable": "s0955_bistable.png",
+   "control_a": "s0955_control_a.png",
+   "control_b": "s0955_control_b.png"
+  },
+  {
+   "seed": 963,
+   "bistable": "s0963_bistable.png",
+   "control_a": "s0963_control_a.png",
+   "control_b": "s0963_control_b.png"
+  },
+  {
+   "seed": 964,
+   "bistable": "s0964_bistable.png",
+   "control_a": "s0964_control_a.png",
+   "control_b": "s0964_control_b.png"
+  },
+  {
+   "seed": 973,
+   "bistable": "s0973_bistable.png",
+   "control_a": "s0973_control_a.png",
+   "control_b": "s0973_control_b.png"
+  },
+  {
+   "seed": 983,
+   "bistable": "s0983_bistable.png",
+   "control_a": "s0983_control_a.png",
+   "control_b": "s0983_control_b.png"
+  },
+  {
+   "seed": 985,
+   "bistable": "s0985_bistable.png",
+   "control_a": "s0985_control_a.png",
+   "control_b": "s0985_control_b.png"
+  },
+  {
+   "seed": 998,
+   "bistable": "s0998_bistable.png",
+   "control_a": "s0998_control_a.png",
+   "control_b": "s0998_control_b.png"
+  }
+ ]
+}
