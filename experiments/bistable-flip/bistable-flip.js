@@ -6,7 +6,7 @@
  * (clockwise: -> key or "Turn right" button) to make it upright, as fast as possible.
  *
  *   control images (single animal)  correct turn  +1 point, wrong turn  -1 point
- *   bistable images (duck + rabbit) any turn      +1 point
+ *   bistable images (duck + rabbit) any turn      +1 point (shown exactly like controls)
  *
  * Geometry (verified against the generator's upright images):
  *   bistable / control_a (duck)    : 45 deg CLOCKWISE turn  -> duck upright
@@ -15,7 +15,7 @@
  * animal upside down, so it cannot be used to balance the sides). Mirroring is
  * balanced by shuffled bags, so duck/rabbit and left/right are equally frequent.
  *
- * Everything is logged per image: see README.md for the column list.
+ * Training = controls only until N consecutive correct turns; bistable images then score +1 like any other image. Everything is logged per image: see README.md for the column list.
  */
 (function () {
   "use strict";
@@ -27,12 +27,13 @@
   const CONFIG = {
     nBlocks: num("blocks", 3),
     blockSeconds: num("block_s", 90),          // duration of each scored block
-    practiceTrials: num("practice", 8),        // unscored practice images
+    trainStreak: num("train_streak", 10),      // training: control images only, until this many correct in a row
+    maxTrainingTrials: num("max_train", 100),  // safety stop if the participant never reaches the streak
     pBistable: num("p_bistable", 0.5),         // proportion of bistable images
     maxTrialMs: num("max_trial_ms", 3000),     // no response by then = timeout (0 points)
-    rotateMs: 200,                              // turn animation
-    holdMs: 150,                                // image stays after turning
-    itiMs: 350,                                 // blank between images
+    rotateMs: 0,                                // the tilt is instantaneous
+    holdMs: 100,                                // image stays 100 ms after the tilt, then disappears
+    itiMs: 0,                                   // next image follows immediately
     trialFeedback: params.get("feedback") !== "0", // +1 / -1 flash after each image
     imageCssPx: num("img_px", 364),            // native stimulus size is 364 px
 
@@ -82,6 +83,7 @@
     practice: true,
     blockStart: 0,
     blockMs: CONFIG.blockSeconds * 1000,
+    streak: 0,         // consecutive correct turns in training
     blockScore: 0,
     score: 0,
     trialInBlock: 0,
@@ -109,8 +111,8 @@
     return e;
   }
 
-  function nextStimulus() {
-    const isBistable = rng() < CONFIG.pBistable;
+  function nextStimulus(controlsOnly) {
+    const isBistable = !controlsOnly && rng() < CONFIG.pBistable;
     if (isBistable) {
       const mirrored = fromBag("bistable", [true, false]);
       const e = nextEntry("bistable");
@@ -133,7 +135,7 @@
 
     trial(display_element) {
       const st = STATE;
-      const stim = nextStimulus();
+      const stim = nextStimulus(st.practice); // training: controls only
       st.trialInBlock += 1;
       st.trialGlobal += 1;
       const trialInBlock = st.trialInBlock;
@@ -141,7 +143,7 @@
 
       const remaining = st.practice ? Infinity : st.blockMs - (performance.now() - st.blockStart);
       const deadline = Math.max(150, Math.min(CONFIG.maxTrialMs > 0 ? CONFIG.maxTrialMs : Infinity, remaining));
-      const hudLeft = st.practice ? `Practice ${trialInBlock}/${CONFIG.practiceTrials}` : `Score: <span id="bf-score">${st.score}</span>`;
+      const hudLeft = st.practice ? `Training: ${st.streak}/${CONFIG.trainStreak} correct in a row` : `Score: <span id="bf-score">${st.score}</span>`;
 
       display_element.innerHTML = `
         <div id="bf-hud"><span>${hudLeft}</span><span id="bf-time"></span></div>
@@ -200,6 +202,7 @@
           }
           if (stim.type !== "bistable" && !timedOut) percept = stim.type === "control_a" ? "duck" : "rabbit"; // what the image is
           if (!st.practice) { st.score += points; st.blockScore += points; }
+          else st.streak = correct === true ? st.streak + 1 : 0; // timeout or wrong turn resets the streak
 
           const data = {
             event: "flip_trial",
@@ -231,11 +234,12 @@
           };
 
           if (!timedOut) {
-            rot.style.transition = `transform ${CONFIG.rotateMs}ms ease-out`;
+            rot.style.transition = CONFIG.rotateMs > 0 ? `transform ${CONFIG.rotateMs}ms ease-out` : "none";
             rot.style.transform = `translate(-50%, -50%) rotate(${resp.side === "right" ? 45 : -45}deg)`;
           }
           if (CONFIG.trialFeedback) {
-            flash.textContent = timedOut ? "Too slow" : points > 0 ? "+" + points : String(points);
+            flash.textContent = timedOut ? "Too slow" : st.practice ? (correct ? "Correct" : "Wrong")
+              : points > 0 ? "+" + points : String(points);
             flash.className = timedOut || points < 0 ? "neg" : "pos";
             const sc = display_element.querySelector("#bf-score");
             if (sc) sc.textContent = st.score;
@@ -243,7 +247,7 @@
           setTimeout(() => {
             display_element.querySelector("#bf-stage").innerHTML = "";
             setTimeout(() => resolve(data), CONFIG.itiMs);
-          }, timedOut ? CONFIG.holdMs : CONFIG.rotateMs + CONFIG.holdMs);
+          }, CONFIG.rotateMs + CONFIG.holdMs); // tilt, 100 ms later the image disappears, next trial follows
         };
 
         const respond = (side, source, ts) => {
@@ -323,10 +327,10 @@
   });
 
   function blockTimeline(blockIdx, practice) {
-    const label = practice ? "Practice" : `Block ${blockIdx} of ${CONFIG.nBlocks}`;
-    const length = practice ? `${CONFIG.practiceTrials} images (not scored)` : `${CONFIG.blockSeconds} seconds`;
+    const label = practice ? "Training" : `Block ${blockIdx} of ${CONFIG.nBlocks}`;
+    const length = practice ? `until you get ${CONFIG.trainStreak} in a row right` : `${CONFIG.blockSeconds} seconds`;
     const begin = () => {
-      STATE.blockIdx = blockIdx; STATE.practice = practice; STATE.trialInBlock = 0; STATE.blockScore = 0;
+      STATE.blockIdx = blockIdx; STATE.practice = practice; STATE.trialInBlock = 0; STATE.blockScore = 0; STATE.streak = 0;
     };
     return [
       kb(`<h2>${label}</h2><p>${length}</p><p>Press <b>space</b> to start.</p>`, { on_start: begin }),
@@ -337,11 +341,21 @@
       {
         timeline: [{ type: BistableFlipPlugin }],
         loop_function: () =>
-          practice ? STATE.trialInBlock < CONFIG.practiceTrials
+          practice ? STATE.streak < CONFIG.trainStreak && STATE.trialInBlock < CONFIG.maxTrainingTrials
                    : performance.now() - STATE.blockStart < STATE.blockMs,
       },
       ...(practice
-        ? [kb("<h2>Practice done</h2><p>Now the scored blocks begin. Press <b>space</b> to continue.</p>")]
+        ? [
+            { // never reached the streak: save what we have and stop (no scored blocks)
+              type: jsPsychCallFunction, async: true,
+              func: (done) => saveProgress().then(() => {
+                if (STATE.streak < CONFIG.trainStreak)
+                  jsPsych.abortExperiment("<p>Training was not completed. Thank you for taking part.</p>");
+                done();
+              }),
+            },
+            kb("<h2>Training done</h2><p>Now the real task begins. Press <b>space</b> to continue.</p>"),
+          ]
         : [
             { type: jsPsychCallFunction, async: true, func: (done) => saveProgress().then(() => done()) },
             {
@@ -370,13 +384,11 @@
         },
       },
       kb(`<h2>Turn it upright</h2>
-        <p>Each picture is tilted by 45&deg;. Turn it <b>upright</b> as fast as you can:</p>
-        <p><b>&larr;</b> (or <b>Turn left</b> button) turns it 45&deg; to the left,<br>
-           <b>&rarr;</b> (or <b>Turn right</b> button) turns it 45&deg; to the right.</p>
-        <p>Turning an image the right way earns <b>+1</b> point, turning it the wrong way costs <b>&minus;1</b>.
-           Some pictures can be read in two ways: for those, any turn that makes them look upright earns +1.</p>
-        <p>Try to collect as many points as possible. Images disappear if you take too long.</p>
-        <p>Press <b>space</b> to begin with a short practice.</p>`),
+        <p>Each picture is tilted. Put it <b>upright</b> as fast as you can:</p>
+        <p><b>&larr;</b> (or the <b>Turn left</b> button) turns the picture 45&deg; to the left,<br>
+           <b>&rarr;</b> (or the <b>Turn right</b> button) turns it 45&deg; to the right.</p>
+        <p>You collect points: try to get as many as possible.</p>
+        <p>First comes a short training. Press <b>space</b> to begin.</p>`),
       ...blockTimeline(0, true),
     ];
     for (let b = 1; b <= CONFIG.nBlocks; b++) timeline.push(...blockTimeline(b, false));

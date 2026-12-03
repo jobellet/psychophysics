@@ -13,18 +13,25 @@ Stimuli: 100 seeds × (bistable, control_a, control_b), 364 px, from
 `bistable_image_generator` (`outputs/duck_rabbit_256_1000`, `stimuli.csv`). `stimuli.json` lists the files.
 
 ## Design
-* Practice (8 images, unscored) + 3 timed blocks of 90 s; images time out after 3 s (0 points).
+* **Training** (controls only, no bistable images): "Correct"/"Wrong" feedback, repeated until the participant gets
+  **10 correct turns in a row** (`?train_streak=10`; a wrong turn or timeout resets the streak; safety stop after
+  `?max_train=100` images: data are saved and the experiment ends). Then 3 timed scored blocks of 90 s with bistable
+  images mixed in (50 %). The instructions only say to put the picture upright and collect points; ambiguous images
+  are never mentioned.
+* **Bistable images are treated exactly like the others**: same screen, same buttons, the score simply goes up (+1)
+  whatever the participant chooses; controls give +1/−1. The image tilts the instant a button is pressed, disappears
+  100 ms later, and the next image follows immediately. Images time out after 3 s (0 points).
 * **Balancing.** Every image is mirrored left-right with probability exactly ½ (shuffled bags), which swaps
   the side that gives the duck (or rabbit) and the correct side of controls. A *vertical* flip cannot be used for this:
   it would show the animal upside down after the turn. Controls: the 4 combinations
   {duck, rabbit} × {mirrored, not} are drawn from one bag, so correct side is exactly 50/50.
-  50 % of trials are bistable. The same seed never appears twice in a row.
-* Everything is configurable by URL: `?blocks=3&block_s=90&practice=8&p_bistable=0.5&max_trial_ms=3000&feedback=0`.
-  `feedback=0` hides the per-image ±1 flash (it reveals which images are bistable: they never give −1).
-  Participant id: `?PROLIFIC_PID=...` (or `?pid=`), otherwise random.
+  The same seed never appears twice in a row.
+* URL options: `?blocks=3&block_s=90&train_streak=10&max_train=100&p_bistable=0.5&max_trial_ms=3000&feedback=0`.
+  Note that the per-image ±1 flash (default on) tells participants that bistable images never lose points;
+  `feedback=0` removes it. Participant id: `?PROLIFIC_PID=...` (or `?pid=`), otherwise random.
 
 ## Data (one row per image, `event == "flip_trial"`; plus one `session_info` row)
-`subject_id, session_seed, block (0 = practice), practice, trial_in_block, trial_global, seed, stim_type
+`subject_id, session_seed, block (0 = training), practice (= training), trial_in_block, trial_global, seed, stim_type
 (bistable|control_a|control_b), stim_file, mirrored, correct_response, response (left|right|null), response_source
 (key|pointer), rt_ms, timed_out, timeout_reason, correct (controls), percept_chosen (bistable: duck|rabbit),
 points, score_total, block_score, onset_epoch_ms, block_elapsed_ms, image_css_px, viewport_w/h, dpr`.
