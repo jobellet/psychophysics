@@ -30,6 +30,14 @@ Stimuli: 100 seeds × (bistable, control_a, control_b), 364 px, from
   Note that the per-image ±1 flash (default on) tells participants that bistable images never lose points;
   `feedback=0` removes it. Participant id: `?PROLIFIC_PID=...` (or `?pid=`), otherwise random.
 
+## Smartphone / tablet
+On touch devices (or screens narrower than 700 px) the two big **Turn left / Turn right** buttons are fixed at the
+bottom of the screen, side by side (landscape phones: one button on each side of the picture). The picture is scaled
+to fit, pinch-zoom, scrolling and text selection are disabled during the task, and every "press space" screen has a
+**Continue** button. Buttons respond on `pointerdown` (no 300 ms tap delay). Layout flags and the actual image size are
+logged (`mobile_layout, landscape_layout, image_css_px, max_touch_points`). Best used in portrait; add the page to the
+home screen / use full-screen mode to hide the browser bars. Not yet tried on a real phone.
+
 ## Data (one row per image, `event == "flip_trial"`; plus one `session_info` row)
 `subject_id, session_seed, block (0 = training), practice (= training), trial_in_block, trial_global, seed, stim_type
 (bistable|control_a|control_b), stim_file, mirrored, correct_response, response (left|right|null), response_source
