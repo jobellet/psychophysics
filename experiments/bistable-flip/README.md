@@ -16,7 +16,7 @@ Stimuli: 100 seeds × (bistable, control_a, control_b), 364 px, from
 * **Training** (controls only, no bistable images): "Correct"/"Wrong" feedback, repeated until the participant gets
   **10 correct turns in a row** (`?train_streak=10`; a wrong turn or timeout resets the streak; safety stop after
   `?max_train=100` images: data are saved and the experiment ends). Then 3 timed scored blocks of 90 s with bistable
-  images mixed in (50 %). The instructions only say to put the picture upright and collect points; ambiguous images
+  images mixed in (75 % of trials, `?p_bistable=0.75`: more bistable→bistable pairs for serial-dependence analyses). The instructions only say to put the picture upright and collect points; ambiguous images
   are never mentioned.
 * **Bistable images are treated exactly like the others**: same screen, same buttons, the score simply goes up (+1)
   whatever the participant chooses; controls give +1/−1. The image tilts the instant a button is pressed, disappears
@@ -26,7 +26,7 @@ Stimuli: 100 seeds × (bistable, control_a, control_b), 364 px, from
   it would show the animal upside down after the turn. Controls: the 4 combinations
   {duck, rabbit} × {mirrored, not} are drawn from one bag, so correct side is exactly 50/50.
   The same seed never appears twice in a row.
-* URL options: `?blocks=3&block_s=90&train_streak=10&max_train=100&p_bistable=0.5&max_trial_ms=3000&feedback=0`.
+* URL options: `?blocks=3&block_s=90&train_streak=10&max_train=100&p_bistable=0.75&max_trial_ms=3000&feedback=0`.
   Note that the per-image ±1 flash (default on) tells participants that bistable images never lose points;
   `feedback=0` removes it. Participant id: `?PROLIFIC_PID=...` (or `?pid=`), otherwise random.
 

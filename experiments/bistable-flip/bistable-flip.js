@@ -29,7 +29,7 @@
     blockSeconds: num("block_s", 90),          // duration of each scored block
     trainStreak: num("train_streak", 10),      // training: control images only, until this many correct in a row
     maxTrainingTrials: num("max_train", 100),  // safety stop if the participant never reaches the streak
-    pBistable: num("p_bistable", 0.5),         // proportion of bistable images
+    pBistable: num("p_bistable", 0.75),        // proportion of bistable images (training: controls only)
     maxTrialMs: num("max_trial_ms", 3000),     // no response by then = timeout (0 points)
     rotateMs: 0,                                // the tilt is instantaneous
     holdMs: 100,                                // image stays 100 ms after the tilt, then disappears
