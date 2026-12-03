@@ -51,14 +51,13 @@ of the key / pointer press, so it has ≈1 frame (16 ms) of uncertainty; log `dp
 ## Saving to your Google Drive
 **Option A — your own Apps Script web app (direct, no third party).** `google-apps-script/Code.gs`
 1. <https://script.google.com> → New project → paste `Code.gs`.
-2. Create a Drive folder for the data; put its id (end of the folder URL) in `FOLDER_ID`; put a long random string in `TOKEN`.
+2. Create a Drive folder for the data; put its id (end of the folder URL) in `FOLDER_ID`. Leave `TOKEN = ""` (no token needed in the link).
 3. Deploy → New deployment → *Web app* → Execute as **Me**, access **Anyone** → authorize → copy the `/exec` URL.
-4. Put the URL and token in `CONFIG.appsScriptUrl` / `appsScriptToken` in `bistable-flip.js`
-   (or test with `index.html?drive=<url>&token=<token>`). Open the `/exec` URL in a browser: you should see `{"ok":true,...}`.
+4. The URL is already in `CONFIG.appsScriptUrl` in `bistable-flip.js` (override with `?drive=<url>`). Open the `/exec` URL in a browser: you should see `{"ok":true,...}`.
 
 The CSV is re-uploaded after every block under the same name (overwrite, no duplicates; a participant who quits keeps
-their data so far). The token is visible in the public page source, so it only stops casual abuse; the script also
-caps size and writes only into that one folder. Redeploy (New version) after editing `Code.gs`.
+their data so far). A token would be visible in the public page source, so none is used; the script instead writes only into that one folder,
+only files named `<id>_YYYYMMDD-HHMMSS.csv`, and caps the size. Redeploy (New version) after editing `Code.gs`.
 
 **Option B — DataPipe with its Google Drive backend** (pipe.jspsych.org now offers Google Drive/Dataverse/Zenodo in
 place of OSF). Create the experiment there, link Drive, and set `CONFIG.dataPipeExperimentId` (or `?pipe=<id>`);

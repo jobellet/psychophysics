@@ -350,12 +350,29 @@
   // --------------------------------------------------------------- timeline
   // Scroll/zoom lock is only needed while the task runs; text screens must stay scrollable on small phones.
   const unlockPage = () => document.body.classList.remove("bf-mobile", "bf-landscape");
-  // "Continue" button: dispatches a space keydown so keyboard users and touch users share one path.
-  const GO = `<p><button class="bf-go" onclick="(document.querySelector('.jspsych-display-element')||document).dispatchEvent(new KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true}))">Continue</button></p>`;
-  const kb = (html, extra = {}) => ({
-    type: jsPsychHtmlKeyboardResponse, stimulus: html + GO, choices: [" "], ...extra,
-    on_start: (t) => { unlockPage(); if (extra.on_start) extra.on_start(t); },
-  });
+  // Text screens: a real "Continue" button (jsPsych button-response, works with touch and mouse);
+  // the space bar clicks that button for keyboard users.
+  const kb = (html, extra = {}) => {
+    let onSpace = null;
+    return {
+      ...extra,
+      type: jsPsychHtmlButtonResponse, stimulus: html, choices: ["Continue"],
+      on_start: (t) => { unlockPage(); if (extra.on_start) extra.on_start(t); },
+      on_load: () => {
+        onSpace = (e) => {
+          if (e.key !== " ") return;
+          e.preventDefault();
+          const btn = document.querySelector(".jspsych-btn");
+          if (btn) btn.click();
+        };
+        document.addEventListener("keydown", onSpace);
+      },
+      on_finish: (d) => {
+        if (onSpace) document.removeEventListener("keydown", onSpace);
+        if (extra.on_finish) extra.on_finish(d);
+      },
+    };
+  };
 
   function blockTimeline(blockIdx, practice) {
     const label = practice ? "Training" : `Block ${blockIdx} of ${CONFIG.nBlocks}`;
@@ -389,12 +406,9 @@
           ]
         : [
             { type: jsPsychCallFunction, async: true, func: (done) => saveProgress().then(() => done()) },
-            {
-              type: jsPsychHtmlKeyboardResponse, choices: [" "], on_start: unlockPage,
-              stimulus: () => `<h2>${label} finished</h2><p>Block score: <b>${STATE.blockScore}</b> &nbsp; Total: <b>${STATE.score}</b></p>
+            kb(() => `<h2>${label} finished</h2><p>Block score: <b>${STATE.blockScore}</b> &nbsp; Total: <b>${STATE.score}</b></p>
                 <p class="bf-small">Data saving: ${STATE.saveStatus}</p>
-                <p>${blockIdx < CONFIG.nBlocks ? "Take a short break, then press <b>space</b> or tap Continue for the next block." : "Press <b>space</b> or tap Continue to finish."}</p>` + GO,
-            },
+                <p>${blockIdx < CONFIG.nBlocks ? "Take a short break, then press <b>space</b> or tap Continue for the next block." : "Press <b>space</b> or tap Continue to finish."}</p>`),
           ]),
     ];
   }
