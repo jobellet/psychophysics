@@ -1,0 +1,58 @@
+# Turn it upright (bistable duck/rabbit speeded task)
+
+Each picture is shown tilted by 45°. The participant turns it upright as fast as possible:
+**←** key / "Turn left" button (45° counter-clockwise) or **→** key / "Turn right" button (45° clockwise).
+
+| image | correct turn | points |
+|---|---|---|
+| `control_a` (duck only) | clockwise (right) | +1 correct, −1 wrong |
+| `control_b` (rabbit only) | counter-clockwise (left) | +1 correct, −1 wrong |
+| `bistable` (duck ↔ rabbit anagram) | either | always +1 |
+
+Stimuli: 100 seeds × (bistable, control_a, control_b), 364 px, from
+`bistable_image_generator` (`outputs/duck_rabbit_256_1000`, `stimuli.csv`). `stimuli.json` lists the files.
+
+## Design
+* Practice (8 images, unscored) + 3 timed blocks of 90 s; images time out after 3 s (0 points).
+* **Balancing.** Every image is mirrored left-right with probability exactly ½ (shuffled bags), which swaps
+  the side that gives the duck (or rabbit) and the correct side of controls. A *vertical* flip cannot be used for this:
+  it would show the animal upside down after the turn. Controls: the 4 combinations
+  {duck, rabbit} × {mirrored, not} are drawn from one bag, so correct side is exactly 50/50.
+  50 % of trials are bistable. The same seed never appears twice in a row.
+* Everything is configurable by URL: `?blocks=3&block_s=90&practice=8&p_bistable=0.5&max_trial_ms=3000&feedback=0`.
+  `feedback=0` hides the per-image ±1 flash (it reveals which images are bistable: they never give −1).
+  Participant id: `?PROLIFIC_PID=...` (or `?pid=`), otherwise random.
+
+## Data (one row per image, `event == "flip_trial"`; plus one `session_info` row)
+`subject_id, session_seed, block (0 = practice), practice, trial_in_block, trial_global, seed, stim_type
+(bistable|control_a|control_b), stim_file, mirrored, correct_response, response (left|right|null), response_source
+(key|pointer), rt_ms, timed_out, timeout_reason, correct (controls), percept_chosen (bistable: duck|rabbit),
+points, score_total, block_score, onset_epoch_ms, block_elapsed_ms, image_css_px, viewport_w/h, dpr`.
+`session_info`: user agent, screen, start time, full config. `session_seed` regenerates the trial sequence.
+RT is measured from the frame after the image was painted (two `requestAnimationFrame`s) to the event timestamp
+of the key / pointer press, so it has ≈1 frame (16 ms) of uncertainty; log `dpr`/viewport help spot odd devices.
+`percept_chosen` for bistable images: un-mirrored → right turn = duck, left turn = rabbit; mirroring swaps.
+
+## Saving to your Google Drive
+**Option A — your own Apps Script web app (direct, no third party).** `google-apps-script/Code.gs`
+1. <https://script.google.com> → New project → paste `Code.gs`.
+2. Create a Drive folder for the data; put its id (end of the folder URL) in `FOLDER_ID`; put a long random string in `TOKEN`.
+3. Deploy → New deployment → *Web app* → Execute as **Me**, access **Anyone** → authorize → copy the `/exec` URL.
+4. Put the URL and token in `CONFIG.appsScriptUrl` / `appsScriptToken` in `bistable-flip.js`
+   (or test with `index.html?drive=<url>&token=<token>`). Open the `/exec` URL in a browser: you should see `{"ok":true,...}`.
+
+The CSV is re-uploaded after every block under the same name (overwrite, no duplicates; a participant who quits keeps
+their data so far). The token is visible in the public page source, so it only stops casual abuse; the script also
+caps size and writes only into that one folder. Redeploy (New version) after editing `Code.gs`.
+
+**Option B — DataPipe with its Google Drive backend** (pipe.jspsych.org now offers Google Drive/Dataverse/Zenodo in
+place of OSF). Create the experiment there, link Drive, and set `CONFIG.dataPipeExperimentId` (or `?pipe=<id>`);
+the existing `jsPsychPipe` call (same as the other experiments in this repo) saves once at the end.
+
+Safety nets: the CSV is also kept in `localStorage` after each block and the last screen offers a download link;
+the participant sees whether saving worked.
+
+## Status
+Logic (balancing, correct sides, geometry) was unit-checked in Node; the page itself has **not yet been run in a browser**
+and the Drive endpoint has not been deployed — please do one full run through with `?blocks=1&block_s=15` and check
+the CSV in your Drive before collecting data.

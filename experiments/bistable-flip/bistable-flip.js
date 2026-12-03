@@ -1,0 +1,404 @@
+/*
+ * Turn it upright — speeded orientation task with bistable (duck/rabbit) images.
+ *
+ * Every image is shown tilted by 45 degrees. The participant turns it 45 degrees
+ * to the left (counter-clockwise: <- key or "Turn left" button) or to the right
+ * (clockwise: -> key or "Turn right" button) to make it upright, as fast as possible.
+ *
+ *   control images (single animal)  correct turn  +1 point, wrong turn  -1 point
+ *   bistable images (duck + rabbit) any turn      +1 point
+ *
+ * Geometry (verified against the generator's upright images):
+ *   bistable / control_a (duck)    : 45 deg CLOCKWISE turn  -> duck upright
+ *   bistable / control_b (rabbit)  : 45 deg COUNTER-CLOCKWISE turn -> rabbit upright
+ * Mirroring an image left-right swaps these sides (a vertical flip would leave the
+ * animal upside down, so it cannot be used to balance the sides). Mirroring is
+ * balanced by shuffled bags, so duck/rabbit and left/right are equally frequent.
+ *
+ * Everything is logged per image: see README.md for the column list.
+ */
+(function () {
+  "use strict";
+
+  // ------------------------------------------------------------------ config
+  const params = new URLSearchParams(window.location.search);
+  const num = (k, d) => (params.has(k) && Number.isFinite(+params.get(k)) ? +params.get(k) : d);
+
+  const CONFIG = {
+    nBlocks: num("blocks", 3),
+    blockSeconds: num("block_s", 90),          // duration of each scored block
+    practiceTrials: num("practice", 8),        // unscored practice images
+    pBistable: num("p_bistable", 0.5),         // proportion of bistable images
+    maxTrialMs: num("max_trial_ms", 3000),     // no response by then = timeout (0 points)
+    rotateMs: 200,                              // turn animation
+    holdMs: 150,                                // image stays after turning
+    itiMs: 350,                                 // blank between images
+    trialFeedback: params.get("feedback") !== "0", // +1 / -1 flash after each image
+    imageCssPx: num("img_px", 364),            // native stimulus size is 364 px
+
+    // ---- where the data go (see README.md) ----
+    // 1) Direct to your Google Drive through your own Google Apps Script web app
+    //    (google-apps-script/Code.gs). Paste the web-app URL and the token here, or
+    //    pass ?drive=<url>&token=<token>.
+    appsScriptUrl: params.get("drive") || "",
+    appsScriptToken: params.get("token") || "",
+    // 2) DataPipe (pipe.jspsych.org) with its Google Drive storage backend.
+    dataPipeExperimentId: params.get("pipe") || "",
+  };
+
+  const PID_KEYS = ["PROLIFIC_PID", "pid", "participant", "subject"];
+  const subjectId =
+    PID_KEYS.map((k) => params.get(k)).find(Boolean) || "S" + Math.random().toString(36).slice(2, 12);
+  const startIso = new Date().toISOString();
+  const stamp = startIso.replace(/[-:]/g, "").replace(/\..*/, "").replace("T", "-");
+  const filename = `${subjectId.replace(/[^A-Za-z0-9_-]/g, "_")}_${stamp}.csv`;
+
+  // ------------------------------------------------------------------ random
+  const sessionSeed = (Math.random() * 2 ** 32) >>> 0; // logged: the trial sequence can be regenerated
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(sessionSeed);
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // ------------------------------------------------------------------- state
+  const STATE = {
+    stimuli: [],
+    bags: {},
+    pools: {},
+    lastSeed: null,
+    blockIdx: 0,        // 0 = practice, 1..nBlocks
+    practice: true,
+    blockStart: 0,
+    blockMs: CONFIG.blockSeconds * 1000,
+    blockScore: 0,
+    score: 0,
+    trialInBlock: 0,
+    trialGlobal: 0,
+    saveStatus: "",
+  };
+
+  // Shuffled bag: balances mirroring (and correct side for controls) exactly.
+  function fromBag(name, items) {
+    if (!STATE.bags[name] || STATE.bags[name].length === 0) STATE.bags[name] = shuffle(items.slice());
+    return STATE.bags[name].pop();
+  }
+  // Seeds are cycled through a shuffled pool, never the same seed twice in a row.
+  function nextEntry(poolName) {
+    const pool = STATE.pools;
+    const refill = () => (pool[poolName] = shuffle(STATE.stimuli.slice()));
+    if (!pool[poolName] || pool[poolName].length === 0) refill();
+    let e = pool[poolName].pop();
+    if (e.seed === STATE.lastSeed) {
+      if (pool[poolName].length === 0) refill();
+      const other = pool[poolName].pop();
+      pool[poolName].unshift(e);
+      e = other;
+    }
+    return e;
+  }
+
+  function nextStimulus() {
+    const isBistable = rng() < CONFIG.pBistable;
+    if (isBistable) {
+      const mirrored = fromBag("bistable", [true, false]);
+      const e = nextEntry("bistable");
+      STATE.lastSeed = e.seed;
+      return { seed: e.seed, type: "bistable", file: e.bistable, mirrored, correct: null };
+    }
+    const [type, mirrored] = fromBag("control", [
+      ["control_a", false], ["control_a", true], ["control_b", false], ["control_b", true],
+    ]);
+    const e = nextEntry("control");
+    STATE.lastSeed = e.seed;
+    // control_a = duck (upright after a RIGHT/clockwise turn); control_b = rabbit (LEFT turn). Mirroring swaps.
+    const correct = type === "control_a" ? (mirrored ? "left" : "right") : mirrored ? "right" : "left";
+    return { seed: e.seed, type, file: e[type], mirrored, correct };
+  }
+
+  // ------------------------------------------------------------------ trial plugin
+  class BistableFlipPlugin {
+    constructor(jsPsych) { this.jsPsych = jsPsych; }
+
+    trial(display_element) {
+      const st = STATE;
+      const stim = nextStimulus();
+      st.trialInBlock += 1;
+      st.trialGlobal += 1;
+      const trialInBlock = st.trialInBlock;
+      const trialGlobal = st.trialGlobal;
+
+      const remaining = st.practice ? Infinity : st.blockMs - (performance.now() - st.blockStart);
+      const deadline = Math.max(150, Math.min(CONFIG.maxTrialMs > 0 ? CONFIG.maxTrialMs : Infinity, remaining));
+      const hudLeft = st.practice ? `Practice ${trialInBlock}/${CONFIG.practiceTrials}` : `Score: <span id="bf-score">${st.score}</span>`;
+
+      display_element.innerHTML = `
+        <div id="bf-hud"><span>${hudLeft}</span><span id="bf-time"></span></div>
+        <div id="bf-timebar"><div id="bf-timefill"></div></div>
+        <div id="bf-stage">
+          <div id="bf-flash"></div>
+          <div id="bf-rot" style="transform: translate(-50%, -50%) rotate(0deg);">
+            <img id="bf-img" src="stimuli/${stim.file}" width="${CONFIG.imageCssPx}" height="${CONFIG.imageCssPx}"
+                 style="${stim.mirrored ? "transform: scaleX(-1);" : ""}" alt="">
+          </div>
+        </div>
+        <div id="bf-buttons">
+          <button class="bf-btn" data-side="left">&#x27F2; Turn left</button>
+          <button class="bf-btn" data-side="right">Turn right &#x27F3;</button>
+        </div>
+        <div class="bf-hint">&larr; / &rarr; keys, or tap the buttons</div>`;
+
+      const img = display_element.querySelector("#bf-img");
+      const rot = display_element.querySelector("#bf-rot");
+      const flash = display_element.querySelector("#bf-flash");
+      const timeEl = display_element.querySelector("#bf-time");
+      const fill = display_element.querySelector("#bf-timefill");
+      if (st.practice) display_element.querySelector("#bf-timebar").style.visibility = "hidden";
+
+      return new Promise((resolve) => {
+        let t0 = null, onsetEpoch = null, finished = false, timer = null, hud = null;
+
+        const updateHud = () => {
+          if (st.practice) return;
+          const left = Math.max(0, st.blockMs - (performance.now() - st.blockStart));
+          timeEl.textContent = `Time: ${Math.ceil(left / 1000)} s`;
+          fill.style.width = `${(100 * left) / st.blockMs}%`;
+        };
+
+        const cleanup = () => {
+          document.removeEventListener("keydown", onKey, true);
+          display_element.querySelectorAll(".bf-btn").forEach((b) => b.removeEventListener("pointerdown", onBtn));
+          clearTimeout(timer); clearInterval(hud);
+        };
+
+        const finish = (resp) => {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          const timedOut = resp.side === null;
+          let points = 0, correct = null;
+          if (!timedOut) {
+            if (stim.type === "bistable") points = 1;
+            else { correct = resp.side === stim.correct; points = correct ? 1 : -1; }
+          }
+          let percept = null;
+          if (stim.type === "bistable" && !timedOut) {
+            // un-mirrored: right/clockwise turn -> duck, left/counter-clockwise -> rabbit; mirroring swaps
+            const duckSide = stim.mirrored ? "left" : "right";
+            percept = resp.side === duckSide ? "duck" : "rabbit";
+          }
+          if (stim.type !== "bistable" && !timedOut) percept = stim.type === "control_a" ? "duck" : "rabbit"; // what the image is
+          if (!st.practice) { st.score += points; st.blockScore += points; }
+
+          const data = {
+            event: "flip_trial",
+            block: st.blockIdx,
+            practice: st.practice,
+            trial_in_block: trialInBlock,
+            trial_global: trialGlobal,
+            seed: stim.seed,
+            stim_type: stim.type,            // bistable | control_a (duck) | control_b (rabbit)
+            stim_file: stim.file,
+            mirrored: stim.mirrored,         // image flipped left-right
+            correct_response: stim.correct,  // left | right | null (bistable)
+            response: resp.side,             // left | right | null (timeout)
+            response_source: resp.source,    // key | pointer | null
+            rt_ms: resp.rt,                  // from stimulus onset (post-paint estimate)
+            timed_out: timedOut,
+            timeout_reason: timedOut ? resp.reason : null,
+            correct: correct,                // controls only
+            percept_chosen: stim.type === "bistable" ? percept : null, // bistable: duck | rabbit
+            points: points,
+            score_total: st.score,
+            block_score: st.blockScore,
+            onset_epoch_ms: onsetEpoch,
+            block_elapsed_ms: st.practice ? null : Math.round(onsetEpoch - st.blockStartEpoch),
+            image_css_px: CONFIG.imageCssPx,
+            viewport_w: window.innerWidth,
+            viewport_h: window.innerHeight,
+            dpr: window.devicePixelRatio,
+          };
+
+          if (!timedOut) {
+            rot.style.transition = `transform ${CONFIG.rotateMs}ms ease-out`;
+            rot.style.transform = `translate(-50%, -50%) rotate(${resp.side === "right" ? 45 : -45}deg)`;
+          }
+          if (CONFIG.trialFeedback) {
+            flash.textContent = timedOut ? "Too slow" : points > 0 ? "+" + points : String(points);
+            flash.className = timedOut || points < 0 ? "neg" : "pos";
+            const sc = display_element.querySelector("#bf-score");
+            if (sc) sc.textContent = st.score;
+          }
+          setTimeout(() => {
+            display_element.querySelector("#bf-stage").innerHTML = "";
+            setTimeout(() => resolve(data), CONFIG.itiMs);
+          }, timedOut ? CONFIG.holdMs : CONFIG.rotateMs + CONFIG.holdMs);
+        };
+
+        const respond = (side, source, ts) => {
+          if (t0 === null || finished) return;
+          let rt = ts - t0;
+          if (!(rt >= 0)) rt = performance.now() - t0;
+          finish({ side, source, rt: Math.round(rt * 10) / 10 });
+        };
+        const onKey = (e) => {
+          if (e.repeat) return;
+          if (e.key === "ArrowLeft") { e.preventDefault(); respond("left", "key", e.timeStamp); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); respond("right", "key", e.timeStamp); }
+        };
+        const onBtn = (e) => { e.preventDefault(); respond(e.currentTarget.dataset.side, "pointer", e.timeStamp); };
+
+        document.addEventListener("keydown", onKey, true);
+        display_element.querySelectorAll(".bf-btn").forEach((b) => b.addEventListener("pointerdown", onBtn));
+
+        const start = () => {
+          // two animation frames: t0 is taken after the stimulus has been painted
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            t0 = performance.now();
+            onsetEpoch = Date.now();
+            const reason = deadline < CONFIG.maxTrialMs || CONFIG.maxTrialMs <= 0 ? "block_end" : "max_trial_ms";
+            timer = setTimeout(() => finish({ side: null, source: null, rt: null, reason }), deadline);
+            updateHud();
+            hud = setInterval(updateHud, 100);
+          }));
+        };
+        (img.decode ? img.decode() : Promise.resolve()).then(start, start);
+      });
+    }
+  }
+  BistableFlipPlugin.info = { name: "bistable-flip", version: "1.0.0", parameters: {}, data: {} };
+
+  // ----------------------------------------------------------------- saving
+  const jsPsych = initJsPsych({});
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  async function postToDrive(csv) {
+    const body = JSON.stringify({ token: CONFIG.appsScriptToken, filename, data: csv });
+    const headers = { "Content-Type": "text/plain;charset=utf-8" }; // simple request: no CORS preflight
+    let lastErr = "";
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const r = await fetch(CONFIG.appsScriptUrl, { method: "POST", headers, body });
+        const j = await r.json();
+        if (j && j.ok) return "ok";
+        lastErr = (j && j.error) || "unknown error";
+      } catch (e) {
+        lastErr = String(e);
+        try { // some browsers/extensions block reading the redirected response: send blind
+          await fetch(CONFIG.appsScriptUrl, { method: "POST", mode: "no-cors", headers, body });
+          return "sent (unverified)";
+        } catch (e2) { /* retry */ }
+      }
+      await sleep(800 * attempt);
+    }
+    return "FAILED: " + lastErr;
+  }
+
+  async function saveProgress() {
+    const csv = jsPsych.data.get().csv();
+    try { localStorage.setItem("bistable-flip-" + subjectId, csv); } catch (e) { /* ignore */ }
+    if (CONFIG.appsScriptUrl) STATE.saveStatus = await postToDrive(csv);
+    else STATE.saveStatus = CONFIG.dataPipeExperimentId ? "will be sent at the end" : "no remote saving configured";
+  }
+
+  function downloadLink() {
+    const url = URL.createObjectURL(new Blob([jsPsych.data.get().csv()], { type: "text/csv" }));
+    return `<a download="${filename}" href="${url}">download your data (CSV)</a>`;
+  }
+
+  // --------------------------------------------------------------- timeline
+  const kb = (html, extra = {}) => ({
+    type: jsPsychHtmlKeyboardResponse, stimulus: html, choices: [" "], ...extra,
+  });
+
+  function blockTimeline(blockIdx, practice) {
+    const label = practice ? "Practice" : `Block ${blockIdx} of ${CONFIG.nBlocks}`;
+    const length = practice ? `${CONFIG.practiceTrials} images (not scored)` : `${CONFIG.blockSeconds} seconds`;
+    const begin = () => {
+      STATE.blockIdx = blockIdx; STATE.practice = practice; STATE.trialInBlock = 0; STATE.blockScore = 0;
+    };
+    return [
+      kb(`<h2>${label}</h2><p>${length}</p><p>Press <b>space</b> to start.</p>`, { on_start: begin }),
+      {
+        type: jsPsychHtmlKeyboardResponse, stimulus: "<h1>Get ready</h1>", choices: "NO_KEYS", trial_duration: 1200,
+        on_finish: () => { STATE.blockStart = performance.now(); STATE.blockStartEpoch = Date.now(); },
+      },
+      {
+        timeline: [{ type: BistableFlipPlugin }],
+        loop_function: () =>
+          practice ? STATE.trialInBlock < CONFIG.practiceTrials
+                   : performance.now() - STATE.blockStart < STATE.blockMs,
+      },
+      ...(practice
+        ? [kb("<h2>Practice done</h2><p>Now the scored blocks begin. Press <b>space</b> to continue.</p>")]
+        : [
+            { type: jsPsychCallFunction, async: true, func: (done) => saveProgress().then(() => done()) },
+            {
+              type: jsPsychHtmlKeyboardResponse, choices: [" "],
+              stimulus: () => `<h2>${label} finished</h2><p>Block score: <b>${STATE.blockScore}</b> &nbsp; Total: <b>${STATE.score}</b></p>
+                <p class="bf-small">Data saving: ${STATE.saveStatus}</p>
+                <p>${blockIdx < CONFIG.nBlocks ? "Take a short break. Press <b>space</b> for the next block." : "Press <b>space</b> to finish."}</p>`,
+            },
+          ]),
+    ];
+  }
+
+  async function main() {
+    STATE.stimuli = await (await fetch("stimuli.json")).json();
+    const images = [];
+    STATE.stimuli.forEach((s) => images.push(`stimuli/${s.bistable}`, `stimuli/${s.control_a}`, `stimuli/${s.control_b}`));
+
+    const timeline = [
+      { type: jsPsychPreload, images, message: "<p>Loading images…</p>" },
+      {
+        type: jsPsychCallFunction, func: () => {},
+        data: {
+          event: "session_info", session_seed: sessionSeed, start_iso: startIso, filename,
+          user_agent: navigator.userAgent, screen_w: screen.width, screen_h: screen.height,
+          config_json: JSON.stringify({ ...CONFIG, appsScriptToken: undefined }),
+        },
+      },
+      kb(`<h2>Turn it upright</h2>
+        <p>Each picture is tilted by 45&deg;. Turn it <b>upright</b> as fast as you can:</p>
+        <p><b>&larr;</b> (or <b>Turn left</b> button) turns it 45&deg; to the left,<br>
+           <b>&rarr;</b> (or <b>Turn right</b> button) turns it 45&deg; to the right.</p>
+        <p>Turning an image the right way earns <b>+1</b> point, turning it the wrong way costs <b>&minus;1</b>.
+           Some pictures can be read in two ways: for those, any turn that makes them look upright earns +1.</p>
+        <p>Try to collect as many points as possible. Images disappear if you take too long.</p>
+        <p>Press <b>space</b> to begin with a short practice.</p>`),
+      ...blockTimeline(0, true),
+    ];
+    for (let b = 1; b <= CONFIG.nBlocks; b++) timeline.push(...blockTimeline(b, false));
+
+    timeline.push({ type: jsPsychCallFunction, async: true, func: (done) => saveProgress().then(() => done()) });
+    if (CONFIG.dataPipeExperimentId && typeof jsPsychPipe !== "undefined") {
+      timeline.push({
+        type: jsPsychPipe, action: "save", experiment_id: CONFIG.dataPipeExperimentId,
+        filename, data_string: () => jsPsych.data.get().csv(),
+      });
+    }
+    timeline.push({
+      type: jsPsychHtmlButtonResponse, choices: ["Close"],
+      stimulus: () => `<h2>Thank you!</h2><p>Your final score: <b>${STATE.score}</b></p>
+        <p class="${/^(ok|sent)/.test(STATE.saveStatus) ? "bf-status-ok" : "bf-status-warn"}">Data saving: ${STATE.saveStatus}</p>
+        <p class="bf-small">If saving failed, please ${downloadLink()} and send it to the experimenter.</p>`,
+    });
+
+    jsPsych.data.addProperties({ subject_id: subjectId });
+    jsPsych.run(timeline);
+  }
+
+  window.__bistableFlip = { nextStimulus, STATE, CONFIG, BistableFlipPlugin, mulberry32 }; // test hook
+  main();
+})();
