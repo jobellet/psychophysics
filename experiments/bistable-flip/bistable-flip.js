@@ -14,7 +14,8 @@
  *   bistable / control_b (percept B, e.g. rabbit / animal) : 45 deg COUNTER-CLOCKWISE turn -> B upright
  * Mirroring an image left-right swaps these sides (a vertical flip would leave the
  * animal upside down, so it cannot be used to balance the sides). Mirroring is
- * balanced by shuffled bags, so duck/rabbit and left/right are equally frequent.
+ * balanced by shuffled bags of 20 (?bag=N, 0 = independent flips), so duck/rabbit and left/right are equally frequent
+ * and consecutive mirror states are almost independent.
  *
  * Training = controls only until N consecutive correct turns; bistable images then score +1 like any other image. Everything is logged per image: see README.md for the column list.
  */
@@ -30,6 +31,7 @@
     blockSeconds: num("block_s", 90),          // duration of each scored block
     trainStreak: num("train_streak", 10),      // training: control images only, until this many correct in a row
     maxTrainingTrials: num("max_train", 100),  // safety stop if the participant never reaches the streak
+    bagSize: num("bag", 20),                    // mirror/side balancing: shuffled bags of this size (0 = independent coin flips)
     pBistable: num("p_bistable", 0.75),        // proportion of bistable images (training: controls only)
     maxTrialMs: num("max_trial_ms", 3000),     // no response by then = timeout (0 points)
     rotateMs: 0,                                // the tilt is instantaneous
@@ -95,8 +97,18 @@
   };
 
   // Shuffled bag: balances mirroring (and correct side for controls) exactly.
+  // A bag holds each item bagSize/items.length times, so balance is exact within every bag, while consecutive draws are
+  // almost independent (correlation about -1/(bagSize-1); a bag of 2 made consecutive mirror states strongly anti-correlated,
+  // which confounded "repeat the percept" with "alternate the buttons"). bagSize 0: independent coin flips.
   function fromBag(name, items) {
-    if (!STATE.bags[name] || STATE.bags[name].length === 0) STATE.bags[name] = shuffle(items.slice());
+    const size = CONFIG.bagSize;
+    if (size <= 0) return items[Math.floor(rng() * items.length)];
+    if (!STATE.bags[name] || STATE.bags[name].length === 0) {
+      const reps = Math.max(1, Math.round(size / items.length));
+      let bag = [];
+      for (let i = 0; i < reps; i++) bag = bag.concat(items);
+      STATE.bags[name] = shuffle(bag);
+    }
     return STATE.bags[name].pop();
   }
   // Seeds are cycled through a shuffled pool, never the same seed twice in a row.
