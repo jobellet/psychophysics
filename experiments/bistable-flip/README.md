@@ -33,6 +33,9 @@ pilot sessions of 2026-12-03/04; image ids (seeds) differ, so per-image statisti
   it would show the animal upside down after the turn. Controls: the 4 combinations
   {duck, rabbit} × {mirrored, not} are drawn from one bag, so correct side is exactly 50/50.
   The same seed never appears twice in a row.
+  **Bags are of 20 trials** (`?bag=N`; `?bag=0` = independent coin flips): balance is exact within a bag but consecutive
+  mirror states are nearly independent. (Earlier sessions used bags of 2 for bistable images and 4 for controls, which made
+  consecutive mirror states anti-correlated: with a tendency to alternate buttons this mimicked percept repetition.)
 * URL options: `?blocks=3&block_s=90&train_streak=10&max_train=100&p_bistable=0.75&max_trial_ms=3000&feedback=0`.
   Note that the per-image ±1 flash (default on) tells participants that bistable images never lose points;
   `feedback=0` removes it. Participant id: `?PROLIFIC_PID=...` (or `?pid=`), otherwise random.
