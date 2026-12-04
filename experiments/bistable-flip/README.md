@@ -14,8 +14,10 @@ Percept A is always the one upright after a clockwise (right) turn, B after a co
 `bistable_image_generator` with `scripts/export_experiment.py`. Data columns `stim_set`, `percept_chosen` (label) and
 `percept_chosen_code` (A/B, comparable across sets).
 
-duck_rabbit: 100 seeds × (bistable, control_a, control_b), 364 px, from
-`bistable_image_generator` (`outputs/duck_rabbit_256_1000`, `stimuli.csv`). `stimuli.json` lists the files.
+duck_rabbit: the best 100 of 10,000 candidate seeds (CLIP ranking, vision-language check, quadrant check), each with
+its bistable image and its two single-prompt controls (control_a duck, control_b rabbit), 364 px, from
+`bistable_image_generator` (`outputs/duck_rabbit_10000`). The earlier set (best 100 of 1,000 candidates) was used for the first
+pilot sessions of 2026-12-03/04; image ids (seeds) differ, so per-image statistics do not carry over.
 
 ## Design
 * **Training** (controls only, no bistable images): "Correct"/"Wrong" feedback, repeated until the participant gets
