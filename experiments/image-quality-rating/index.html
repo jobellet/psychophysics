@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Image quality rating</title>
+<style>
+  html,body{margin:0;height:100%;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  #app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto}
+  #hud{display:flex;justify-content:space-between;padding:10px 14px;font-size:16px;font-weight:600;color:#374151}
+  #stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  #img{width:min(86vw,52vh,420px);height:min(86vw,52vh,420px);image-rendering:auto;background:#fff;border:1px solid #e5e7eb}
+  #btns{display:flex;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .b{flex:1;height:22vh;min-height:84px;font-size:26px;font-weight:800;border-radius:16px;border:2px solid #1f2937;background:#f3f4f6;touch-action:manipulation}
+  #bad:active{background:#fecaca} #good:active{background:#bbf7d0}
+  .page{padding:22px;font-size:18px;line-height:1.45}
+  .go{font-size:22px;padding:14px 36px;border-radius:12px;border:2px solid #1f2937;background:#f3f4f6}
+  .small{font-size:14px;color:#4b5563}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+"use strict";
+const P=new URLSearchParams(location.search);
+const APPS_URL=P.get("drive")||"https://script.google.com/macros/s/AKfycbwXe0Qpm7_2WNLc-dEEL3eltLl7n5ZCD7IKGCFtPtSrYcw9c_Y5JPQc-VK7MNuTAOUrfQ/exec";
+const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/g,"_");
+const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
+const FILE=`quality_${PID}_${stamp}.csv`;   // matches the Apps Script filename pattern <id>_YYYYMMDD-HHMMSS.csv
+const app=document.getElementById("app");
+const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename"];
+let status="not saved yet";
+function csv(){const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [HEAD.join(",")].concat(rows.map(r=>HEAD.map(h=>q(r[h]??"")).join(","))).join("\n")}
+async function save(){
+  const c=csv(); try{localStorage.setItem("iqr-"+FILE,c)}catch(e){}
+  const body=JSON.stringify({token:"",filename:FILE,data:c}), headers={"Content-Type":"text/plain;charset=utf-8"};
+  for(let a=1;a<=3;a++){
+    try{const r=await fetch(APPS_URL,{method:"POST",headers,body});const j=await r.json();if(j&&j.ok){status="saved";return}}
+    catch(e){try{await fetch(APPS_URL,{method:"POST",mode:"no-cors",headers,body});status="sent (unverified)";return}catch(e2){}}
+    await new Promise(r=>setTimeout(r,800*a));
+  }
+  status="SAVE FAILED (use the download link at the end)";
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function page(html,btn,cb){app.innerHTML=`<div class="page">${html}<p><button class="go" id="go">${btn}</button></p></div>`;document.getElementById("go").onclick=cb}
+function runBlock(n,view,list,done){
+  app.innerHTML=`<div id="hud"><span id="hb"></span><span id="hn"></span></div><div id="stage"><img id="img" alt=""></div><div id="btns"><button class="b" id="bad">Bad</button><button class="b" id="good">Good</button></div>`;
+  const img=document.getElementById("img"); let i=0,t0=0,busy=false;
+  const rot=view==="rabbit"?"rotate(-90deg)":"none"; // rabbit = the anagram turned 90 deg counter-clockwise
+  function show(){
+    if(i>=list.length){document.removeEventListener("keydown",key);done();return}
+    document.getElementById("hb").textContent=`Block ${n}: ${view} view`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
+    img.style.transform=rot; img.onload=()=>{t0=performance.now();busy=false}; img.src=`stimuli/s${String(list[i].seed).padStart(5,"0")}.png`;
+  }
+  function answer(label){
+    if(busy)return; busy=true; const rt=Math.round(performance.now()-t0), it=list[i];
+    rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE});
+    i++; if(i%50===0)save(); show();
+  }
+  function key(e){if(e.key==="g"||e.key==="ArrowRight")answer("good");else if(e.key==="b"||e.key==="ArrowLeft")answer("bad")}
+  document.getElementById("good").onclick=()=>answer("good"); document.getElementById("bad").onclick=()=>answer("bad");
+  document.addEventListener("keydown",key); show();
+}
+async function main(){
+  const stim=await (await fetch("stimuli.json")).json(); stim.forEach((s,k)=>s.order=k);
+  // preload all (about 3 MB)
+  page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
+  await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=`stimuli/s${String(s.seed).padStart(5,"0")}.png`})));
+  page(`<h2>Image quality rating</h2><p><b>Block 1.</b> Each picture should look like a good <b>duck</b>. Tap <b>Good</b> if it clearly looks like a duck (clean, no second animal, no frame or clutter), <b>Bad</b> otherwise. Go fast: your first impression counts, and your reaction time is recorded.</p><p class="small">Keyboard: B or &larr; = Bad, G or &rarr; = Good. ${stim.length} images.</p>`,"Start",()=>{
+    runBlock(1,"duck",shuffle(stim),()=>{
+      const good=new Set(rows.filter(r=>r.block===1&&r.label==="good").map(r=>r.seed)), l2=shuffle(stim.filter(s=>good.has(s.seed)));
+      save().then(()=>page(`<h2>Block 2</h2><p>You called ${l2.length} images good ducks. Now the same pictures are turned so that they should look like a <b>rabbit</b>. Tap <b>Good</b> for a clear rabbit, <b>Bad</b> otherwise.</p>`,"Start block 2",()=>{
+        runBlock(2,"rabbit",l2,async()=>{
+          app.innerHTML=`<div class="page"><h2>Done</h2><p>Saving...</p></div>`; await save();
+          const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));
+          app.innerHTML=`<div class="page"><h2>Done, thank you</h2><p>Saving status: <b>${status}</b></p><p><a download="${FILE}" href="${url}">download the CSV</a> (only needed if saving failed)</p></div>`;
+        });
+      }));
+    });
+  });
+}
+main();
+})();
+</script>
+</body>
+</html>
