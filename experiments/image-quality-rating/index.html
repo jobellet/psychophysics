@@ -26,11 +26,16 @@
 "use strict";
 const P=new URLSearchParams(location.search);
 const APPS_URL=P.get("drive")||"https://script.google.com/macros/s/AKfycbwXe0Qpm7_2WNLc-dEEL3eltLl7n5ZCD7IKGCFtPtSrYcw9c_Y5JPQc-VK7MNuTAOUrfQ/exec";
+const SET=P.get("set")||"all";                         // "all": 1000 candidates, 64 px, duck first | "recheck": 454 images rated good in both views, 128 px, rabbit first
+const RECHECK=SET==="recheck";
+const FIRST=P.get("first")||(RECHECK?"rabbit":"duck"), SECOND=FIRST==="duck"?"rabbit":"duck";
+const IMGDIR=RECHECK?"stimuli128":"stimuli", LISTFILE=RECHECK?"stimuli_recheck.json":"stimuli.json";
+const imgPath=s=>`${IMGDIR}/s${String(s).padStart(5,"0")}.png`;
 const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/g,"_");
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
 const FILE=`quality_${PID}_${stamp}.csv`;   // matches the Apps Script filename pattern <id>_YYYYMMDD-HHMMSS.csv
 const app=document.getElementById("app");
-const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename"];
+const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set"];
 let status="not saved yet";
 function csv(){const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [HEAD.join(",")].concat(rows.map(r=>HEAD.map(h=>q(r[h]??"")).join(","))).join("\n")}
 async function save(){
@@ -52,11 +57,11 @@ function runBlock(n,view,list,done){
   function show(){
     if(i>=list.length){document.removeEventListener("keydown",key);done();return}
     document.getElementById("hb").textContent=`Block ${n}: ${view} view`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
-    img.style.transform=rot; img.onload=()=>{t0=performance.now();busy=false}; img.src=`stimuli/s${String(list[i].seed).padStart(5,"0")}.png`;
+    img.style.transform=rot; img.onload=()=>{t0=performance.now();busy=false}; img.src=imgPath(list[i].seed);
   }
   function answer(label){
     if(busy)return; busy=true; const rt=Math.round(performance.now()-t0), it=list[i];
-    rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE});
+    rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET});
     i++; if(i%50===0)save(); show();
   }
   function key(e){if(e.key==="g"||e.key==="ArrowRight")answer("good");else if(e.key==="b"||e.key==="ArrowLeft")answer("bad")}
@@ -64,15 +69,16 @@ function runBlock(n,view,list,done){
   document.addEventListener("keydown",key); show();
 }
 async function main(){
-  const stim=await (await fetch("stimuli.json")).json(); stim.forEach((s,k)=>s.order=k);
+  const stim=await (await fetch(LISTFILE)).json(); stim.forEach((s,k)=>s.order=k);
   // preload all (about 3 MB)
   page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
-  await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=`stimuli/s${String(s.seed).padStart(5,"0")}.png`})));
-  page(`<h2>Image quality rating</h2><p><b>Block 1.</b> Each picture should look like a good <b>duck</b>. Tap <b>Good</b> if it clearly looks like a duck (clean, no second animal, no frame or clutter), <b>Bad</b> otherwise. Go fast: your first impression counts, and your reaction time is recorded.</p><p class="small">Keyboard: B or &larr; = Bad, G or &rarr; = Good. ${stim.length} images.</p>`,"Start",()=>{
-    runBlock(1,"duck",shuffle(stim),()=>{
+  await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=imgPath(s.seed)})));
+  const word=v=>v==="duck"?"duck":"rabbit";
+  page(`<h2>Image quality rating</h2><p><b>Block 1.</b> Each picture should look like a good <b>${word(FIRST)}</b>. Tap <b>Good</b> if it clearly looks like a ${word(FIRST)} (clean, no second animal, no frame or clutter), <b>Bad</b> otherwise. Go fast: your first impression counts, and your reaction time is recorded.</p><p class="small">Keyboard: B or &larr; = Bad, G or &rarr; = Good. ${stim.length} images.</p>`,"Start",()=>{
+    runBlock(1,FIRST,shuffle(stim),()=>{
       const good=new Set(rows.filter(r=>r.block===1&&r.label==="good").map(r=>r.seed)), l2=shuffle(stim.filter(s=>good.has(s.seed)));
-      save().then(()=>page(`<h2>Block 2</h2><p>You called ${l2.length} images good ducks. Now the same pictures are turned so that they should look like a <b>rabbit</b>. Tap <b>Good</b> for a clear rabbit, <b>Bad</b> otherwise.</p>`,"Start block 2",()=>{
-        runBlock(2,"rabbit",l2,async()=>{
+      save().then(()=>page(`<h2>Block 2</h2><p>You called ${l2.length} images good as a ${word(FIRST)}. Now the same pictures are shown so that they should look like a <b>${word(SECOND)}</b>. Tap <b>Good</b> for a clear ${word(SECOND)}, <b>Bad</b> otherwise.</p>`,"Start block 2",()=>{
+        runBlock(2,SECOND,l2,async()=>{
           app.innerHTML=`<div class="page"><h2>Done</h2><p>Saving...</p></div>`; await save();
           const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));
           app.innerHTML=`<div class="page"><h2>Done, thank you</h2><p>Saving status: <b>${status}</b></p><p><a download="${FILE}" href="${url}">download the CSV</a> (only needed if saving failed)</p></div>`;

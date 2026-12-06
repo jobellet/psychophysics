@@ -10,3 +10,6 @@ Phone-friendly tool to screen bistable duck/rabbit candidates by eye.
 URL: `index.html?participant=NAME` (optional `&drive=<apps-script-url>`). Keyboard: B/left = Bad, G/right = Good.
 
 `stimuli.json` lists the 1000 seeds (`source`: `new10000` = 100 finalists of the 10,000-seed run, `new1000` = best 900 of the 1000-image set by predicted ambiguity, by-eye second-animal images removed). Images are whitened (background to pure white) and downsampled to 64x64 grayscale.
+
+## Re-check mode (`?set=recheck`)
+`index.html?set=recheck&participant=NAME`: the 454 images rated good in both views of the first session (`stimuli_recheck.json`, 128x128 px in `stimuli128/`). Block 1 is the **rabbit** view (all 454), block 2 the **duck** view of the images kept as good rabbits. `&first=duck` reverses the order. The CSV has an extra column `stim_set` (`all` or `recheck`); default mode (`set=all`, 1000 images at 64 px, duck first) is unchanged.
