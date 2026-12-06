@@ -1,6 +1,6 @@
 # image-pairs-elo
 
-Pairwise "which is the better duck / rabbit" tool for the 747 candidates rated **good** in `image-quality-rating` (block 1, duck view). Images are loaded from `../image-quality-rating/stimuli/` (64x64).
+Pairwise "which is the better duck / rabbit" tool for the 281 candidates that were rated **good in both views** after the two rating sessions of `image-quality-rating` (first session, then the `?set=recheck` session). Images are loaded at 128x128 from `../image-quality-rating/stimuli128/`. With 281 images, the default 2000 duck pairs give about 14 comparisons per image and 1000 rabbit pairs about 7 (change with `n1`, `n2`).
 
 * Block 1 (duck view): `n1` (default 2000) pairs. Adaptive Elo pairing: every image first gets `warm` (2) random comparisons, then is matched with an image of similar Elo that has few comparisons (opponent drawn from the `near` closest). Elo K decays with the number of comparisons.
 * Block 2 (rabbit view, turned 90 deg CCW): only images that won at least one block-1 comparison; `n2` (default 1000) pairs.
