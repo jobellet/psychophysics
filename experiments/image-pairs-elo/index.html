@@ -29,7 +29,7 @@ const APPS_URL=P.get("drive")||"https://script.google.com/macros/s/AKfycbwXe0Qpm
 const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/g,"_");
 const N1=num("n1",2000), N2=num("n2",1000);              // trials in block 1 (duck) / block 2 (rabbit)
 const K0=num("k",40), WARM=num("warm",2), NEAR=num("near",8); // Elo K (decays), random warm-up comparisons per image, opponent chosen among NEAR closest Elo
-const IMG=(s)=>`../image-quality-rating/stimuli/s${String(s).padStart(5,"0")}.png`;
+const IMG=(s)=>`../image-quality-rating/stimuli128/s${String(s).padStart(5,"0")}.png`;
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-"), FILE=`pairs_${PID}_${stamp}.csv`;
 const app=document.getElementById("app"), rows=[];
 const HEAD=["block","view","trial","seed_first","seed_second","winner","loser","chosen_position","rt_ms","elo_winner_before","elo_loser_before","elo_winner_after","elo_loser_after","n_comp_winner","n_comp_loser","source_winner","source_loser","timestamp_iso","viewport","filename"];
