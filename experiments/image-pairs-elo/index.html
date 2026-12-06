@@ -37,7 +37,7 @@ let status="not saved yet";
 const csv=()=>{const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [HEAD.join(",")].concat(rows.map(r=>HEAD.map(h=>q(r[h]??"")).join(","))).join("\n")};
 async function save(){
   const c=csv(); try{localStorage.setItem("pairs-"+FILE,c)}catch(e){}
-  const body=JSON.stringify({token:"",filename:FILE,data:c}), headers={"Content-Type":"text/plain;charset=utf-8"};
+  const body=JSON.stringify({token:(P.get("token")||"token_bistable_flip_google_app_script_iccOuUHVMmBVJKuEmYyujzvgjblHXroT"),filename:FILE,data:c}), headers={"Content-Type":"text/plain;charset=utf-8"};
   for(let a=1;a<=3;a++){
     try{const r=await fetch(APPS_URL,{method:"POST",headers,body});const j=await r.json();if(j&&j.ok){status="saved";return}}
     catch(e){try{await fetch(APPS_URL,{method:"POST",mode:"no-cors",headers,body});status="sent (unverified)";return}catch(e2){}}

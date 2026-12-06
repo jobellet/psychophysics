@@ -46,7 +46,7 @@
     //    (google-apps-script/Code.gs). Paste the web-app URL and the token here, or
     //    pass ?drive=<url>&token=<token>.
     appsScriptUrl: params.get("drive") || "https://script.google.com/macros/s/AKfycbwXe0Qpm7_2WNLc-dEEL3eltLl7n5ZCD7IKGCFtPtSrYcw9c_Y5JPQc-VK7MNuTAOUrfQ/exec",
-    appsScriptToken: params.get("token") || "",
+    appsScriptToken: params.get("token") || "token_bistable_flip_google_app_script_iccOuUHVMmBVJKuEmYyujzvgjblHXroT",  // shared secret of the Drive-saving Apps Script (visible in the page source: it only blocks scripts that do not know it)
     // 2) DataPipe (pipe.jspsych.org) with its Google Drive storage backend.
     dataPipeExperimentId: params.get("pipe") || "",
   };
