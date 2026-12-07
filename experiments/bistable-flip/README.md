@@ -89,3 +89,7 @@ the participant sees whether saving worked.
 Logic (balancing, correct sides, geometry) was unit-checked in Node; the page itself has **not yet been run in a browser**
 and the Drive endpoint has not been deployed — please do one full run through with `?blocks=1&block_s=15` and check
 the CSV in your Drive before collecting data.
+
+`search_r1b` (2026-12-07): ambiguity-search round 1b, 40 new images (model-picked, then rated good in both views by hand) + 20 anchors
+from `duck_rabbit` (`role` = new | anchor in the JSON). Items may come without controls (bistable-only seeds whose controls had
+cluttered backgrounds); control trials then use the other items' controls.
