@@ -20,6 +20,15 @@ grayscale on a pure white background (`bistable/postprocess.py`). The two earlie
 2026-12-03/04, and the best 100 of 10,000 from 2026-12-05) are in the git history; image ids (seeds) differ, so per-image statistics do not carry over.
 
 ## Design
+* **Blocks** (since 2026-12-07): 4 scored blocks of 90 s (`?blocks=`, `?block_s=`). Each block starts with control images only until
+  **5 correct in a row** (`?start_controls=5`); then bistable images are mixed in. Whenever a control is answered wrongly (or times out)
+  during a block, only control images (catch trials) are shown until **5 in a row** are correct again (`?catch_streak=5`).
+  Logged per trial: `phase` (training | block_start | catch | main) and `control_streak`.
+* **Button mapping** (`?swap=1`): the buttons swap roles in every other block (blocks 2 and 4: left = clockwise, right =
+  anticlockwise; training and blocks 1 and 3: left = anticlockwise, right = clockwise). The screen before each block shows the
+  mapping, and every button carries a wheel whose blue arrow follows the rim: it points towards the button's side and runs along
+  the top of the wheel for an anticlockwise turn, along the bottom for a clockwise turn. Logged: `response` (button), `turn`
+  (cw | ccw), `button_mapping`, `correct_turn`. Correctness and the percept are computed from the turn, so they are mapping-independent.
 * **Training** (controls only, no bistable images): "Correct"/"Wrong" feedback, repeated until the participant gets
   **10 correct turns in a row** (`?train_streak=10`; a wrong turn or timeout resets the streak; safety stop after
   `?max_train=100` images: data are saved and the experiment ends). Then 3 timed scored blocks of 90 s with bistable
