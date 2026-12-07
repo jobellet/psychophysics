@@ -97,3 +97,7 @@ cluttered backgrounds); control trials then use the other items' controls.
 `search_r2` (2026-12-07): ambiguity-search round 2, 28 new images (refitted model with per-orientation leans, then rated good in both
 views and both mirror orientations by hand) + the same 20 anchors as `search_r1b`. 6 seeds are bistable-only.
 Retired sets are redirected in `index.html` (`REDIRECT`): `?set=search_r1b` now opens `search_r2`.
+
+**Pseudonym** (since 2026-12-07): without `?participant=` (or `pid`, `subject`, `PROLIFIC_PID`) in the link, the first screen asks for
+a pseudonym (letters, digits, - and _; remembered on the device). It becomes the start of the file name (`<pseudonym>_<YYYYMMDD-HHMMSS>.csv`)
+and the `subject_id` column; the random per-session id is kept in `session_id`.
