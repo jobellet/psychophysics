@@ -26,10 +26,10 @@
 "use strict";
 const P=new URLSearchParams(location.search);
 const APPS_URL=P.get("drive")||"https://script.google.com/macros/s/AKfycbwXe0Qpm7_2WNLc-dEEL3eltLl7n5ZCD7IKGCFtPtSrYcw9c_Y5JPQc-VK7MNuTAOUrfQ/exec";
-const SET=P.get("set")||"all";                         // "all": 1000 candidates, 64 px, duck first | "recheck": 454 images rated good in both views, 128 px, rabbit first
-const RECHECK=SET==="recheck";
+const SET=(P.get("set")||"all").replace(/[^A-Za-z0-9_-]/g,"");                         // "all": 1000 candidates, 64 px, duck first | "recheck": 454 images rated good in both views, 128 px, rabbit first
+const RECHECK=SET!=="all";   // any named set (recheck, search_r1b_rating, ...): stimuli_<set>.json, 128 px images, rabbit block first
 const FIRST=P.get("first")||(RECHECK?"rabbit":"duck"), SECOND=FIRST==="duck"?"rabbit":"duck";
-const IMGDIR=RECHECK?"stimuli128":"stimuli", LISTFILE=RECHECK?"stimuli_recheck.json":"stimuli.json";
+const IMGDIR=RECHECK?"stimuli128":"stimuli", LISTFILE=RECHECK?`stimuli_${SET}.json`:"stimuli.json";
 const imgPath=s=>`${IMGDIR}/s${String(s).padStart(5,"0")}.png`;
 const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/g,"_");
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
