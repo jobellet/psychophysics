@@ -54,6 +54,7 @@
     appsScriptToken: params.get("token") || "token_bistable_flip_google_app_script_iccOuUHVMmBVJKuEmYyujzvgjblHXroT",  // shared secret of the Drive-saving Apps Script (visible in the page source: it only blocks scripts that do not know it)
     // 2) DataPipe (pipe.jspsych.org) with its Google Drive storage backend.
     dataPipeExperimentId: params.get("pipe") || "",
+    saveTimeoutMs: num("save_timeout_ms", 20000), // per save attempt (3 attempts at most)
   };
 
   const PID_KEYS = ["PROLIFIC_PID", "pid", "participant", "subject"];
@@ -397,14 +398,20 @@
     let lastErr = "";
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const r = await fetch(CONFIG.appsScriptUrl, { method: "POST", headers, body });
-        const j = await r.json();
+        const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const tm = ctl ? setTimeout(() => ctl.abort(), CONFIG.saveTimeoutMs) : null; // a stalled request must never block the experiment
+        let j;
+        try {
+          const r = await fetch(CONFIG.appsScriptUrl, { method: "POST", headers, body, signal: ctl ? ctl.signal : undefined });
+          j = await r.json();
+        } finally { if (tm) clearTimeout(tm); }
         if (j && j.ok) return "ok";
         lastErr = (j && j.error) || "unknown error";
       } catch (e) {
         lastErr = String(e);
-        try { // some browsers/extensions block reading the redirected response: send blind
-          await fetch(CONFIG.appsScriptUrl, { method: "POST", mode: "no-cors", headers, body });
+        if (e && e.name === "AbortError") { lastErr = "no answer within " + CONFIG.saveTimeoutMs / 1000 + " s"; await sleep(500); continue; }
+        try { // some browsers/extensions block reading the redirected response: send blind (also time-limited)
+          await Promise.race([fetch(CONFIG.appsScriptUrl, { method: "POST", mode: "no-cors", headers, body }), sleep(CONFIG.saveTimeoutMs)]);
           return "sent (unverified)";
         } catch (e2) { /* retry */ }
       }
@@ -419,6 +426,15 @@
     if (CONFIG.appsScriptUrl) STATE.saveStatus = await postToDrive(csv);
     else STATE.saveStatus = CONFIG.dataPipeExperimentId ? "will be sent at the end" : "no remote saving configured";
   }
+
+  // a save step that shows what is happening (a silent wait looked like a frozen page)
+  const savingStep = () => ({
+    type: jsPsychCallFunction, async: true,
+    func: (done) => {
+      jsPsych.getDisplayElement().innerHTML = '<p style="margin-top:30vh;font-size:20px">Saving your data&hellip;</p>';
+      saveProgress().then(() => done(), () => done());
+    },
+  });
 
   function downloadLink() {
     const url = URL.createObjectURL(new Blob([jsPsych.data.get().csv()], { type: "text/csv" }));
@@ -489,7 +505,7 @@
             kb("<h2>Training done</h2><p>Now the real task begins. Press <b>space</b> or tap Continue.</p>"),
           ]
         : [
-            { type: jsPsychCallFunction, async: true, func: (done) => saveProgress().then(() => done()) },
+            savingStep(),
             kb(() => `<h2>${label} finished</h2><p>Block score: <b>${STATE.blockScore}</b> &nbsp; Total: <b>${STATE.score}</b></p>
                 <p class="bf-small">Data saving: ${STATE.saveStatus}</p>
                 <p>${blockIdx < CONFIG.nBlocks ? "Take a short break, then press <b>space</b> or tap Continue for the next block." : "Press <b>space</b> or tap Continue to finish."}</p>`),
@@ -535,7 +551,7 @@
     ];
     for (let b = 1; b <= CONFIG.nBlocks; b++) timeline.push(...blockTimeline(b, false));
 
-    timeline.push({ type: jsPsychCallFunction, async: true, func: (done) => saveProgress().then(() => done()) });
+
     if (CONFIG.dataPipeExperimentId && typeof jsPsychPipe !== "undefined") {
       timeline.push({
         type: jsPsychPipe, action: "save", experiment_id: CONFIG.dataPipeExperimentId,
@@ -545,8 +561,15 @@
     timeline.push({
       type: jsPsychHtmlButtonResponse, choices: ["Close"], on_start: unlockPage,
       stimulus: () => `<h2>Thank you!</h2><p>Your final score: <b>${STATE.score}</b></p>
-        <p class="${/^(ok|sent)/.test(STATE.saveStatus) ? "bf-status-ok" : "bf-status-warn"}">Data saving: ${STATE.saveStatus}</p>
-        <p class="bf-small">If saving failed, please ${downloadLink()} and send it to the experimenter.</p>`,
+        <p id="bf-final-status" class="bf-status-warn">Data saving: in progress&hellip;</p>
+        <p class="bf-small">If saving fails, please <span id="bf-final-dl">${downloadLink()}</span> and send it to the experimenter.</p>`,
+      on_load: () => {
+        saveProgress().then(() => {
+          const el = document.getElementById("bf-final-status");
+          if (el) { el.textContent = "Data saving: " + STATE.saveStatus; el.className = /^(ok|sent)/.test(STATE.saveStatus) ? "bf-status-ok" : "bf-status-warn"; }
+          const dl = document.getElementById("bf-final-dl"); if (dl) dl.innerHTML = downloadLink(); // includes everything
+        });
+      },
     });
 
     jsPsych.data.addProperties({ subject_id: subjectId });
