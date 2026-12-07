@@ -35,7 +35,8 @@ const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
 const FILE=`quality_${PID}_${stamp}.csv`;   // matches the Apps Script filename pattern <id>_YYYYMMDD-HHMMSS.csv
 const app=document.getElementById("app");
-const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set"];
+const MIRROR={};  // seed -> 0/1, mirror state in block 1 (block 2 uses the other one), drawn per image
+const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set","mirrored"];
 let status="not saved yet";
 function csv(){const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [HEAD.join(",")].concat(rows.map(r=>HEAD.map(h=>q(r[h]??"")).join(","))).join("\n")}
 async function save(){
@@ -53,15 +54,16 @@ function page(html,btn,cb){app.innerHTML=`<div class="page">${html}<p><button cl
 function runBlock(n,view,list,done){
   app.innerHTML=`<div id="hud"><span id="hb"></span><span id="hn"></span></div><div id="stage"><img id="img" alt=""></div><div id="btns"><button class="b" id="bad">Bad</button><button class="b" id="good">Good</button></div>`;
   const img=document.getElementById("img"); let i=0,t0=0,busy=false;
-  const rot=view==="rabbit"?"rotate(-90deg)":"none"; // rabbit = the anagram turned 90 deg counter-clockwise
+  // rabbit = the anagram turned 90 deg counter-clockwise; mirrored = flipped left-right on screen (as in the flip experiment)
+  const tf=(m)=>((m?"scaleX(-1) ":"")+(view==="rabbit"?"rotate(-90deg)":"")).trim()||"none";
   function show(){
     if(i>=list.length){document.removeEventListener("keydown",key);done();return}
     document.getElementById("hb").textContent=`Block ${n}: ${view} view`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
-    img.style.transform=rot; img.onload=()=>{t0=performance.now();busy=false}; img.src=imgPath(list[i].seed);
+    img.style.transform=tf(MIRROR[list[i].seed]^(n===2?1:0)); img.onload=()=>{t0=performance.now();busy=false}; img.src=imgPath(list[i].seed);
   }
   function answer(label){
     if(busy)return; busy=true; const rt=Math.round(performance.now()-t0), it=list[i];
-    rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET});
+    rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET,mirrored:(MIRROR[it.seed]^(n===2?1:0))?1:0});
     i++; if(i%50===0)save(); show();
   }
   function key(e){if(e.key==="g"||e.key==="ArrowRight")answer("good");else if(e.key==="b"||e.key==="ArrowLeft")answer("bad")}
@@ -70,6 +72,7 @@ function runBlock(n,view,list,done){
 }
 async function main(){
   const stim=await (await fetch(LISTFILE)).json(); stim.forEach((s,k)=>s.order=k);
+  const flips=shuffle(stim.map((_,k)=>k%2)); stim.forEach((s,k)=>{MIRROR[s.seed]=flips[k];});   // half the images start mirrored
   // preload all (about 3 MB)
   page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
   await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=imgPath(s.seed)})));
