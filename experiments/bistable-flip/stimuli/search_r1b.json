@@ -1,0 +1,446 @@
+{
+ "percept_a": "duck",
+ "percept_b": "rabbit",
+ "prompt_a": "a black and white drawing of a duck on a white background",
+ "prompt_b": "a black and white drawing of a rabbit on a white background",
+ "name": "search_r1b",
+ "items": [
+  {
+   "seed": 50364,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s50364_bistable.png",
+   "control_a": "s50364_control_a.png",
+   "control_b": "s50364_control_b.png"
+  },
+  {
+   "seed": 50616,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s50616_bistable.png"
+  },
+  {
+   "seed": 50724,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s50724_bistable.png",
+   "control_a": "s50724_control_a.png",
+   "control_b": "s50724_control_b.png"
+  },
+  {
+   "seed": 50905,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s50905_bistable.png"
+  },
+  {
+   "seed": 50976,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s50976_bistable.png",
+   "control_a": "s50976_control_a.png",
+   "control_b": "s50976_control_b.png"
+  },
+  {
+   "seed": 51182,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s51182_bistable.png"
+  },
+  {
+   "seed": 51248,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s51248_bistable.png",
+   "control_a": "s51248_control_a.png",
+   "control_b": "s51248_control_b.png"
+  },
+  {
+   "seed": 51553,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s51553_bistable.png",
+   "control_a": "s51553_control_a.png",
+   "control_b": "s51553_control_b.png"
+  },
+  {
+   "seed": 51636,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s51636_bistable.png"
+  },
+  {
+   "seed": 51846,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s51846_bistable.png"
+  },
+  {
+   "seed": 51876,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s51876_bistable.png",
+   "control_a": "s51876_control_a.png",
+   "control_b": "s51876_control_b.png"
+  },
+  {
+   "seed": 52620,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s52620_bistable.png",
+   "control_a": "s52620_control_a.png",
+   "control_b": "s52620_control_b.png"
+  },
+  {
+   "seed": 52698,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s52698_bistable.png",
+   "control_a": "s52698_control_a.png",
+   "control_b": "s52698_control_b.png"
+  },
+  {
+   "seed": 53602,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s53602_bistable.png",
+   "control_a": "s53602_control_a.png",
+   "control_b": "s53602_control_b.png"
+  },
+  {
+   "seed": 53909,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s53909_bistable.png"
+  },
+  {
+   "seed": 53927,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s53927_bistable.png",
+   "control_a": "s53927_control_a.png",
+   "control_b": "s53927_control_b.png"
+  },
+  {
+   "seed": 53961,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s53961_bistable.png",
+   "control_a": "s53961_control_a.png",
+   "control_b": "s53961_control_b.png"
+  },
+  {
+   "seed": 53967,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s53967_bistable.png"
+  },
+  {
+   "seed": 54219,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s54219_bistable.png",
+   "control_a": "s54219_control_a.png",
+   "control_b": "s54219_control_b.png"
+  },
+  {
+   "seed": 54482,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s54482_bistable.png",
+   "control_a": "s54482_control_a.png",
+   "control_b": "s54482_control_b.png"
+  },
+  {
+   "seed": 54896,
+   "role": "new",
+   "source": "round1",
+   "bistable": "s54896_bistable.png",
+   "control_a": "s54896_control_a.png",
+   "control_b": "s54896_control_b.png"
+  },
+  {
+   "seed": 50001,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s50001_bistable.png",
+   "control_a": "s50001_control_a.png",
+   "control_b": "s50001_control_b.png"
+  },
+  {
+   "seed": 50012,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s50012_bistable.png"
+  },
+  {
+   "seed": 50359,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s50359_bistable.png"
+  },
+  {
+   "seed": 50502,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s50502_bistable.png",
+   "control_a": "s50502_control_a.png",
+   "control_b": "s50502_control_b.png"
+  },
+  {
+   "seed": 50657,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s50657_bistable.png",
+   "control_a": "s50657_control_a.png",
+   "control_b": "s50657_control_b.png"
+  },
+  {
+   "seed": 50694,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s50694_bistable.png",
+   "control_a": "s50694_control_a.png",
+   "control_b": "s50694_control_b.png"
+  },
+  {
+   "seed": 50940,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s50940_bistable.png",
+   "control_a": "s50940_control_a.png",
+   "control_b": "s50940_control_b.png"
+  },
+  {
+   "seed": 52013,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s52013_bistable.png",
+   "control_a": "s52013_control_a.png",
+   "control_b": "s52013_control_b.png"
+  },
+  {
+   "seed": 52015,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s52015_bistable.png",
+   "control_a": "s52015_control_a.png",
+   "control_b": "s52015_control_b.png"
+  },
+  {
+   "seed": 52164,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s52164_bistable.png",
+   "control_a": "s52164_control_a.png",
+   "control_b": "s52164_control_b.png"
+  },
+  {
+   "seed": 52614,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s52614_bistable.png",
+   "control_a": "s52614_control_a.png",
+   "control_b": "s52614_control_b.png"
+  },
+  {
+   "seed": 52616,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s52616_bistable.png",
+   "control_a": "s52616_control_a.png",
+   "control_b": "s52616_control_b.png"
+  },
+  {
+   "seed": 53190,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s53190_bistable.png",
+   "control_a": "s53190_control_a.png",
+   "control_b": "s53190_control_b.png"
+  },
+  {
+   "seed": 53217,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s53217_bistable.png"
+  },
+  {
+   "seed": 53687,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s53687_bistable.png",
+   "control_a": "s53687_control_a.png",
+   "control_b": "s53687_control_b.png"
+  },
+  {
+   "seed": 54468,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s54468_bistable.png",
+   "control_a": "s54468_control_a.png",
+   "control_b": "s54468_control_b.png"
+  },
+  {
+   "seed": 54588,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s54588_bistable.png",
+   "control_a": "s54588_control_a.png",
+   "control_b": "s54588_control_b.png"
+  },
+  {
+   "seed": 54641,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s54641_bistable.png"
+  },
+  {
+   "seed": 54725,
+   "role": "new",
+   "source": "round1b",
+   "bistable": "s54725_bistable.png"
+  },
+  {
+   "seed": 18400,
+   "bistable": "s18400_bistable.png",
+   "control_a": "s18400_control_a.png",
+   "control_b": "s18400_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 17228,
+   "bistable": "s17228_bistable.png",
+   "control_a": "s17228_control_a.png",
+   "control_b": "s17228_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10179,
+   "bistable": "s10179_bistable.png",
+   "control_a": "s10179_control_a.png",
+   "control_b": "s10179_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10003,
+   "bistable": "s10003_bistable.png",
+   "control_a": "s10003_control_a.png",
+   "control_b": "s10003_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10321,
+   "bistable": "s10321_bistable.png",
+   "control_a": "s10321_control_a.png",
+   "control_b": "s10321_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10266,
+   "bistable": "s10266_bistable.png",
+   "control_a": "s10266_control_a.png",
+   "control_b": "s10266_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10779,
+   "bistable": "s10779_bistable.png",
+   "control_a": "s10779_control_a.png",
+   "control_b": "s10779_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10812,
+   "bistable": "s10812_bistable.png",
+   "control_a": "s10812_control_a.png",
+   "control_b": "s10812_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 18648,
+   "bistable": "s18648_bistable.png",
+   "control_a": "s18648_control_a.png",
+   "control_b": "s18648_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10345,
+   "bistable": "s10345_bistable.png",
+   "control_a": "s10345_control_a.png",
+   "control_b": "s10345_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10235,
+   "bistable": "s10235_bistable.png",
+   "control_a": "s10235_control_a.png",
+   "control_b": "s10235_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10761,
+   "bistable": "s10761_bistable.png",
+   "control_a": "s10761_control_a.png",
+   "control_b": "s10761_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10993,
+   "bistable": "s10993_bistable.png",
+   "control_a": "s10993_control_a.png",
+   "control_b": "s10993_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10983,
+   "bistable": "s10983_bistable.png",
+   "control_a": "s10983_control_a.png",
+   "control_b": "s10983_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10622,
+   "bistable": "s10622_bistable.png",
+   "control_a": "s10622_control_a.png",
+   "control_b": "s10622_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10263,
+   "bistable": "s10263_bistable.png",
+   "control_a": "s10263_control_a.png",
+   "control_b": "s10263_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10868,
+   "bistable": "s10868_bistable.png",
+   "control_a": "s10868_control_a.png",
+   "control_b": "s10868_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10089,
+   "bistable": "s10089_bistable.png",
+   "control_a": "s10089_control_a.png",
+   "control_b": "s10089_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10293,
+   "bistable": "s10293_bistable.png",
+   "control_a": "s10293_control_a.png",
+   "control_b": "s10293_control_b.png",
+   "role": "anchor"
+  },
+  {
+   "seed": 10018,
+   "bistable": "s10018_bistable.png",
+   "control_a": "s10018_control_a.png",
+   "control_b": "s10018_control_b.png",
+   "role": "anchor"
+  }
+ ],
+ "note": "ambiguity search round 1b (2026-12-07): 40 seeds rated good in both views by J.B. (21 from round 1, 19 new) + 20 anchors; 12 seeds bistable-only (their controls had cluttered backgrounds)"
+}

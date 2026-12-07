@@ -122,7 +122,10 @@
   // Seeds are cycled through a shuffled pool, never the same seed twice in a row.
   function nextEntry(poolName) {
     const pool = STATE.pools;
-    const refill = () => (pool[poolName] = shuffle(STATE.stimuli.slice()));
+    // items may come without controls (bistable-only seeds, e.g. when their controls had cluttered backgrounds): the control pool
+    // uses only items that have both controls
+    const eligible = poolName === "control" ? STATE.stimuli.filter((e) => e.control_a && e.control_b) : STATE.stimuli.filter((e) => e.bistable);
+    const refill = () => (pool[poolName] = shuffle(eligible.slice()));
     if (!pool[poolName] || pool[poolName].length === 0) refill();
     let e = pool[poolName].pop();
     if (e.seed === STATE.lastSeed) {
@@ -507,7 +510,7 @@
     STATE.stimuli = setJson.items;
     STATE.set = { name: setJson.name, percept_a: setJson.percept_a, percept_b: setJson.percept_b };
     const images = [];
-    STATE.stimuli.forEach((s) => images.push(`stimuli/${CONFIG.stimSet}/${s.bistable}`, `stimuli/${CONFIG.stimSet}/${s.control_a}`, `stimuli/${CONFIG.stimSet}/${s.control_b}`));
+    STATE.stimuli.forEach((s) => [s.bistable, s.control_a, s.control_b].filter(Boolean).forEach((f) => images.push(`stimuli/${CONFIG.stimSet}/${f}`)));
 
     const timeline = [
       { type: jsPsychPreload, images, message: "<p>Loading images…</p>" },
