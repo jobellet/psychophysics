@@ -35,7 +35,6 @@ const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
 const FILE=`quality_${PID}_${stamp}.csv`;   // matches the Apps Script filename pattern <id>_YYYYMMDD-HHMMSS.csv
 const app=document.getElementById("app");
-const MIRROR={};  // seed -> 0/1, mirror state in block 1 (block 2 uses the other one), drawn per image
 const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set","mirrored"];
 let status="not saved yet";
 function csv(){const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [HEAD.join(",")].concat(rows.map(r=>HEAD.map(h=>q(r[h]??"")).join(","))).join("\n")}
@@ -50,6 +49,11 @@ async function save(){
   status="SAVE FAILED (use the download link at the end)";
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function twice(items){ // each image unmirrored and mirrored, random order, never the same image twice in a row
+  let L=[];
+  for(let attempt=0;attempt<200;attempt++){L=shuffle(items.flatMap(x=>[{...x,mir:0},{...x,mir:1}])); if(L.every((x,k)=>k===0||x.seed!==L[k-1].seed)) break;}
+  return L;
+}
 function page(html,btn,cb){app.innerHTML=`<div class="page">${html}<p><button class="go" id="go">${btn}</button></p></div>`;document.getElementById("go").onclick=cb}
 function runBlock(n,view,list,done){
   app.innerHTML=`<div id="hud"><span id="hb"></span><span id="hn"></span></div><div id="stage"><img id="img" alt=""></div><div id="btns"><button class="b" id="bad">Bad</button><button class="b" id="good">Good</button></div>`;
@@ -59,11 +63,11 @@ function runBlock(n,view,list,done){
   function show(){
     if(i>=list.length){document.removeEventListener("keydown",key);done();return}
     document.getElementById("hb").textContent=`Block ${n}: ${view} view`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
-    img.style.transform=tf(MIRROR[list[i].seed]^(n===2?1:0)); img.onload=()=>{t0=performance.now();busy=false}; img.src=imgPath(list[i].seed);
+    img.style.transform=tf(list[i].mir); img.onload=()=>{t0=performance.now();busy=false}; img.src=imgPath(list[i].seed);
   }
   function answer(label){
     if(busy)return; busy=true; const rt=Math.round(performance.now()-t0), it=list[i];
-    rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET,mirrored:(MIRROR[it.seed]^(n===2?1:0))?1:0});
+    rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET,mirrored:it.mir});
     i++; if(i%50===0)save(); show();
   }
   function key(e){if(e.key==="g"||e.key==="ArrowRight")answer("good");else if(e.key==="b"||e.key==="ArrowLeft")answer("bad")}
@@ -72,15 +76,15 @@ function runBlock(n,view,list,done){
 }
 async function main(){
   const stim=await (await fetch(LISTFILE)).json(); stim.forEach((s,k)=>s.order=k);
-  const flips=shuffle(stim.map((_,k)=>k%2)); stim.forEach((s,k)=>{MIRROR[s.seed]=flips[k];});   // half the images start mirrored
   // preload all (about 3 MB)
   page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
   await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=imgPath(s.seed)})));
   const word=v=>v==="duck"?"duck":"rabbit";
-  page(`<h2>Image quality rating</h2><p><b>Block 1.</b> Each picture should look like a good <b>${word(FIRST)}</b>. Tap <b>Good</b> if it clearly looks like a ${word(FIRST)} (clean, no second animal, no frame or clutter), <b>Bad</b> otherwise. Go fast: your first impression counts, and your reaction time is recorded.</p><p class="small">Keyboard: B or &larr; = Bad, G or &rarr; = Good. ${stim.length} images.</p>`,"Start",()=>{
-    runBlock(1,FIRST,shuffle(stim),()=>{
-      const good=new Set(rows.filter(r=>r.block===1&&r.label==="good").map(r=>r.seed)), l2=shuffle(stim.filter(s=>good.has(s.seed)));
-      save().then(()=>page(`<h2>Block 2</h2><p>You called ${l2.length} images good as a ${word(FIRST)}. Now the same pictures are shown so that they should look like a <b>${word(SECOND)}</b>. Tap <b>Good</b> for a clear ${word(SECOND)}, <b>Bad</b> otherwise.</p>`,"Start block 2",()=>{
+  page(`<h2>Image quality rating</h2><p><b>Block 1.</b> Each picture should look like a good <b>${word(FIRST)}</b>. Tap <b>Good</b> if it clearly looks like a ${word(FIRST)} (clean, no second animal, no frame or clutter), <b>Bad</b> otherwise. Go fast: your first impression counts, and your reaction time is recorded.</p><p class="small">Keyboard: B or &larr; = Bad, G or &rarr; = Good. ${stim.length} images, each shown twice (normal and mirrored).</p>`,"Start",()=>{
+    runBlock(1,FIRST,twice(stim),()=>{
+      const cnt={}; rows.filter(r=>r.block===1&&r.label==="good").forEach(r=>{cnt[r.seed]=(cnt[r.seed]||0)+1});
+      const good=new Set(Object.keys(cnt).filter(k=>cnt[k]===2).map(Number)), l2=twice(stim.filter(s=>good.has(s.seed)));  // good in BOTH orientations
+      save().then(()=>page(`<h2>Block 2</h2><p>You called ${l2.length/2} images good as a ${word(FIRST)} in both orientations. Now the same pictures are shown so that they should look like a <b>${word(SECOND)}</b>. Tap <b>Good</b> for a clear ${word(SECOND)}, <b>Bad</b> otherwise.</p>`,"Start block 2",()=>{
         runBlock(2,SECOND,l2,async()=>{
           app.innerHTML=`<div class="page"><h2>Done</h2><p>Saving...</p></div>`; await save();
           const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));
