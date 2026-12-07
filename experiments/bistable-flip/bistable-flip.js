@@ -58,11 +58,13 @@
   };
 
   const PID_KEYS = ["PROLIFIC_PID", "pid", "participant", "subject"];
-  const subjectId =
-    PID_KEYS.map((k) => params.get(k)).find(Boolean) || "S" + Math.random().toString(36).slice(2, 12);
+  const urlId = PID_KEYS.map((k) => params.get(k)).find(Boolean);
+  // without an id in the link, the first screen asks for a pseudonym (remembered on this device); the random id is kept as session id
+  let subjectId = urlId || "S" + Math.random().toString(36).slice(2, 12);
+  const sessionId = subjectId;
   const startIso = new Date().toISOString();
   const stamp = startIso.replace(/[-:]/g, "").replace(/\..*/, "").replace("T", "-");
-  const filename = `${subjectId.replace(/[^A-Za-z0-9_-]/g, "_")}_${stamp}.csv`;
+  let filename = `${subjectId.replace(/[^A-Za-z0-9_-]/g, "_")}_${stamp}.csv`;
 
   // ------------------------------------------------------------------ random
   const sessionSeed = (Math.random() * 2 ** 32) >>> 0; // logged: the trial sequence can be regenerated
@@ -528,7 +530,30 @@
     const images = [];
     STATE.stimuli.forEach((s) => [s.bistable, s.control_a, s.control_b].filter(Boolean).forEach((f) => images.push(`stimuli/${CONFIG.stimSet}/${f}`)));
 
+    const cleanPseudo = (v) => String(v || "").trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+    let pseudo = "";
+    try { pseudo = cleanPseudo(localStorage.getItem("bistable-flip-pseudo")); } catch (e) { /* ignore */ }
+    const pseudoScreen = {
+      type: jsPsychHtmlButtonResponse, choices: ["Continue"],
+      stimulus: `<h2>Welcome</h2><p>Please enter a <b>pseudonym</b> (letters, digits, - or _).<br>Use the same one every time you take part.</p>
+        <p><input id="bf-pseudo" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"
+            style="font-size:22px;padding:8px 12px;width:240px;border:2px solid #1f2937;border-radius:10px" value="${pseudo}"></p>
+        <p class="bf-small">Only this pseudonym and your answers are stored.</p>`,
+      on_load: () => {
+        const inp = document.getElementById("bf-pseudo"), btn = document.querySelector(".jspsych-btn");
+        const upd = () => { pseudo = cleanPseudo(inp.value); btn.disabled = pseudo.length === 0; };
+        inp.addEventListener("input", upd); inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && pseudo) btn.click(); });
+        upd(); inp.focus();
+      },
+      on_finish: (d) => {
+        try { localStorage.setItem("bistable-flip-pseudo", pseudo); } catch (e) { /* ignore */ }
+        subjectId = pseudo; filename = `${pseudo}_${stamp}.csv`;
+        jsPsych.data.addProperties({ subject_id: subjectId, pseudonym: pseudo, session_id: sessionId, filename });
+        d.event = "pseudonym";
+      },
+    };
     const timeline = [
+      ...(urlId ? [] : [pseudoScreen]),
       { type: jsPsychPreload, images, message: "<p>Loading images…</p>" },
       {
         type: jsPsychCallFunction, func: () => {},
@@ -538,6 +563,7 @@
           user_agent: navigator.userAgent, screen_w: screen.width, screen_h: screen.height,
           config_json: JSON.stringify({ ...CONFIG, appsScriptToken: undefined }),
         },
+        on_finish: (d) => { d.filename = filename; },   // the pseudonym (if any) is known by now
       },
       kb(`<h2>Turn it upright</h2>
         <p>Each picture is tilted. Put it <b>upright</b> as fast as you can:</p>
@@ -572,7 +598,7 @@
       },
     });
 
-    jsPsych.data.addProperties({ subject_id: subjectId });
+    jsPsych.data.addProperties({ subject_id: subjectId, session_id: sessionId });
     jsPsych.run(timeline);
   }
 
