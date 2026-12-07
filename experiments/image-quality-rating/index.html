@@ -75,7 +75,10 @@ function runBlock(n,view,list,done){
   document.addEventListener("keydown",key); show();
 }
 async function main(){
-  const stim=await (await fetch(LISTFILE)).json(); stim.forEach((s,k)=>s.order=k);
+  let stim;
+  try{const r=await fetch(LISTFILE); if(!r.ok) throw new Error(r.status); stim=await r.json();}
+  catch(e){app.innerHTML=`<div class="page"><h2>Image set not found</h2><p>"${SET}" (${LISTFILE}) is not available (${e}). Check the link.</p></div>`; return;}
+  stim.forEach((s,k)=>s.order=k);
   // preload all (about 3 MB)
   page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
   await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=imgPath(s.seed)})));
