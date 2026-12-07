@@ -18,3 +18,7 @@ URL: `index.html?participant=NAME` (optional `&drive=<apps-script-url>`). Keyboa
 Any `set` other than `all` loads `stimuli_<name>.json` with 128 px images from `stimuli128/`, rabbit block first. `search_r1b_rating`
 (2026-12-07): 100 candidates of the ambiguity search (40 round-1 picks + 60 new ones that passed the quality classifier and the
 rabbit-view quadrant check); `source` = round1 | round1b.
+
+**Mirroring (since 2026-12-07)**: in both blocks every image is shown twice, normal and mirrored left-right (random order, never back to
+back), as in the flip experiment where each image appears mirrored half the time. Block 2 gets only the images rated good in BOTH
+orientations of block 1. Column `mirrored` (0/1) per answer.
