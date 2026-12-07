@@ -47,6 +47,14 @@
     </style>
   </head>
   <body>
+    <script>
+      // Retired stimulus sets: old links are sent to their replacement (other URL parameters are kept).
+      (function () {
+        var REDIRECT = { search_r1b: "search_r2" };
+        var p = new URLSearchParams(window.location.search), set = p.get("set");
+        if (set && REDIRECT[set]) { p.set("set", REDIRECT[set]); window.location.replace(window.location.pathname + "?" + p.toString()); }
+      })();
+    </script>
     <script src="https://unpkg.com/jspsych@8.0.0"></script>
     <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.0.0"></script>
     <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.0.0"></script>
