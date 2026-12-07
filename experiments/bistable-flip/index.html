@@ -38,6 +38,12 @@
                                       justify-content: space-between; background: transparent; pointer-events: none; }
       body.bf-landscape .bf-btn { pointer-events: auto; flex: none; width: 21vw; height: calc(100vh - 16px); }
       .bf-status-ok { color: #15803d; } .bf-status-warn { color: #b45309; }
+      .bf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+      .bf-btn .bf-wheel { flex: none; pointer-events: none; }
+      .bf-map { display: flex; justify-content: center; gap: 28px; margin: 14px 0; flex-wrap: wrap; }
+      .bf-map-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 150px; font-size: 16px; }
+      .bf-warn { color: #b91c1c; font-size: 20px; }
+      body.bf-mobile .bf-btn { flex-direction: column; gap: 2px; font-size: 18px; }
     </style>
   </head>
   <body>

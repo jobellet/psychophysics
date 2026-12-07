@@ -27,9 +27,14 @@
   const num = (k, d) => (params.has(k) && Number.isFinite(+params.get(k)) ? +params.get(k) : d);
 
   const CONFIG = {
-    nBlocks: num("blocks", 3),
+    nBlocks: num("blocks", 4),
     blockSeconds: num("block_s", 90),          // duration of each scored block
     trainStreak: num("train_streak", 10),      // training: control images only, until this many correct in a row
+    startStreak: num("start_controls", 5),     // every block starts with control images only, until this many correct in a row
+    catchStreak: num("catch_streak", 5),       // a wrong (or timed-out) control in a block -> control images only until this many correct in a row
+    // ?swap=1: the button -> rotation mapping is reversed in every other block (blocks 2, 4, ...): left button = clockwise,
+    // right button = anticlockwise. Default (and always in training and block 1): left = anticlockwise, right = clockwise.
+    swapMapping: params.get("swap") === "1",
     maxTrainingTrials: num("max_train", 100),  // safety stop if the participant never reaches the streak
     bagSize: num("bag", 20),                    // mirror/side balancing: shuffled bags of this size (0 = independent coin flips)
     pBistable: num("p_bistable", 0.75),        // proportion of bistable images (training: controls only)
@@ -89,6 +94,9 @@
     blockStart: 0,
     blockMs: CONFIG.blockSeconds * 1000,
     streak: 0,         // consecutive correct turns in training
+    phase: "training", // training | block_start (controls only) | catch (controls only after an error) | main
+    controlStreak: 0,  // consecutive correct control turns within the current block
+    mapping: "standard", // standard: left = anticlockwise, right = clockwise | reversed: left = clockwise, right = anticlockwise
     blockScore: 0,
     score: 0,
     trialInBlock: 0,
@@ -139,10 +147,48 @@
     ]);
     const e = nextEntry("control");
     STATE.lastSeed = e.seed;
-    // control_a = duck (upright after a RIGHT/clockwise turn); control_b = rabbit (LEFT turn). Mirroring swaps.
-    const correct = type === "control_a" ? (mirrored ? "left" : "right") : mirrored ? "right" : "left";
-    return { seed: e.seed, type, file: e[type], mirrored, correct };
+    // control_a = duck (upright after a CLOCKWISE turn); control_b = rabbit (ANTICLOCKWISE turn). Mirroring swaps.
+    const correctTurn = type === "control_a" ? (mirrored ? "ccw" : "cw") : mirrored ? "cw" : "ccw";
+    return { seed: e.seed, type, file: e[type], mirrored, correctTurn };
   }
+
+  // ------------------------------------------------------- button mapping + wheel icons
+  const mappingForBlock = (b) => (CONFIG.swapMapping && b >= 1 && b % 2 === 0 ? "reversed" : "standard");
+  const turnOf = (side, mapping) => (mapping === "standard" ? (side === "left" ? "ccw" : "cw") : side === "left" ? "cw" : "ccw");
+  const sideOf = (turn, mapping) => (["left", "right"].find((s) => turnOf(s, mapping) === turn));
+  const turnWord = (turn) => (turn === "cw" ? "clockwise" : "anticlockwise");
+  // A wheel with a curved arrow that follows the rim. The arrow always points towards the button's side; it runs along the
+  // TOP of the wheel for an anticlockwise turn and along the BOTTOM for a clockwise turn (the arrow shows the rim's motion).
+  let iconId = 0;
+  function wheelIcon(side, turn, px = 56) {
+    const id = `bfarrow${iconId++}`, c = 32, r = 15, R = 25;
+    const top = (turn === "ccw" && side === "left") || (turn === "cw" && side === "right");
+    const angs = top ? [40, 140] : [220, 320];                          // degrees, counter-clockwise from 3 o'clock
+    const pt = (deg) => [c + R * Math.cos((deg * Math.PI) / 180), c - R * Math.sin((deg * Math.PI) / 180)];
+    // the arrow starts on the far side and ends (arrow head) on the button's side
+    const [p1, p2] = angs.map(pt).sort((u, v) => u[0] - v[0]);          // left end point, right end point
+    const [a, b] = side === "left" ? [p2, p1] : [p1, p2];
+    const sweep = turn === "cw" ? 1 : 0;                                // SVG sweep 1 = clockwise on screen (top: left->right, bottom: right->left)
+    const spokes = [0, 60, 120].map((d) => {
+      const x = r * Math.cos((d * Math.PI) / 180), y = r * Math.sin((d * Math.PI) / 180);
+      return `<line x1="${c - x}" y1="${c - y}" x2="${c + x}" y2="${c + y}"/>`;
+    }).join("");
+    return `<svg class="bf-wheel" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+      <g stroke="#1f2937" stroke-width="2.5" fill="none"><circle cx="${c}" cy="${c}" r="${r}"/>${spokes}<circle cx="${c}" cy="${c}" r="3" fill="#1f2937"/></g>
+      <path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} A${R},${R} 0 0 ${sweep} ${b[0].toFixed(1)},${b[1].toFixed(1)}"
+            stroke="#2563eb" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#${id})"/></svg>`;
+  }
+  const buttonHtml = (side, mapping, px) => {
+    const t = turnOf(side, mapping);
+    return side === "left" ? `${wheelIcon(side, t, px)}<span>${turnWord(t)}</span>` : `<span>${turnWord(t)}</span>${wheelIcon(side, t, px)}`;
+  };
+  const mappingHtml = (mapping) => `
+    <div class="bf-map">
+      <div class="bf-map-col">${wheelIcon("left", turnOf("left", mapping), 96)}<div><b>Left</b> button / <b>&larr;</b> key</div><div>turns the picture <b>${turnWord(turnOf("left", mapping))}</b></div></div>
+      <div class="bf-map-col">${wheelIcon("right", turnOf("right", mapping), 96)}<div><b>Right</b> button / <b>&rarr;</b> key</div><div>turns the picture <b>${turnWord(turnOf("right", mapping))}</b></div></div>
+    </div>`;
 
   // ------------------------------------------------------------------ layout
   // Phones/tablets (coarse pointer or narrow screen): the two turn buttons are fixed at the bottom
@@ -167,7 +213,9 @@
 
     trial(display_element) {
       const st = STATE;
-      const stim = nextStimulus(st.practice); // training: controls only
+      const stim = nextStimulus(st.practice || st.phase !== "main"); // training, block start and catch phases: controls only
+      const mapping = st.mapping, phase = st.phase;
+      if (stim.correctTurn) stim.correct = sideOf(stim.correctTurn, mapping); // button that makes the control upright
       st.trialInBlock += 1;
       st.trialGlobal += 1;
       const trialInBlock = st.trialInBlock;
@@ -191,8 +239,8 @@
           </div>
         </div>
         <div id="bf-buttons">
-          <button class="bf-btn" data-side="left">&#x27F2; Turn left</button>
-          <button class="bf-btn" data-side="right">Turn right &#x27F3;</button>
+          <button class="bf-btn" data-side="left">${buttonHtml("left", mapping, L.mobile ? 52 : 40)}</button>
+          <button class="bf-btn" data-side="right">${buttonHtml("right", mapping, L.mobile ? 52 : 40)}</button>
         </div>
         <div class="bf-hint">&larr; / &rarr; keys, or click the buttons</div>`;
 
@@ -224,21 +272,25 @@
           finished = true;
           cleanup();
           const timedOut = resp.side === null;
+          const turn = timedOut ? null : turnOf(resp.side, mapping);
           let points = 0, correct = null;
           if (!timedOut) {
             if (stim.type === "bistable") points = 1;
-            else { correct = resp.side === stim.correct; points = correct ? 1 : -1; }
+            else { correct = turn === stim.correctTurn; points = correct ? 1 : -1; }
           }
-          // Percept A is upright after a 45 deg clockwise (right) turn, percept B after a counter-clockwise (left)
-          // turn; mirroring the image swaps the sides.
+          // Percept A is upright after a 45 deg clockwise turn, percept B after an anticlockwise turn; mirroring the image
+          // swaps them. Which button gives which turn depends on the block's mapping.
           let perceptCode = null;
-          if (stim.type === "bistable" && !timedOut) {
-            const sideA = stim.mirrored ? "left" : "right";
-            perceptCode = resp.side === sideA ? "A" : "B";
-          }
+          if (stim.type === "bistable" && !timedOut) perceptCode = turn === (stim.mirrored ? "ccw" : "cw") ? "A" : "B";
           const perceptLabel = perceptCode === "A" ? st.set.percept_a : perceptCode === "B" ? st.set.percept_b : null;
-          if (!st.practice) { st.score += points; st.blockScore += points; }
-          else st.streak = correct === true ? st.streak + 1 : 0; // timeout or wrong turn resets the streak
+          if (!st.practice) {
+            st.score += points; st.blockScore += points;
+            if (stim.type !== "bistable") {   // controls drive the block-start and catch phases; a timeout counts as an error
+              st.controlStreak = correct === true ? st.controlStreak + 1 : 0;
+              if (st.phase === "main" && correct !== true) st.phase = "catch";
+              else if (st.phase !== "main" && st.controlStreak >= (st.phase === "catch" ? CONFIG.catchStreak : CONFIG.startStreak)) st.phase = "main";
+            }
+          } else st.streak = correct === true ? st.streak + 1 : 0; // timeout or wrong turn resets the streak
 
           const data = {
             event: "flip_trial",
@@ -251,8 +303,13 @@
             stim_type: stim.type,            // bistable | control_a (percept A) | control_b (percept B)
             stim_file: stim.file,
             mirrored: stim.mirrored,         // image flipped left-right
-            correct_response: stim.correct,  // left | right | null (bistable)
-            response: resp.side,             // left | right | null (timeout)
+            correct_response: stim.correct || null, // button that makes a control upright: left | right | null (bistable)
+            correct_turn: stim.correctTurn || null, // cw | ccw | null (bistable)
+            response: resp.side,             // button: left | right | null (timeout)
+            turn: turn,                      // rotation made: cw | ccw | null (timeout)
+            button_mapping: mapping,         // standard (left = anticlockwise) | reversed (left = clockwise)
+            phase: st.practice ? "training" : phase, // training | block_start | catch | main (at the time of this trial)
+            control_streak: st.practice ? st.streak : st.controlStreak, // after this trial
             response_source: resp.source,    // key | pointer | null
             rt_ms: resp.rt,                  // from stimulus onset (post-paint estimate)
             timed_out: timedOut,
@@ -276,7 +333,7 @@
 
           if (!timedOut) {
             rot.style.transition = CONFIG.rotateMs > 0 ? `transform ${CONFIG.rotateMs}ms ease-out` : "none";
-            rot.style.transform = `translate(-50%, -50%) rotate(${resp.side === "right" ? 45 : -45}deg)`;
+            rot.style.transform = `translate(-50%, -50%) rotate(${turn === "cw" ? 45 : -45}deg)`;
           }
           if (CONFIG.trialFeedback) {
             flash.textContent = timedOut ? "Too slow" : st.practice ? (correct ? "Correct" : "Wrong")
@@ -395,11 +452,17 @@
   function blockTimeline(blockIdx, practice) {
     const label = practice ? "Training" : `Block ${blockIdx} of ${CONFIG.nBlocks}`;
     const length = practice ? `until you get ${CONFIG.trainStreak} in a row right` : `${CONFIG.blockSeconds} seconds`;
+    const mapping = mappingForBlock(blockIdx);
+    const changed = CONFIG.swapMapping && blockIdx >= 2;   // with ?swap=1 the mapping changes at every scored block from block 2 on
     const begin = () => {
       STATE.blockIdx = blockIdx; STATE.practice = practice; STATE.trialInBlock = 0; STATE.blockScore = 0; STATE.streak = 0;
+      STATE.mapping = mapping; STATE.phase = practice ? "training" : CONFIG.startStreak > 0 ? "block_start" : "main"; STATE.controlStreak = 0;
     };
+    const mapNote = changed
+      ? `<p class="bf-warn"><b>Attention: the buttons ${mapping === "reversed" ? "are now REVERSED" : "are back to normal"}.</b></p>`
+      : CONFIG.swapMapping && !practice && blockIdx === 1 ? `<p class="bf-small">Same buttons as in the training.</p>` : "";
     return [
-      kb(`<h2>${label}</h2><p>${length}</p><p>Press <b>space</b> or tap Continue to start.</p>`, { on_start: begin }),
+      kb(`<h2>${label}</h2>${mapNote}${mappingHtml(mapping)}<p>${length}</p><p>Press <b>space</b> or tap Continue to start.</p>`, { on_start: begin }),
       {
         type: jsPsychHtmlKeyboardResponse, stimulus: "<h1>Get ready</h1>", choices: "NO_KEYS", trial_duration: 1200,
         on_finish: () => { STATE.blockStart = performance.now(); STATE.blockStartEpoch = Date.now(); },
@@ -459,8 +522,10 @@
       },
       kb(`<h2>Turn it upright</h2>
         <p>Each picture is tilted. Put it <b>upright</b> as fast as you can:</p>
-        <p><b>&larr;</b> (or the <b>Turn left</b> button) turns the picture 45&deg; to the left,<br>
-           <b>&rarr;</b> (or the <b>Turn right</b> button) turns it 45&deg; to the right.</p>
+        <p>Two buttons (or the <b>&larr;</b> / <b>&rarr;</b> keys) turn the picture 45&deg;, one clockwise, the other anticlockwise:</p>
+        ${mappingHtml("standard")}
+        <p>The blue arrow on each button shows how the picture will turn.</p>
+        ${CONFIG.swapMapping ? "<p><b>Careful:</b> in some blocks the two buttons swap roles. You will be told before each block.</p>" : ""}
         <p>You collect points: try to get as many as possible.</p>
         <p>First comes a short training.</p>`),
       ...blockTimeline(0, true),
