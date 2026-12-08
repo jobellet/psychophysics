@@ -101,3 +101,5 @@ Retired sets are redirected in `index.html` (`REDIRECT`): `?set=search_r1b` now 
 **Pseudonym** (since 2026-12-07): without `?participant=` (or `pid`, `subject`, `PROLIFIC_PID`) in the link, the first screen asks for
 a pseudonym (letters, digits, - and _; remembered on the device). It becomes the start of the file name (`<pseudonym>_<YYYYMMDD-HHMMSS>.csv`)
 and the `subject_id` column; the random per-session id is kept in `session_id`.
+
+`search_r4` (2026-12-08): round 4, 8 new images (diversity limit + strict mirrored rating) + the same 20 anchors.
