@@ -28,3 +28,6 @@ Careful review of every image that has never been rated bad (369 on 2026-12-08: 
 once, as the 45-degree diamond of the flip experiment (256 px, half mirrored at random, column `mirrored`), no time pressure. Good =
 both percepts clean AND each can be seen without the other. Saved every 20 images; rated seeds are remembered on the device, so the
 same link resumes where you stopped. Column `view` = diamond.
+`review_species` (2026-12-08): 50 candidates per new species pair (duck/cat, duck/squirrel, rabbit/cat, rabbit/squirrel, cat/squirrel),
+picked from 1000 per pair by CLIP red flags (validated on the duck/rabbit ratings) with at most 2 per family. Image ids are
+100000 x (pair number 1-5) + seed; `source` = `<pair>:<seed>`. Use `?mode=diamond&set=review_species`.
