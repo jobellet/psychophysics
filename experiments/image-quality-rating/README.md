@@ -37,3 +37,5 @@ For each seed 11 versions from `bistable_image_generator/scripts/cursor_variants
 denoising step 12/16/20/24/27, 0 = both percepts throughout (the anagram), +1..+5 = only percept B after step 27/24/20/16/12. The
 slider starts at a random position; the rater picks the most bistable version or "none". Logged: `label` = chosen position (or none),
 `start_pos`, `moves`, `mirrored`. `cursor_b1`: 60 seeds (30 rated good, 30 rated bad before; all six animal pairs).
+`cursor_b2` (2026-12-08): the same seeds with a finer slider, 25 versions (positions -12..+12: one percept only after step
+6, 8, ..., 28; 0 = both), images in `stimuli_cursor2/`; set items carry `n` = positions per side.
