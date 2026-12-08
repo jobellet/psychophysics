@@ -22,3 +22,9 @@ rabbit-view quadrant check); `source` = round1 | round1b.
 **Mirroring (since 2026-12-07)**: in both blocks every image is shown twice, normal and mirrored left-right (random order, never back to
 back), as in the flip experiment where each image appears mirrored half the time. Block 2 gets only the images rated good in BOTH
 orientations of block 1. Column `mirrored` (0/1) per answer.
+
+## Diamond review (`?mode=diamond&set=review_diamond`, since 2026-12-08)
+Careful review of every image that has never been rated bad (369 on 2026-12-08: 273 pre-search, 96 from the search rounds). Each image
+once, as the 45-degree diamond of the flip experiment (256 px, half mirrored at random, column `mirrored`), no time pressure. Good =
+both percepts clean AND each can be seen without the other. Saved every 20 images; rated seeds are remembered on the device, so the
+same link resumes where you stopped. Column `view` = diamond.

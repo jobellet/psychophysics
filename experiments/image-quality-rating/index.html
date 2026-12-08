@@ -29,7 +29,8 @@ const APPS_URL=P.get("drive")||"https://script.google.com/macros/s/AKfycbwXe0Qpm
 const SET=(P.get("set")||"all").replace(/[^A-Za-z0-9_-]/g,"");                         // "all": 1000 candidates, 64 px, duck first | "recheck": 454 images rated good in both views, 128 px, rabbit first
 const RECHECK=SET!=="all";   // any named set (recheck, search_r1b_rating, ...): stimuli_<set>.json, 128 px images, rabbit block first
 const FIRST=P.get("first")||(RECHECK?"rabbit":"duck"), SECOND=FIRST==="duck"?"rabbit":"duck";
-const IMGDIR=RECHECK?"stimuli128":"stimuli", LISTFILE=RECHECK?`stimuli_${SET}.json`:"stimuli.json";
+const DIAMOND=P.get("mode")==="diamond";   // careful review: each image once as the 45-degree diamond, 256 px, no time pressure, resumable
+const IMGDIR=DIAMOND?"stimuli256":RECHECK?"stimuli128":"stimuli", LISTFILE=RECHECK?`stimuli_${SET}.json`:"stimuli.json";
 const imgPath=s=>`${IMGDIR}/s${String(s).padStart(5,"0")}.png`;
 const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/g,"_");
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
@@ -56,10 +57,11 @@ function twice(items){ // each image unmirrored and mirrored, random order, neve
 }
 function page(html,btn,cb){app.innerHTML=`<div class="page">${html}<p><button class="go" id="go">${btn}</button></p></div>`;document.getElementById("go").onclick=cb}
 function runBlock(n,view,list,done){
+  if(view==="diamond") setTimeout(()=>{const im=document.getElementById("img"); if(im){im.style.width=im.style.height="min(62vw,38vh,330px)"; im.style.border="none";}},0);
   app.innerHTML=`<div id="hud"><span id="hb"></span><span id="hn"></span></div><div id="stage"><img id="img" alt=""></div><div id="btns"><button class="b" id="bad">Bad</button><button class="b" id="good">Good</button></div>`;
   const img=document.getElementById("img"); let i=0,t0=0,busy=false;
   // rabbit = the anagram turned 90 deg counter-clockwise; mirrored = flipped left-right on screen (as in the flip experiment)
-  const tf=(m)=>((m?"scaleX(-1) ":"")+(view==="rabbit"?"rotate(-90deg)":"")).trim()||"none";
+  const tf=(m)=>((m?"scaleX(-1) ":"")+(view==="rabbit"?"rotate(-90deg)":view==="diamond"?"rotate(-45deg)":"")).trim()||"none";
   function show(){
     if(i>=list.length){document.removeEventListener("keydown",key);done();return}
     document.getElementById("hb").textContent=`Block ${n}: ${view} view`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
@@ -68,7 +70,7 @@ function runBlock(n,view,list,done){
   function answer(label){
     if(busy)return; busy=true; const rt=Math.round(performance.now()-t0), it=list[i];
     rows.push({seed:it.seed,block:n,view,label,rt_ms:rt,trial_in_block:i+1,order_index:it.order,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET,mirrored:it.mir});
-    i++; if(i%50===0)save(); show();
+    i++; if(DIAMOND){try{const k="iqr-done-"+SET,d=JSON.parse(localStorage.getItem(k)||"[]");d.push(it.seed);localStorage.setItem(k,JSON.stringify(d))}catch(e){}} if(i%(DIAMOND?20:50)===0)save(); show();
   }
   function key(e){if(e.key==="g"||e.key==="ArrowRight")answer("good");else if(e.key==="b"||e.key==="ArrowLeft")answer("bad")}
   document.getElementById("good").onclick=()=>answer("good"); document.getElementById("bad").onclick=()=>answer("bad");
@@ -82,6 +84,23 @@ async function main(){
   // preload all (about 3 MB)
   page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
   await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=imgPath(s.seed)})));
+  if(DIAMOND){
+    let done=[]; try{done=JSON.parse(localStorage.getItem("iqr-done-"+SET)||"[]")}catch(e){}
+    const todo=shuffle(stim.filter(s=>!done.includes(s.seed))).map((x,k)=>({...x,mir:k%2}));   // half mirrored
+    const list=shuffle(todo);
+    if(!list.length){page(`<h2>All ${stim.length} images are rated</h2><p>Nothing left to review on this device.</p>`,"OK",()=>{});return;}
+    page(`<h2>Diamond review</h2><p>Each picture is shown <b>as in the experiment</b> (tilted 45&deg;). Look carefully, there is no time limit.</p>
+      <p>Tap <b>Good</b> only if <b>both</b> the duck and the rabbit are clean, recognisable animals (no chimera, no extra animal, no clutter) <b>and</b> you can see each of them without the other.
+      Otherwise tap <b>Bad</b>.</p><p class="small">${list.length} of ${stim.length} images left${done.length?` (${done.length} already rated on this device)`:""}. Saved every 20 images; you can stop and come back later with the same link.
+      Keyboard: B or &larr; = Bad, G or &rarr; = Good.</p>`,"Start",()=>{
+      runBlock(1,"diamond",list,async()=>{
+        app.innerHTML=`<div class="page"><h2>Done</h2><p>Saving...</p></div>`; await save();
+        const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));
+        app.innerHTML=`<div class="page"><h2>Done, thank you</h2><p>Saving status: <b>${status}</b></p><p><a download="${FILE}" href="${url}">download the CSV</a> (only needed if saving failed)</p></div>`;
+      });
+    });
+    return;
+  }
   const word=v=>v==="duck"?"duck":"rabbit";
   page(`<h2>Image quality rating</h2><p><b>Block 1.</b> Each picture should look like a good <b>${word(FIRST)}</b>. Tap <b>Good</b> if it clearly looks like a ${word(FIRST)} (clean, no second animal, no frame or clutter), <b>Bad</b> otherwise. Go fast: your first impression counts, and your reaction time is recorded.</p><p class="small">Keyboard: B or &larr; = Bad, G or &rarr; = Good. ${stim.length} images, each shown twice (normal and mirrored).</p>`,"Start",()=>{
     runBlock(1,FIRST,twice(stim),()=>{
