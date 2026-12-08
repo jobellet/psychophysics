@@ -14,10 +14,10 @@ Percept A is always the one upright after a clockwise (right) turn, B after a co
 `bistable_image_generator` with `scripts/export_experiment.py`. Data columns `stim_set`, `percept_chosen` (label) and
 `percept_chosen_code` (A/B, comparable across sets).
 
-duck_rabbit (since 2026-12-06): the 100 images that survived two manual rating sessions and a pairwise (Elo) ranking, taken from
-about 11,000 candidates (see `bistable_image_generator`, `outputs/duck_rabbit_final100`). Every picture, and its single-prompt controls, is
-grayscale on a pure white background (`bistable/postprocess.py`). The two earlier sets (best 100 of 1,000 candidates for the pilot sessions of
-2026-12-03/04, and the best 100 of 10,000 from 2026-12-05) are in the git history; image ids (seeds) differ, so per-image statistics do not carry over.
+duck_rabbit (since 2026-12-08): the 128 images rated good in the careful diamond review (240 of 369 candidates reviewed). Controls are
+the same seed with only one animal guided after denoising step 6 of 30 (late-switch controls: same composition and style as the
+bistable picture, one animal only; `bistable_image_generator/scripts/cursor_variants.py`). Earlier sets (pilot best-100-of-1,000,
+best-100-of-10,000, final 100 of 2026-12-06) are in the git history; image ids (seeds) differ, so per-image statistics do not carry over.
 
 ## Design
 * **Blocks** (since 2026-12-07): 4 scored blocks of 90 s (`?blocks=`, `?block_s=`). Each block starts with control images only until
