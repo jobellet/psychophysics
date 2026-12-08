@@ -31,3 +31,9 @@ same link resumes where you stopped. Column `view` = diamond.
 `review_species` (2026-12-08): 50 candidates per new species pair (duck/cat, duck/squirrel, rabbit/cat, rabbit/squirrel, cat/squirrel),
 picked from 1000 per pair by CLIP red flags (validated on the duck/rabbit ratings) with at most 2 per family. Image ids are
 100000 x (pair number 1-5) + seed; `source` = `<pair>:<seed>`. Use `?mode=diamond&set=review_species`.
+
+## Bistability cursor (`?mode=cursor&set=cursor_b1`, since 2026-12-08)
+For each seed 11 versions from `bistable_image_generator/scripts/cursor_variants.py`: position -5..-1 = only percept A guided after
+denoising step 12/16/20/24/27, 0 = both percepts throughout (the anagram), +1..+5 = only percept B after step 27/24/20/16/12. The
+slider starts at a random position; the rater picks the most bistable version or "none". Logged: `label` = chosen position (or none),
+`start_pos`, `moves`, `mirrored`. `cursor_b1`: 60 seeds (30 rated good, 30 rated bad before; all six animal pairs).
