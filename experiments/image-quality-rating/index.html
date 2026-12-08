@@ -90,7 +90,7 @@ async function main(){
     const list=shuffle(todo);
     if(!list.length){page(`<h2>All ${stim.length} images are rated</h2><p>Nothing left to review on this device.</p>`,"OK",()=>{});return;}
     page(`<h2>Diamond review</h2><p>Each picture is shown <b>as in the experiment</b> (tilted 45&deg;). Look carefully, there is no time limit.</p>
-      <p>Tap <b>Good</b> only if <b>both</b> the duck and the rabbit are clean, recognisable animals (no chimera, no extra animal, no clutter) <b>and</b> you can see each of them without the other.
+      <p>Tap <b>Good</b> only if <b>both</b> animals are clean, recognisable animals (no chimera, no extra animal, no clutter) <b>and</b> you can see each of them without the other.
       Otherwise tap <b>Bad</b>.</p><p class="small">${list.length} of ${stim.length} images left${done.length?` (${done.length} already rated on this device)`:""}. Saved every 20 images; you can stop and come back later with the same link.
       Keyboard: B or &larr; = Bad, G or &rarr; = Good.</p>`,"Start",()=>{
       runBlock(1,"diamond",list,async()=>{
