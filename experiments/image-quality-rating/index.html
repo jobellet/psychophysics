@@ -81,22 +81,23 @@ function runCursor(stim){
   // each item: {seed, source, a, b}; images stimuli_cursor/u<seed>/pos<+k>.png, k = -5..5 (-5 = only A from step 12, 0 = bistable, +5 = only B from step 12)
   let done=[]; try{done=JSON.parse(localStorage.getItem("iqr-done-"+SET)||"[]")}catch(e){}
   const list=shuffle(stim.filter(s=>!done.includes(s.seed))).map((x,k)=>({...x,mir:k%2}));
-  const src=(it,k)=>`stimuli_cursor/u${it.seed}/pos${k>=0?"+":""}${k}.png`;
-  const pre=(it)=>{for(let k=-5;k<=5;k++){const im=new Image();im.src=src(it,k)}};
+  const src=(it,k)=>`${(it.n||5)>5?"stimuli_cursor2":"stimuli_cursor"}/u${it.seed}/pos${k>=0?"+":""}${k}.png`;   // finer sets live in stimuli_cursor2
+  const N=(it)=>it.n||5;   // positions per side (set item field n; 5 in cursor_b1, 12 in cursor_b2)
+  const pre=(it)=>{for(let k=-N(it);k<=N(it);k++){const im=new Image();im.src=src(it,k)}};
   if(!list.length){page(`<h2>All ${stim.length} seeds are done</h2>`,"OK",()=>{});return;}
-  page(`<h2>Bistability cursor</h2><p>Each picture comes in 11 versions, from <b>only one animal</b> (left end) through <b>both</b> (middle) to <b>only the other animal</b> (right end).
+  page(`<h2>Bistability cursor</h2><p>Each picture comes in several versions, from <b>only one animal</b> (left end) through <b>both</b> (middle) to <b>only the other animal</b> (right end).
     Move the slider to the version that is the <b>most bistable</b> (both animals clean, each visible without the other) and tap <b>Pick</b>.
     If no version is bistable, tap <b>No bistable version</b>.</p><p class="small">${list.length} seeds. Keyboard: &larr;/&rarr; move, Enter = Pick, N = none. Saved every 10 seeds; the same link resumes.</p>`,"Start",()=>{
     let i=0;
     app.innerHTML=`<div id="hud"><span id="hb"></span><span id="hn"></span></div><div id="stage"><img id="img" alt="" style="border:none"></div>
-      <div style="padding:6px 16px"><input id="sl" type="range" min="-5" max="5" step="1" style="width:100%"><div style="display:flex;justify-content:space-between;font-size:15px;color:#374151"><span id="la"></span><span>both</span><span id="lb"></span></div></div>
+      <div style="padding:6px 16px"><input id="sl" type="range" min="-5" max="5" step="1" style="width:100%;height:36px"><div style="display:flex;justify-content:space-between;font-size:15px;color:#374151"><span id="la"></span><span>both</span><span id="lb"></span></div></div>
       <div id="btns"><button class="b" id="none" style="font-size:18px">No bistable version</button><button class="b" id="pick">Pick</button></div>`;
     const img=document.getElementById("img"), sl=document.getElementById("sl"); img.style.width=img.style.height="min(62vw,36vh,330px)";
     let t0=0,moves=0,startPos=0,it=null;
     const show=()=>{img.src=src(it,+sl.value); img.style.transform=(it.mir?"scaleX(-1) ":"")+"rotate(-45deg)";};
     const next=()=>{
       if(i>=list.length){document.removeEventListener("keydown",key);app.innerHTML=`<div class="page"><h2>Done</h2><p>Saving...</p></div>`;save().then(()=>{const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));app.innerHTML=`<div class="page"><h2>Done, thank you</h2><p>Saving status: <b>${status}</b></p><p><a download="${FILE}" href="${url}">download the CSV</a></p></div>`});return;}
-      it=list[i]; if(list[i+1]) pre(list[i+1]); startPos=Math.floor(Math.random()*11)-5; sl.value=startPos; moves=0;   // random start, no anchoring on the middle
+      it=list[i]; if(list[i+1]) pre(list[i+1]); sl.min=-N(it); sl.max=N(it); startPos=Math.floor(Math.random()*(2*N(it)+1))-N(it); sl.value=startPos; moves=0;   // random start, no anchoring on the middle
       document.getElementById("hb").textContent=`${it.a||"A"} / ${it.b||"B"}`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
       document.getElementById("la").textContent=`only ${it.a||"A"}`; document.getElementById("lb").textContent=`only ${it.b||"B"}`; show(); t0=performance.now();
     };
@@ -107,7 +108,7 @@ function runCursor(stim){
     };
     sl.oninput=()=>{moves++;show();};
     document.getElementById("pick").onclick=()=>answer(+sl.value); document.getElementById("none").onclick=()=>answer(null);
-    const key=(e)=>{if(e.key==="ArrowLeft"){sl.value=Math.max(-5,+sl.value-1);moves++;show();e.preventDefault();} else if(e.key==="ArrowRight"){sl.value=Math.min(5,+sl.value+1);moves++;show();e.preventDefault();} else if(e.key==="Enter")answer(+sl.value); else if(e.key==="n"||e.key==="N")answer(null);};
+    const key=(e)=>{if(e.key==="ArrowLeft"){sl.value=Math.max(-N(it),+sl.value-1);moves++;show();e.preventDefault();} else if(e.key==="ArrowRight"){sl.value=Math.min(N(it),+sl.value+1);moves++;show();e.preventDefault();} else if(e.key==="Enter")answer(+sl.value); else if(e.key==="n"||e.key==="N")answer(null);};
     document.addEventListener("keydown",key); pre(list[0]); next();
   });
 }
