@@ -29,14 +29,15 @@ const APPS_URL=P.get("drive")||"https://script.google.com/macros/s/AKfycbwXe0Qpm
 const SET=(P.get("set")||"all").replace(/[^A-Za-z0-9_-]/g,"");                         // "all": 1000 candidates, 64 px, duck first | "recheck": 454 images rated good in both views, 128 px, rabbit first
 const RECHECK=SET!=="all";   // any named set (recheck, search_r1b_rating, ...): stimuli_<set>.json, 128 px images, rabbit block first
 const FIRST=P.get("first")||(RECHECK?"rabbit":"duck"), SECOND=FIRST==="duck"?"rabbit":"duck";
-const DIAMOND=P.get("mode")==="diamond";   // careful review: each image once as the 45-degree diamond, 256 px, no time pressure, resumable
+const DIAMOND=P.get("mode")==="diamond";
+const CURSOR=P.get("mode")==="cursor";   // bistability cursor: 11 versions per seed (A only ... both ... B only), pick the most bistable one   // careful review: each image once as the 45-degree diamond, 256 px, no time pressure, resumable
 const IMGDIR=DIAMOND?"stimuli256":RECHECK?"stimuli128":"stimuli", LISTFILE=RECHECK?`stimuli_${SET}.json`:"stimuli.json";
 const imgPath=s=>`${IMGDIR}/s${String(s).padStart(5,"0")}.png`;
 const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/g,"_");
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
 const FILE=`quality_${PID}_${stamp}.csv`;   // matches the Apps Script filename pattern <id>_YYYYMMDD-HHMMSS.csv
 const app=document.getElementById("app");
-const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set","mirrored"];
+const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set","mirrored","start_pos","moves"];
 let status="not saved yet";
 function csv(){const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [HEAD.join(",")].concat(rows.map(r=>HEAD.map(h=>q(r[h]??"")).join(","))).join("\n")}
 async function save(){
@@ -76,11 +77,46 @@ function runBlock(n,view,list,done){
   document.getElementById("good").onclick=()=>answer("good"); document.getElementById("bad").onclick=()=>answer("bad");
   document.addEventListener("keydown",key); show();
 }
+function runCursor(stim){
+  // each item: {seed, source, a, b}; images stimuli_cursor/u<seed>/pos<+k>.png, k = -5..5 (-5 = only A from step 12, 0 = bistable, +5 = only B from step 12)
+  let done=[]; try{done=JSON.parse(localStorage.getItem("iqr-done-"+SET)||"[]")}catch(e){}
+  const list=shuffle(stim.filter(s=>!done.includes(s.seed))).map((x,k)=>({...x,mir:k%2}));
+  const src=(it,k)=>`stimuli_cursor/u${it.seed}/pos${k>=0?"+":""}${k}.png`;
+  const pre=(it)=>{for(let k=-5;k<=5;k++){const im=new Image();im.src=src(it,k)}};
+  if(!list.length){page(`<h2>All ${stim.length} seeds are done</h2>`,"OK",()=>{});return;}
+  page(`<h2>Bistability cursor</h2><p>Each picture comes in 11 versions, from <b>only one animal</b> (left end) through <b>both</b> (middle) to <b>only the other animal</b> (right end).
+    Move the slider to the version that is the <b>most bistable</b> (both animals clean, each visible without the other) and tap <b>Pick</b>.
+    If no version is bistable, tap <b>No bistable version</b>.</p><p class="small">${list.length} seeds. Keyboard: &larr;/&rarr; move, Enter = Pick, N = none. Saved every 10 seeds; the same link resumes.</p>`,"Start",()=>{
+    let i=0;
+    app.innerHTML=`<div id="hud"><span id="hb"></span><span id="hn"></span></div><div id="stage"><img id="img" alt="" style="border:none"></div>
+      <div style="padding:6px 16px"><input id="sl" type="range" min="-5" max="5" step="1" style="width:100%"><div style="display:flex;justify-content:space-between;font-size:15px;color:#374151"><span id="la"></span><span>both</span><span id="lb"></span></div></div>
+      <div id="btns"><button class="b" id="none" style="font-size:18px">No bistable version</button><button class="b" id="pick">Pick</button></div>`;
+    const img=document.getElementById("img"), sl=document.getElementById("sl"); img.style.width=img.style.height="min(62vw,36vh,330px)";
+    let t0=0,moves=0,startPos=0,it=null;
+    const show=()=>{img.src=src(it,+sl.value); img.style.transform=(it.mir?"scaleX(-1) ":"")+"rotate(-45deg)";};
+    const next=()=>{
+      if(i>=list.length){document.removeEventListener("keydown",key);app.innerHTML=`<div class="page"><h2>Done</h2><p>Saving...</p></div>`;save().then(()=>{const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));app.innerHTML=`<div class="page"><h2>Done, thank you</h2><p>Saving status: <b>${status}</b></p><p><a download="${FILE}" href="${url}">download the CSV</a></p></div>`});return;}
+      it=list[i]; if(list[i+1]) pre(list[i+1]); startPos=Math.floor(Math.random()*11)-5; sl.value=startPos; moves=0;   // random start, no anchoring on the middle
+      document.getElementById("hb").textContent=`${it.a||"A"} / ${it.b||"B"}`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
+      document.getElementById("la").textContent=`only ${it.a||"A"}`; document.getElementById("lb").textContent=`only ${it.b||"B"}`; show(); t0=performance.now();
+    };
+    const answer=(pos)=>{
+      rows.push({seed:it.seed,block:1,view:"cursor",label:pos===null?"none":String(pos),rt_ms:Math.round(performance.now()-t0),trial_in_block:i+1,order_index:i,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET,mirrored:it.mir,start_pos:startPos,moves});
+      try{const k="iqr-done-"+SET,d=JSON.parse(localStorage.getItem(k)||"[]");d.push(it.seed);localStorage.setItem(k,JSON.stringify(d))}catch(e){}
+      i++; if(i%10===0) save(); next();
+    };
+    sl.oninput=()=>{moves++;show();};
+    document.getElementById("pick").onclick=()=>answer(+sl.value); document.getElementById("none").onclick=()=>answer(null);
+    const key=(e)=>{if(e.key==="ArrowLeft"){sl.value=Math.max(-5,+sl.value-1);moves++;show();e.preventDefault();} else if(e.key==="ArrowRight"){sl.value=Math.min(5,+sl.value+1);moves++;show();e.preventDefault();} else if(e.key==="Enter")answer(+sl.value); else if(e.key==="n"||e.key==="N")answer(null);};
+    document.addEventListener("keydown",key); pre(list[0]); next();
+  });
+}
 async function main(){
   let stim;
   try{const r=await fetch(LISTFILE); if(!r.ok) throw new Error(r.status); stim=await r.json();}
   catch(e){app.innerHTML=`<div class="page"><h2>Image set not found</h2><p>"${SET}" (${LISTFILE}) is not available (${e}). Check the link.</p></div>`; return;}
   stim.forEach((s,k)=>s.order=k);
+  if(CURSOR){runCursor(stim);return;}
   // preload all (about 3 MB)
   page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
   await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=imgPath(s.seed)})));
