@@ -42,7 +42,8 @@ slider starts at a random position; the rater picks the most bistable version or
 
 ## Balance slider (`?mode=balance&set=balance_b1`, since 2026-12-09)
 Balance knob (`bistable_image_generator/scripts/balance_variants.py`): both denoising stages average the two views' noise predictions
-with weight w for animal A and 1-w for animal B. Positions -8..+8 = w 1, .9, .8, .7, .65, .6, .56, .53, .5 (anagram), .47, .44, .4, .35,
+with weight w for animal A and 1-w for animal B, except the first 8 of 30 stage-I steps, which stay 50/50 so that the pose and
+composition are those of the anagram (with the knob from step 1, the pose jumped between neighbouring positions). Positions -8..+8 = w 1, .9, .8, .7, .65, .6, .56, .53, .5 (anagram), .47, .44, .4, .35,
 .3, .2, .1, 0 (`stimuli_balance/weights.json`). Per seed: pick the most bistable position (or none), then the last position on each side
 where both animals are still visible. Logged: `pick`, `lo`, `hi`, `rt_pick`, `rt_lo`, `rt_hi`, `start_pos`, `moves`, `mirrored`.
-`balance_b1`: 150 new seeds (75 duck/rabbit from the candidate pool, 15 per other pair).
+`balance_b2`: 150 new seeds (75 duck/rabbit from the candidate pool, 15 per other pair). (`balance_b1`, knob from step 1, was removed.)
