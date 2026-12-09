@@ -30,14 +30,15 @@ const SET=(P.get("set")||"all").replace(/[^A-Za-z0-9_-]/g,"");                  
 const RECHECK=SET!=="all";   // any named set (recheck, search_r1b_rating, ...): stimuli_<set>.json, 128 px images, rabbit block first
 const FIRST=P.get("first")||(RECHECK?"rabbit":"duck"), SECOND=FIRST==="duck"?"rabbit":"duck";
 const DIAMOND=P.get("mode")==="diamond";
-const CURSOR=P.get("mode")==="cursor";   // bistability cursor: 11 versions per seed (A only ... both ... B only), pick the most bistable one   // careful review: each image once as the 45-degree diamond, 256 px, no time pressure, resumable
+const CURSOR=P.get("mode")==="cursor";
+const BALANCE=P.get("mode")==="balance";   // balance knob: pick the most bistable mix + the range where both animals stay visible   // bistability cursor: 11 versions per seed (A only ... both ... B only), pick the most bistable one   // careful review: each image once as the 45-degree diamond, 256 px, no time pressure, resumable
 const IMGDIR=DIAMOND?"stimuli256":RECHECK?"stimuli128":"stimuli", LISTFILE=RECHECK?`stimuli_${SET}.json`:"stimuli.json";
 const imgPath=s=>`${IMGDIR}/s${String(s).padStart(5,"0")}.png`;
 const PID=(P.get("participant")||P.get("pid")||"rater").replace(/[^A-Za-z0-9_-]/g,"_");
 const start=new Date().toISOString(), stamp=start.replace(/[-:]/g,"").replace(/\..*/,"").replace("T","-");
 const FILE=`quality_${PID}_${stamp}.csv`;   // matches the Apps Script filename pattern <id>_YYYYMMDD-HHMMSS.csv
 const app=document.getElementById("app");
-const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set","mirrored","start_pos","moves"];
+const rows=[]; const HEAD=["seed","block","view","label","rt_ms","trial_in_block","order_index","source","timestamp_iso","viewport","filename","stim_set","mirrored","start_pos","moves","pick","lo","hi","rt_pick","rt_lo","rt_hi"];
 let status="not saved yet";
 function csv(){const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [HEAD.join(",")].concat(rows.map(r=>HEAD.map(h=>q(r[h]??"")).join(","))).join("\n")}
 async function save(){
@@ -112,12 +113,56 @@ function runCursor(stim){
     document.addEventListener("keydown",key); pre(list[0]); next();
   });
 }
+function runBalance(stim){
+  // items {seed, source, a, b, n}; images stimuli_balance/u<seed>/p<k>.png, k=-n..n: -n = only A, 0 = 50/50, +n = only B
+  let done=[]; try{done=JSON.parse(localStorage.getItem("iqr-done-"+SET)||"[]")}catch(e){}
+  const list=shuffle(stim.filter(s=>!done.includes(s.seed))).map((x,k)=>({...x,mir:k%2}));
+  const src=(it,k)=>`stimuli_balance/u${it.seed}/p${k>=0?"+":""}${k}.png`, N=(it)=>it.n||8;
+  const pre=(it)=>{for(let k=-N(it);k<=N(it);k++){const im=new Image();im.src=src(it,k)}};
+  if(!list.length){page(`<h2>All ${stim.length} seeds are done</h2>`,"OK",()=>{});return;}
+  page(`<h2>Balance slider</h2><p>Each picture is shown with a slider that changes the balance between the two animals, from <b>only one</b> (left end) to <b>only the other</b> (right end).</p>
+    <p><b>1.</b> Move to the <b>most bistable</b> version and tap <b>Pick</b> (or <b>No bistable version</b>).<br><b>2.</b> Move left to the <b>last</b> version where you still see <b>both</b> animals, tap <b>Confirm</b>.<br><b>3.</b> The same to the right.</p>
+    <p class="small">${list.length} seeds. Keyboard: &larr;/&rarr; move, Enter = confirm, N = none. Saved every 10 seeds; the same link resumes.</p>`,"Start",()=>{
+    let i=0;
+    app.innerHTML=`<div id="hud"><span id="hb"></span><span id="hn"></span></div><div id="stage"><img id="img" alt="" style="border:none"></div>
+      <div id="instr" style="text-align:center;font-size:17px;font-weight:600;min-height:24px;color:#0e5e5c"></div>
+      <div style="padding:6px 16px"><input id="sl" type="range" step="1" style="width:100%;height:36px"><div style="display:flex;justify-content:space-between;font-size:15px;color:#374151"><span id="la"></span><span>50/50</span><span id="lb"></span></div></div>
+      <div id="btns"><button class="b" id="none" style="font-size:18px">No bistable version</button><button class="b" id="ok">Pick</button></div>`;
+    const img=document.getElementById("img"), sl=document.getElementById("sl"), ins=document.getElementById("instr"), ok=document.getElementById("ok"), nb=document.getElementById("none");
+    img.style.width=img.style.height="min(62vw,34vh,330px)";
+    let it=null, stage=0, rec={}, t0=0, moves=0, startPos=0;
+    const show=()=>{img.src=src(it,+sl.value); img.style.transform=(it.mir?"scaleX(-1) ":"")+"rotate(-45deg)";};
+    const setStage=(st)=>{stage=st; t0=performance.now();
+      if(st===0){sl.min=-N(it); sl.max=N(it); ins.textContent="1. Most bistable version?"; ok.textContent="Pick"; nb.style.visibility="visible";}
+      if(st===1){sl.min=-N(it); sl.max=rec.pick; sl.value=rec.pick; ins.textContent=`2. Towards "only ${it.a}": last version with BOTH animals`; ok.textContent="Confirm"; nb.style.visibility="hidden";}
+      if(st===2){sl.min=rec.pick; sl.max=N(it); sl.value=rec.pick; ins.textContent=`3. Towards "only ${it.b}": last version with BOTH animals`; ok.textContent="Confirm";}
+      show();};
+    const finish=()=>{document.removeEventListener("keydown",key);app.innerHTML=`<div class="page"><h2>Done</h2><p>Saving...</p></div>`;save().then(()=>{const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));app.innerHTML=`<div class="page"><h2>Done, thank you</h2><p>Saving status: <b>${status}</b></p><p><a download="${FILE}" href="${url}">download the CSV</a></p></div>`});};
+    const next=()=>{ if(i>=list.length){finish();return;}
+      it=list[i]; if(list[i+1]) pre(list[i+1]); rec={}; moves=0;
+      document.getElementById("hb").textContent=`${it.a} / ${it.b}`; document.getElementById("hn").textContent=`${i+1} / ${list.length}`;
+      document.getElementById("la").textContent=`only ${it.a}`; document.getElementById("lb").textContent=`only ${it.b}`;
+      sl.min=-N(it); sl.max=N(it); startPos=Math.floor(Math.random()*(2*N(it)+1))-N(it); sl.value=startPos; setStage(0); };
+    const store=(pick,lo,hi)=>{
+      rows.push({seed:it.seed,block:1,view:"balance",label:pick===null?"none":String(pick),rt_ms:Math.round((rec.rt_pick||0)+(rec.rt_lo||0)+(rec.rt_hi||0)),trial_in_block:i+1,order_index:i,source:it.source,timestamp_iso:new Date().toISOString(),viewport:innerWidth+"x"+innerHeight,filename:FILE,stim_set:SET,mirrored:it.mir,start_pos:startPos,moves,
+                 pick:pick===null?"":pick,lo:lo===null?"":lo,hi:hi===null?"":hi,rt_pick:rec.rt_pick||"",rt_lo:rec.rt_lo||"",rt_hi:rec.rt_hi||""});
+      try{const k="iqr-done-"+SET,d=JSON.parse(localStorage.getItem(k)||"[]");d.push(it.seed);localStorage.setItem(k,JSON.stringify(d))}catch(e){}
+      i++; if(i%10===0) save(); next(); };
+    const confirm=()=>{const v=+sl.value, rt=Math.round(performance.now()-t0);
+      if(stage===0){rec.pick=v; rec.rt_pick=rt; setStage(1);} else if(stage===1){rec.lo=v; rec.rt_lo=rt; setStage(2);} else {rec.hi=v; rec.rt_hi=rt; store(rec.pick,rec.lo,rec.hi);} };
+    sl.oninput=()=>{moves++;show();};
+    ok.onclick=confirm; nb.onclick=()=>{rec.rt_pick=Math.round(performance.now()-t0); store(null,null,null);};
+    const key=(e)=>{if(e.key==="ArrowLeft"){sl.value=Math.max(+sl.min,+sl.value-1);moves++;show();e.preventDefault();} else if(e.key==="ArrowRight"){sl.value=Math.min(+sl.max,+sl.value+1);moves++;show();e.preventDefault();} else if(e.key==="Enter")confirm(); else if((e.key==="n"||e.key==="N")&&stage===0){rec.rt_pick=Math.round(performance.now()-t0);store(null,null,null);}};
+    document.addEventListener("keydown",key); pre(list[0]); next();
+  });
+}
 async function main(){
   let stim;
   try{const r=await fetch(LISTFILE); if(!r.ok) throw new Error(r.status); stim=await r.json();}
   catch(e){app.innerHTML=`<div class="page"><h2>Image set not found</h2><p>"${SET}" (${LISTFILE}) is not available (${e}). Check the link.</p></div>`; return;}
   stim.forEach((s,k)=>s.order=k);
   if(CURSOR){runCursor(stim);return;}
+  if(BALANCE){runBalance(stim);return;}
   // preload all (about 3 MB)
   page(`<h2>Image quality rating</h2><p>Loading ${stim.length} images...</p>`,"...",()=>{}); document.getElementById("go").disabled=true;
   await Promise.all(stim.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=imgPath(s.seed)})));
