@@ -538,7 +538,7 @@ REMAINS TO BE IMPLEMENTED / TODO:
       let firstTrialDifficultyOverride = null;
 
       let sessionData = {
-        subjectId: "subj_" + Math.random().toString(36).substr(2, 9),
+        subjectId: "subj_" + crypto.randomUUID(),
         timestamp: new Date().toISOString(),
         trials: [],
       };
