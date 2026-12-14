@@ -1,540 +1,241 @@
-// Attentional blink with bistable duck/rabbit anagrams (diamond view). Same design as attentional-blink-things.js:
-// a 20-frame RSVP stream (100 ms per frame), two intact targets (T1, T2) at a given lag, all other frames tile-scrambled masks,
-// then 6 candidates (T1, T2, 4 foils) from which the two targets are selected.
-// Differences: images and masks come from a bistable-flip stimulus set (stimuli/<set>.json, 364 px diamonds); masks are the bistable
-// images of a reserved pool cut into grid x grid tiles in the picture's own (upright) frame, shuffled, and shown as a diamond again;
-// each target is mirrored on half of the trials (shown the same way among the candidates); data are also saved to Google Drive.
-// URL options: ?set=duck_rabbit &trials=50 &lags=1,2,8 &frame_ms=100 &frames=20 &mask_pool=30 &grid=10 &participant=<id>
-const params = new URLSearchParams(window.location.search);
-const num = (k, d) => (params.has(k) && Number.isFinite(+params.get(k)) ? +params.get(k) : d);
-const CFG = {
-  set: (params.get('set') || 'duck_rabbit').replace(/[^A-Za-z0-9_-]/g, ''),
-  nTrials: num('trials', 50),
-  lags: (params.get('lags') || '1,2,8').split(',').map(Number).filter((x) => Number.isFinite(x) && x > 0),
-  frameMs: num('frame_ms', 100),
-  nFrames: num('frames', 20),
-  maskPool: num('mask_pool', 30),
-  grid: num('grid', 10),
-  participant: (params.get('participant') || params.get('pid') || 'anon').replace(/[^A-Za-z0-9_-]/g, '_'),
-  appsScriptUrl: params.get('drive') || 'https://script.google.com/macros/s/AKfycbwXe0Qpm7_2WNLc-dEEL3eltLl7n5ZCD7IKGCFtPtSrYcw9c_Y5JPQc-VK7MNuTAOUrfQ/exec',
-  appsScriptToken: params.get('token') || 'token_bistable_flip_google_app_script_iccOuUHVMmBVJKuEmYyujzvgjblHXroT',
-};
-const SET_URL = `bistable-flip/stimuli/${CFG.set}.json`;
-const IMG_DIR = `bistable-flip/stimuli/${CFG.set}`;
-const SESSION_STAMP = (() => { const n = new Date(), p = (x) => `${x}`.padStart(2, '0'); return `${n.getFullYear()}${p(n.getMonth() + 1)}${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}${p(n.getSeconds())}`; })();
+// Attentional blink with bistable duck/rabbit anagrams, all in the 45-degree diamond view.
+// Each trial: fixation, then a rapid stream of `frames` pictures (default 20, 100 ms each). Two are intact bistable pictures
+// (T1 at position 3-5, T2 `lag` positions later); all others are tile masks = bistable pictures of a reserved pool cut into
+// grid x grid tiles in their upright frame, shuffled, and turned back into a diamond. Then 6 candidates (T1, T2, 4 foils) are
+// shown; the participant taps the pictures they saw and confirms.
+// Written for phones first: one full-screen view, no scrolling; the stream is drawn on a canvas and timed in display refreshes
+// (requestAnimationFrame), and the measured durations of every picture are saved.
+// URL: ?set=duck_rabbit &trials=48 &practice=4 &lags=1,2,8 &frame_ms=100 &frames=20 &mask_pool=30 &grid=10 &participant=<id>
+(function () {
+  "use strict";
+  const P = new URLSearchParams(location.search);
+  const num = (k, d) => (P.has(k) && Number.isFinite(+P.get(k)) ? +P.get(k) : d);
+  const CFG = {
+    set: (P.get("set") || "duck_rabbit").replace(/[^A-Za-z0-9_-]/g, ""),
+    nTrials: num("trials", 48),
+    nPractice: num("practice", 4),
+    lags: (P.get("lags") || "1,2,8").split(",").map(Number).filter((x) => Number.isInteger(x) && x > 0),
+    frameMs: num("frame_ms", 100),
+    nFrames: num("frames", 20),
+    maskPool: num("mask_pool", 30),
+    grid: num("grid", 10),
+    breakEvery: num("break_every", 24),
+    saveEvery: num("save_every", 8),
+    appsScriptUrl: P.get("drive") || "https://script.google.com/macros/s/AKfycbwXe0Qpm7_2WNLc-dEEL3eltLl7n5ZCD7IKGCFtPtSrYcw9c_Y5JPQc-VK7MNuTAOUrfQ/exec",
+    appsScriptToken: P.get("token") || "token_bistable_flip_google_app_script_iccOuUHVMmBVJKuEmYyujzvgjblHXroT",
+  };
+  const DIR = `bistable-flip/stimuli/${CFG.set}/`;
+  const app = document.getElementById("app"), hud = document.getElementById("hud");
+  const stamp = (() => { const n = new Date(), p = (x) => `${x}`.padStart(2, "0"); return `${n.getFullYear()}${p(n.getMonth() + 1)}${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}${p(n.getSeconds())}`; })();
+  const sessionId = Math.random().toString(36).slice(2, 10);
+  let participant = (P.get("participant") || P.get("pid") || "").replace(/[^A-Za-z0-9_-]/g, "");
+  const rows = [];
+  let saveStatus = "not saved yet";
 
-const startButton = document.getElementById('start-button');
-const stopButton = document.getElementById('stop-button');
-const downloadCsvButton = document.getElementById('download-csv');
-const downloadJsonButton = document.getElementById('download-json');
-const stimulusStatus = document.getElementById('stimulus-status');
-const progressStatus = document.getElementById('progress-status');
-const messageArea = document.getElementById('message-area');
-const jspsychContainer = document.getElementById('jspsych-target');
-
-const jsPsych = initJsPsych({
-  display_element: 'jspsych-target',
-  show_progress_bar: true,
-  auto_update_progress_bar: false,
-  on_finish: () => finalizeSession('complete')
-});
-
-let allTrials = [];
-let experimentRunning = false;
-let completedTrials = 0;
-let totalTrials = 0;
-
-function formatTimestamp() {
-  const now = new Date();
-  const pad = (n) => `${n}`.padStart(2, '0');
-  return [
-    `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`,
-    `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
-  ].join('-');
-}
-
-function setStatus(text, type = 'info') {
-  messageArea.textContent = text;
-  messageArea.className = type === 'error' ? 'error-message' : type === 'success' ? 'completion-message' : '';
-}
-
-function joinPath(base, filename) {
-  return `${base}/${encodeURIComponent(filename)}`;
-}
-
-function chooseRandom(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function shuffleInPlace(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
+  // ------------------------------------------------------------------ helpers
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const raf = () => new Promise((r) => requestAnimationFrame(r));
+  function page(html, btn, onGo) {
+    app.innerHTML = `<div class="page">${html}${btn ? `<button class="go" id="go">${btn}</button>` : ""}</div>`;
+    if (btn) document.getElementById("go").onclick = onGo;
   }
-  return array;
-}
-
-async function loadManifest() {
-  const response = await fetch(SET_URL, { cache: 'no-store' });
-  if (!response.ok) {
-    throw new Error(`Unknown stimulus set "${CFG.set}" (${response.status})`);
-  }
-  const set = await response.json();
-  return { neutral_images: set.items.filter((e) => e.bistable).map((e) => e.bistable), set };
-}
-
-// Tile mask in the diamond view: the diamond is turned back upright (+45 deg) into the original square picture, cut into grid x grid
-// tiles, the tiles are shuffled, and the scrambled square is turned -45 deg again onto a white canvas of the diamond's size.
-function generateShuffledMask(imageSrc) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'Anonymous';
-    img.onload = () => {
-      const D = img.naturalWidth, S = Math.round(D / Math.SQRT2), g = CFG.grid, t = S / g;
-      const sq = document.createElement('canvas'); sq.width = S; sq.height = S;
-      const q = sq.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0, 0, S, S);
-      q.translate(S / 2, S / 2); q.rotate(Math.PI / 4); q.drawImage(img, -D / 2, -D / 2); q.setTransform(1, 0, 0, 1, 0, 0);
-      const tiles = [];
-      for (let y = 0; y < g; y++) for (let x = 0; x < g; x++) tiles.push({ x, y });
-      shuffleInPlace(tiles);
-      const sc = document.createElement('canvas'); sc.width = S; sc.height = S; const c = sc.getContext('2d');
-      let i = 0;
-      for (let y = 0; y < g; y++) for (let x = 0; x < g; x++) { const s0 = tiles[i++]; c.drawImage(sq, s0.x * t, s0.y * t, t, t, x * t, y * t, t, t); }
-      const out = document.createElement('canvas'); out.width = D; out.height = D; const o = out.getContext('2d');
-      o.fillStyle = '#fff'; o.fillRect(0, 0, D, D);
-      o.translate(D / 2, D / 2); o.rotate(-Math.PI / 4); o.drawImage(sc, -S / 2, -S / 2);
-      resolve(out.toDataURL());
-    };
-    img.onerror = () => reject(new Error('Failed to load image for masking.'));
-    img.src = imageSrc;
-  });
-}
-
-async function buildTrials(manifest) {
-  const neutralFiles = manifest['neutral_images'] || [];
-  const trials = [];
-
-  if (neutralFiles.length < CFG.maskPool + 6) {
-    throw new Error('Not enough images in the set to generate trials.');
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const im = new Image(); im.decoding = "async";
+      im.onload = async () => { try { if (im.decode) await im.decode(); } catch (e) { /* ignore */ } res(im); };
+      im.onerror = () => rej(new Error("could not load " + src)); im.src = src;
+    });
   }
 
-  // Pre-generate a pool of 50 shuffled masks to reuse as distractors
-  stimulusStatus.textContent = 'Generating distractor masks...';
-  const shuffledFiles = shuffleInPlace([...neutralFiles]);
-  const maskPoolFiles = shuffledFiles.slice(0, CFG.maskPool);
-  let completedMasks = 0;
-  const maskPoolUrls = await Promise.all(maskPoolFiles.map(async (filename) => {
-    const path = joinPath(IMG_DIR, filename);
-    const dataUrl = await generateShuffledMask(path);
-    completedMasks++;
-    if (completedMasks % 5 === 0) {
-      stimulusStatus.textContent = `Generating distractor masks (${completedMasks}/${maskPoolFiles.length})...`;
-    }
-    return dataUrl;
-  }));
+  // tile mask in the diamond view: back upright (+45 deg), grid x grid tiles shuffled, then -45 deg onto a white diamond canvas
+  function tileMask(img) {
+    const D = img.naturalWidth, S = Math.round(D / Math.SQRT2), g = CFG.grid, t = S / g;
+    const sq = document.createElement("canvas"); sq.width = S; sq.height = S;
+    const q = sq.getContext("2d"); q.fillStyle = "#fff"; q.fillRect(0, 0, S, S);
+    q.translate(S / 2, S / 2); q.rotate(Math.PI / 4); q.drawImage(img, -D / 2, -D / 2);
+    const order = shuffle([...Array(g * g).keys()]);
+    const sc = document.createElement("canvas"); sc.width = S; sc.height = S; const c = sc.getContext("2d");
+    order.forEach((src, k) => { const sx = (src % g) * t, sy = Math.floor(src / g) * t, dx = (k % g) * t, dy = Math.floor(k / g) * t; c.drawImage(sq, sx, sy, t, t, dx, dy, t, t); });
+    const out = document.createElement("canvas"); out.width = D; out.height = D; const o = out.getContext("2d");
+    o.fillStyle = "#fff"; o.fillRect(0, 0, D, D); o.translate(D / 2, D / 2); o.rotate(-Math.PI / 4); o.drawImage(sc, -S / 2, -S / 2);
+    return out;
+  }
 
-  // Generate trials (e.g. 50 trials)
-  const numTrials = CFG.nTrials;
-  const trialImages = shuffledFiles.slice(CFG.maskPool); // images never used for masks
+  async function measureRefresh() {
+    const ts = []; let last = await raf();
+    for (let i = 0; i < 40; i++) { const t = await raf(); ts.push(t - last); last = t; }
+    ts.sort((a, b) => a - b); return ts[Math.floor(ts.length / 2)];
+  }
 
-  // Lags and possible T1 positions
-  const possibleT1Positions = [2, 3, 4]; // Frame 3, 4, or 5 (0-indexed)
-  const possibleLags = CFG.lags;
-
-  for (let i = 0; i < numTrials; i++) {
-    // Pick T1 and T2 images
-    const t1Filename = chooseRandom(trialImages);
-    let t2Filename;
-    do {
-      t2Filename = chooseRandom(trialImages);
-    } while (t2Filename === t1Filename);
-
-    // Pick 4 distractor images for the response screen
-    const responseDistractors = [];
-    while (responseDistractors.length < 4) {
-      const d = chooseRandom(trialImages);
-      if (d !== t1Filename && d !== t2Filename && !responseDistractors.includes(d)) {
-        responseDistractors.push(d);
+  // ------------------------------------------------------------------ saving
+  const HEAD = ["participant", "session_id", "set", "trial", "practice", "lag", "t1_pos", "t2_pos", "t1_file", "t2_file", "t1_mirrored", "t2_mirrored",
+    "foils", "selected", "n_selected", "correct_t1", "correct_t2", "false_alarms", "rt_ms", "frame_ms_target", "refresh_ms", "refreshes_per_item",
+    "t1_ms", "t2_ms", "mean_item_ms", "max_item_dev_ms", "stream_ms", "hidden_during_stream", "screen", "dpr", "user_agent", "time_iso"];
+  const csv = () => { const q = (v) => { v = v === undefined || v === null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+    return [HEAD.join(",")].concat(rows.map((r) => HEAD.map((h) => q(r[h])).join(","))).join("\n"); };
+  const fileName = () => `ab-bistable_${participant || "anon"}_${stamp}.csv`;
+  async function save() {
+    const data = csv(); try { localStorage.setItem("ab-bistable-" + fileName(), data); } catch (e) { /* full */ }
+    const body = JSON.stringify({ token: CFG.appsScriptToken, filename: fileName(), data }), headers = { "Content-Type": "text/plain;charset=utf-8" };
+    for (let a = 1; a <= 3; a++) {
+      try {
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+        const r = await fetch(CFG.appsScriptUrl, { method: "POST", headers, body, signal: ctl.signal }); clearTimeout(to);
+        const j = await r.json(); if (j && j.ok) { saveStatus = "saved"; return; }
+      } catch (e) {
+        try { await fetch(CFG.appsScriptUrl, { method: "POST", mode: "no-cors", headers, body }); saveStatus = "sent (unverified)"; return; } catch (e2) { /* retry */ }
       }
+      await sleep(800 * a);
     }
+    saveStatus = "SAVE FAILED (use the download link)";
+  }
 
-    const t1Position = chooseRandom(possibleT1Positions);
-    const lag = possibleLags[i % possibleLags.length]; // equal numbers of trials per lag (trial order shuffled below)
-    const t1Mirrored = Math.random() < 0.5, t2Mirrored = Math.random() < 0.5;
-    const t2Position = t1Position + lag;
+  // ------------------------------------------------------------------ trials
+  function makeTrials(targets, n, practice) {
+    const T = [];
+    for (let i = 0; i < n; i++) {
+      const [t1, t2, ...foils] = shuffle(targets).slice(0, 6);
+      const lag = practice ? [8, 2, 8, 1][i % 4] : CFG.lags[i % CFG.lags.length];
+      const t1Pos = 2 + Math.floor(Math.random() * 3);
+      T.push({ practice, lag, t1Pos, t2Pos: t1Pos + lag, t1, t2, foils: foils.slice(0, 4), t1Mir: Math.random() < 0.5, t2Mir: Math.random() < 0.5,
+        foilMir: [0, 1, 2, 3].map(() => Math.random() < 0.5) });
+    }
+    return practice ? T : shuffle(T);
+  }
 
-    // Build the stream of 20 items
+  // ------------------------------------------------------------------ stream
+  function stageSize() { return Math.floor(Math.min(innerWidth * 0.94, innerHeight * 0.72, 520)); }
+  function drawItem(ctx, S, item) {
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, S, S);
+    if (!item) return;
+    if (item.cross) { ctx.fillStyle = "#111"; const w = Math.max(2, S * 0.012), l = S * 0.05; ctx.fillRect(S / 2 - l, S / 2 - w / 2, 2 * l, w); ctx.fillRect(S / 2 - w / 2, S / 2 - l, w, 2 * l); return; }
+    ctx.save(); if (item.mir) { ctx.translate(S, 0); ctx.scale(-1, 1); } ctx.drawImage(item.img, 0, 0, S, S); ctx.restore();
+  }
+  async function runStream(tr, IMG, masks, refresh) {
+    const S = stageSize(), dpr = window.devicePixelRatio || 1;
+    app.innerHTML = `<canvas id="stage" style="width:${S}px;height:${S}px"></canvas>`;
+    const cv = document.getElementById("stage"); cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
+    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingQuality = "high";
     const stream = [];
     for (let f = 0; f < CFG.nFrames; f++) {
-      if (f === t1Position) {
-        stream.push({ type: 't1', src: joinPath(IMG_DIR, t1Filename), filename: t1Filename, mirrored: t1Mirrored });
-      } else if (f === t2Position) {
-        stream.push({ type: 't2', src: joinPath(IMG_DIR, t2Filename), filename: t2Filename, mirrored: t2Mirrored });
-      } else {
-        stream.push({ type: 'distractor', src: chooseRandom(maskPoolUrls), mirrored: false });
-      }
+      if (f === tr.t1Pos) stream.push({ img: IMG[tr.t1], mir: tr.t1Mir });
+      else if (f === tr.t2Pos) stream.push({ img: IMG[tr.t2], mir: tr.t2Mir });
+      else { let m; do { m = pick(masks); } while (stream.length && stream[stream.length - 1].img === m); stream.push({ img: m, mir: Math.random() < 0.5 }); }
     }
+    drawItem(ctx, S, { cross: true }); await sleep(600 + Math.random() * 400);
+    const per = Math.max(1, Math.round(CFG.frameMs / refresh));
+    let hidden = document.hidden; const onVis = () => { if (document.hidden) hidden = true; }; document.addEventListener("visibilitychange", onVis);
+    const onsets = []; let tick = 0, shown = -1;
+    await raf();                                  // align to a refresh
+    while (true) {
+      const idx = Math.floor(tick / per);
+      if (idx !== shown) { drawItem(ctx, S, idx < stream.length ? stream[idx] : null); shown = idx; }
+      const t = await raf();                      // the frame drawn above is on screen from about this refresh
+      if (onsets.length === idx) onsets.push(t);
+      if (idx >= stream.length) break;
+      tick++;
+    }
+    document.removeEventListener("visibilitychange", onVis);
+    const dur = onsets.slice(1).map((t, i) => t - onsets[i]);   // duration of each picture
+    const mean = dur.reduce((a, b) => a + b, 0) / dur.length;
+    return { per, t1: dur[tr.t1Pos], t2: dur[tr.t2Pos], mean, maxDev: Math.max(...dur.map((d) => Math.abs(d - per * refresh))), total: onsets[onsets.length - 1] - onsets[0], hidden };
+  }
 
-    // Build response choices
-    const choices = [
-      { type: 't1', src: joinPath(IMG_DIR, t1Filename), filename: t1Filename, mirrored: t1Mirrored },
-      { type: 't2', src: joinPath(IMG_DIR, t2Filename), filename: t2Filename, mirrored: t2Mirrored },
-      ...responseDistractors.map(d => ({ type: 'distractor', src: joinPath(IMG_DIR, d), filename: d, mirrored: Math.random() < 0.5 }))
-    ];
-    shuffleInPlace(choices);
-
-    trials.push({
-      t1Position,
-      t2Position,
-      lag,
-      stream,
-      choices,
-      t1Filename,
-      t2Filename,
-      t1Mirrored,
-      t2Mirrored
+  // ------------------------------------------------------------------ response
+  function respond(tr, IMG) {
+    return new Promise((resolve) => {
+      const cands = shuffle([{ f: tr.t1, mir: tr.t1Mir, kind: "t1" }, { f: tr.t2, mir: tr.t2Mir, kind: "t2" },
+        ...tr.foils.map((f, i) => ({ f, mir: tr.foilMir[i], kind: "foil" }))]);
+      const W = innerWidth - 24, H = innerHeight - 150;
+      const lay = [[3, 2], [2, 3]].map(([c, r]) => ({ c, cell: Math.floor(Math.min((W - (c - 1) * 8) / c, (H - (r - 1) * 8) / r)) })).sort((a, b) => b.cell - a.cell)[0];
+      const cell = Math.max(60, Math.min(lay.cell, 240));
+      app.innerHTML = `<div id="resp" style="--cols:${lay.c};--cell:${cell}px">
+        <div class="q">Tap the <b>two</b> pictures you saw (or fewer if you did not see them)</div>
+        <div id="grid">${cands.map((c, i) => `<button class="cand" data-i="${i}"><img src="${IMG[c.f].src}" class="${c.mir ? "mir" : ""}" alt=""></button>`).join("")}</div>
+        <button class="go" id="ok">Confirm</button></div>`;
+      const sel = new Set(), t0 = performance.now(), btns = [...document.querySelectorAll(".cand")];
+      const ok = document.getElementById("ok");
+      const upd = () => { btns.forEach((b, i) => b.classList.toggle("sel", sel.has(i))); ok.textContent = sel.size ? `Confirm (${sel.size})` : "I saw none"; };
+      btns.forEach((b, i) => b.addEventListener("click", () => { if (sel.has(i)) sel.delete(i); else if (sel.size < 2) sel.add(i); upd(); }));
+      upd();
+      ok.addEventListener("click", () => {
+        const chosen = [...sel].map((i) => cands[i]);
+        resolve({ rt: Math.round(performance.now() - t0), chosen, cands, btns });
+      }, { once: true });
     });
   }
 
-  shuffleInPlace(trials);
-  return trials;
-}
+  // ------------------------------------------------------------------ main
+  async function main() {
+    page(`<h2>Loading&hellip;</h2>`);
+    let set;
+    try { const r = await fetch(`bistable-flip/stimuli/${CFG.set}.json`); if (!r.ok) throw new Error(r.status); set = await r.json(); }
+    catch (e) { page(`<h2>Stimulus set not found</h2><p>"${CFG.set}" (${e}).</p>`); return; }
+    const files = shuffle(set.items.filter((e) => e.bistable).map((e) => e.bistable));
+    if (files.length < CFG.maskPool + 6) { page(`<h2>Not enough pictures</h2><p>The set has ${files.length} pictures.</p>`); return; }
+    const maskFiles = files.slice(0, CFG.maskPool), targets = files.slice(CFG.maskPool);
+    const IMG = {};
+    let done = 0;
+    await Promise.all(files.map(async (f) => { IMG[f] = await loadImage(DIR + f); done++; if (done % 10 === 0) page(`<h2>Loading&hellip;</h2><p>${done} / ${files.length} pictures</p>`); }));
+    const masks = [];
+    for (const f of maskFiles) for (let k = 0; k < 2; k++) masks.push(tileMask(IMG[f]));   // two different scrambles per mask picture
+    const refresh = await measureRefresh();
 
-const decodedImageCache = new Map();
-
-async function ensureImageDecoded(src) {
-  if (src.startsWith('data:')) return src;
-  if (decodedImageCache.has(src)) {
-    return decodedImageCache.get(src);
-  }
-
-  const decoded = await new Promise((resolve, reject) => {
-    const img = new Image();
-    img.src = src;
-    img.decoding = 'sync';
-    img.onload = async () => {
-      try {
-        if (typeof img.decode === 'function') {
-          await img.decode();
-        }
-      } catch (error) {
-        console.warn('Image decode warning for', src, error);
-      }
-      resolve(img);
-    };
-    img.onerror = () => reject(new Error(`Failed to decode image: ${src}`));
-  });
-
-  decodedImageCache.set(src, decoded);
-  return decoded;
-}
-
-async function preloadImages(trials) {
-  const images = new Set();
-  for (const trial of trials) {
-    images.add(trial.stream[trial.t1Position].src);
-    images.add(trial.stream[trial.t2Position].src);
-    for (const choice of trial.choices) {
-      images.add(choice.src);
-    }
-  }
-  const imageList = Array.from(images);
-  await jsPsych.pluginAPI.preloadImages(imageList);
-  await Promise.all(imageList.map((src) => ensureImageDecoded(src).catch((error) => console.error(error))));
-}
-
-function buildTimeline(trials) {
-  let index = 0;
-  const timeline = [];
-
-  const fixation = {
-    type: jsPsychHtmlKeyboardResponse,
-    stimulus: '<div style="font-size: 60px; color: white;">+</div>',
-    choices: 'NO_KEYS',
-    trial_duration: 500,
-    post_trial_gap: 0
-  };
-
-  trials.forEach((trial) => {
-    index += 1;
-    const trialIndex = index;
-
-    timeline.push(fixation);
-
-    // RSVP Stream
-    const rsvpNode = {
-      type: jsPsychHtmlKeyboardResponse,
-      stimulus: `
-        <div class="rsvp-trial">
-          <div class="rsvp-stage">
-            <div class="rsvp-reference-phase">
-              <div class="rsvp-reference-frame" id="stimulus-frame">
-                <img id="rsvp-image" src="${trial.stream[0].src}" class="${trial.stream[0].mirrored ? 'mirrored' : ''}" alt="RSVP stimulus" />
-              </div>
-            </div>
-          </div>
-        </div>
-      `,
-      choices: 'NO_KEYS',
-      trial_duration: CFG.nFrames * CFG.frameMs,
-      post_trial_gap: 0,
-      on_load: () => {
-        const imgElement = document.getElementById('rsvp-image');
-        let currentFrame = 0;
-        const totalFrames = CFG.nFrames;
-
-        const nextFrame = () => {
-          currentFrame++;
-          if (currentFrame < totalFrames) {
-            imgElement.src = trial.stream[currentFrame].src;
-            imgElement.className = trial.stream[currentFrame].mirrored ? 'mirrored' : '';
-            window.setTimeout(nextFrame, CFG.frameMs);
-          }
-        };
-        window.setTimeout(nextFrame, CFG.frameMs);
-      }
-    };
-    timeline.push(rsvpNode);
-
-    // Response Node
-    const choiceButtons = trial.choices.map((choice, i) => {
-      return `<button type="button" class="afc-choice" data-index="${i}" data-filename="${choice.filename}"><img src="${choice.src}" class="${choice.mirrored ? 'mirrored' : ''}" alt="Option ${i}" /></button>`;
-    });
-
-    const responseNode = {
-      type: jsPsychHtmlButtonResponse,
-      stimulus: `
-        <div class="rsvp-trial">
-          <div class="rsvp-instructions">Select the two intact pictures you saw. The order does not matter.</div>
-          <div class="afc-choice-phase is-active">
-            ${choiceButtons.join('')}
-          </div>
-          <div style="margin-top: 24px;">
-            <button id="thats-it-btn" class="primary" style="font-size: 1.1rem; padding: 12px 24px;">That's it</button>
-          </div>
-        </div>
-      `,
-      choices: [],
-      margin_vertical: '0px',
-      margin_horizontal: '0px',
-      data: {
-        task: 'attentional-blink-bistable',
-        trial_number: trialIndex,
-        stim_set: CFG.set,
-        participant: CFG.participant,
-        frame_ms: CFG.frameMs,
-        t1_filename: trial.t1Filename,
-        t2_filename: trial.t2Filename,
-        t1_mirrored: trial.t1Mirrored,
-        t2_mirrored: trial.t2Mirrored,
-        foils: trial.choices.filter((c) => c.type === 'distractor').map((c) => c.filename).join(';'),
-        t1_position: trial.t1Position,
-        t2_position: trial.t2Position,
-        lag: trial.lag
-      },
-      on_load: () => {
-        const buttons = document.querySelectorAll('.afc-choice');
-        const submitBtn = document.getElementById('thats-it-btn');
-        let selectionOrder = [];
-
-        const updateSelectionVisuals = () => {
-          buttons.forEach((btn, idx) => {
-            btn.classList.remove('selected');
-            const pos = selectionOrder.indexOf(idx);
-            if (pos !== -1) {
-              btn.classList.add('selected');
-            }
-          });
-        };
-
-        const finishTrial = () => {
-          buttons.forEach(b => b.disabled = true);
-          if (submitBtn) submitBtn.disabled = true;
-
-          const choice1 = selectionOrder.length > 0 ? trial.choices[selectionOrder[0]] : null;
-          const choice2 = selectionOrder.length > 1 ? trial.choices[selectionOrder[1]] : null;
-
-          const selectedFilenames = [
-            choice1 ? choice1.filename : null,
-            choice2 ? choice2.filename : null
-          ].filter(Boolean);
-
-          const correct1 = selectedFilenames.includes(trial.t1Filename);
-          const correct2 = selectedFilenames.includes(trial.t2Filename);
-
-          jsPsych.finishTrial({
-            selected_1: choice1 ? choice1.filename : null,
-            selected_2: choice2 ? choice2.filename : null,
-            correct_1: correct1,
-            correct_2: correct2,
-            both_correct: correct1 && correct2,
-            rt: performance.now() - responseNode._startTime
-          });
-        };
-
-        if (submitBtn) {
-          submitBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            finishTrial();
-          });
-        }
-
-        buttons.forEach((btn, idx) => {
-          btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const pos = selectionOrder.indexOf(idx);
-            if (pos !== -1) {
-              // Deselect if already selected
-              selectionOrder.splice(pos, 1);
-            } else {
-              if (selectionOrder.length < 2) {
-                selectionOrder.push(idx);
-              }
-            }
-            updateSelectionVisuals();
-
-            if (selectionOrder.length === 2) {
-              finishTrial();
-            }
-          });
+    await new Promise((res) => {
+      let pseudo = participant; try { pseudo = pseudo || (localStorage.getItem("bistable-flip-pseudo") || ""); } catch (e) { /* ignore */ }
+      page(`<h2>Two pictures in a rapid stream</h2>
+        <p>Pictures will flash very quickly in the middle of the screen, about ten per second. Most are <b>scrambled patterns</b>.
+        Two of them are <b>whole drawings</b> (each can look like a duck or a rabbit).</p>
+        <p>After each stream, six drawings appear: tap the <b>two you saw</b>, then confirm. If you missed one, tap only one.</p>
+        <p class="small">Keep your eyes on the centre. ${CFG.nPractice} slower-paced practice trials first, then ${CFG.nTrials} trials (about ${Math.round(CFG.nTrials * 9 / 60)} min), with a break half-way.</p>
+        <input class="pseudo" id="pseudo" maxlength="40" placeholder="your pseudonym" value="${pseudo}" autocomplete="off" autocapitalize="off" spellcheck="false">`,
+        "Start", () => {
+          const v = (document.getElementById("pseudo").value || "").trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+          if (!v) { document.getElementById("pseudo").focus(); return; }
+          participant = v; try { localStorage.setItem("bistable-flip-pseudo", v); } catch (e) { /* ignore */ }
+          res();
         });
-        responseNode._startTime = performance.now();
-      },
-      post_trial_gap: () => 800 + Math.floor(Math.random() * 1200) // 800ms to 2000ms ITI
-    };
+    });
 
-    timeline.push(responseNode);
-  });
-
-  return timeline;
-}
-
-function updateProgress() {
-  progressStatus.textContent = `Trials completed: ${completedTrials} / ${totalTrials}`;
-  downloadCsvButton.disabled = jsPsych.data.get().count() === 0;
-  downloadJsonButton.disabled = downloadCsvButton.disabled;
-}
-
-function download(type) {
-  const stamp = formatTimestamp();
-  const filename = `bistable-attentional-blink-${stamp}.${type}`;
-  const mime = type === 'csv' ? 'text/csv' : 'application/json';
-  const payload = type === 'csv' ? jsPsych.data.get().csv() : jsPsych.data.get().json(true);
-  const blob = new Blob([payload], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-async function saveToDrive() {
-  const data = jsPsych.data.get().filter({ task: 'attentional-blink-bistable' });
-  if (data.count() === 0) return 'nothing to save';
-  const body = JSON.stringify({ token: CFG.appsScriptToken, filename: `ab-bistable_${CFG.participant}_${SESSION_STAMP}.csv`, data: data.csv() });
-  for (let a = 1; a <= 3; a++) {
-    try {
-      const r = await fetch(CFG.appsScriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
-      const j = await r.json(); if (j && j.ok) return 'saved to Google Drive';
-    } catch (e) {
-      try { await fetch(CFG.appsScriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); return 'sent to Google Drive (unverified)'; } catch (e2) { /* retry */ }
+    const practice = makeTrials(targets, CFG.nPractice, true), main = makeTrials(targets, CFG.nTrials, false);
+    const all = practice.concat(main);
+    const savedFrameMs = CFG.frameMs;
+    for (let k = 0; k < all.length; k++) {
+      const tr = all[k], isPractice = tr.practice;
+      CFG.frameMs = isPractice && k < 2 ? Math.max(savedFrameMs, 200) : savedFrameMs;   // first two practice trials at half speed
+      const mainIdx = k - practice.length;
+      hud.textContent = isPractice ? `Practice ${k + 1} / ${practice.length}` : `${mainIdx + 1} / ${main.length}`;
+      if (!isPractice && mainIdx === 0) await new Promise((res) => page(`<h2>Practice done</h2><p>Now the real trials: ${main.length} streams at full speed.</p>`, "Go", res));
+      if (!isPractice && mainIdx > 0 && mainIdx % CFG.breakEvery === 0) await new Promise((res) => page(`<h2>Short break</h2><p>${mainIdx} of ${main.length} done.</p>`, "Continue", res));
+      await new Promise((res) => page(`<p style="text-align:center">Tap when ready</p>`, "Next stream", res));
+      const st = await runStream(tr, IMG, masks, refresh);
+      const r = await respond(tr, IMG);
+      const files = r.chosen.map((c) => c.f);
+      const c1 = files.includes(tr.t1), c2 = files.includes(tr.t2);
+      rows.push({ participant, session_id: sessionId, set: CFG.set, trial: isPractice ? k + 1 : mainIdx + 1, practice: isPractice ? 1 : 0, lag: tr.lag,
+        t1_pos: tr.t1Pos + 1, t2_pos: tr.t2Pos + 1, t1_file: tr.t1, t2_file: tr.t2, t1_mirrored: tr.t1Mir ? 1 : 0, t2_mirrored: tr.t2Mir ? 1 : 0,
+        foils: tr.foils.join(";"), selected: files.join(";"), n_selected: files.length, correct_t1: c1 ? 1 : 0, correct_t2: c2 ? 1 : 0,
+        false_alarms: r.chosen.filter((c) => c.kind === "foil").length, rt_ms: r.rt, frame_ms_target: CFG.frameMs, refresh_ms: refresh.toFixed(2),
+        refreshes_per_item: st.per, t1_ms: st.t1.toFixed(1), t2_ms: st.t2.toFixed(1), mean_item_ms: st.mean.toFixed(1), max_item_dev_ms: st.maxDev.toFixed(1),
+        stream_ms: st.total.toFixed(0), hidden_during_stream: st.hidden ? 1 : 0, screen: `${innerWidth}x${innerHeight}`, dpr: window.devicePixelRatio || 1,
+        user_agent: navigator.userAgent, time_iso: new Date().toISOString() });
+      if (isPractice) {          // feedback: show the two targets
+        r.btns.forEach((b, i) => { const kd = r.cands[i].kind; if (kd !== "foil") b.style.borderColor = "#16a34a"; });
+        const q = document.querySelector("#resp .q");
+        q.innerHTML = `${c1 && c2 ? '<b class="ok">Both correct!</b>' : (c1 || c2) ? '<b class="ok">One correct.</b>' : '<b class="bad">Missed.</b>'} The two pictures of the stream are framed in green.`;
+        document.getElementById("ok").textContent = "OK";
+        await new Promise((res) => document.getElementById("ok").addEventListener("click", res, { once: true }));
+      } else if ((mainIdx + 1) % CFG.saveEvery === 0) save();
     }
-    await new Promise((res) => setTimeout(res, 800 * a));
+    hud.textContent = "";
+    page(`<h2>Done, thank you!</h2><p>Saving your data&hellip;</p>`);
+    await save();
+    const m = rows.filter((r) => !r.practice), acc = (k) => m.length ? Math.round(100 * m.filter((r) => r[k]).length / m.length) : 0;
+    const url = URL.createObjectURL(new Blob([csv()], { type: "text/csv" }));
+    page(`<h2>Done, thank you!</h2><p>First picture found in ${acc("correct_t1")}% of the streams, second in ${acc("correct_t2")}%.</p>
+      <p>Saving: <b>${saveStatus}</b></p><p class="small"><a download="${fileName()}" href="${url}">Download the data</a> (only needed if saving failed).</p>`);
   }
-  return 'saving FAILED: please download the CSV';
-}
-
-function finalizeSession(status) {
-  experimentRunning = false;
-  saveToDrive().then((msg) => setStatus(`${status === 'complete' ? 'Experiment finished.' : 'Experiment stopped.'} Data: ${msg}. You may also download your data.`, status === 'complete' ? 'success' : 'info'));
-  if (status === 'complete') {
-    jspsychContainer.classList.remove('active');
-    const display = jsPsych.getDisplayElement();
-    if (display) {
-      display.innerHTML = '';
-    }
-  } else {
-    jspsychContainer.classList.add('active');
-  }
-  stopButton.disabled = true;
-  startButton.disabled = false;
-  startButton.textContent = 'Restart experiment';
-  setStatus(status === 'complete' ? 'Experiment finished. You may download your data.' : 'Experiment stopped. You may download your data.', status === 'complete' ? 'success' : 'info');
-}
-
-async function prepare() {
-  try {
-    stimulusStatus.textContent = 'Loading stimulus manifest…';
-    const manifest = await loadManifest();
-    stimulusStatus.textContent = 'Building trials…';
-    const trials = await buildTrials(manifest);
-    if (trials.length === 0) {
-      throw new Error('No trials could be generated.');
-    }
-
-    allTrials = trials;
-    totalTrials = trials.length;
-    progressStatus.textContent = `Trials prepared: ${totalTrials}`;
-
-    stimulusStatus.textContent = 'Preloading target images…';
-    await preloadImages(trials);
-
-    stimulusStatus.textContent = 'Stimuli ready. Press Start to begin.';
-    startButton.disabled = false;
-    startButton.textContent = 'Start experiment';
-    downloadCsvButton.disabled = jsPsych.data.get().count() === 0;
-    downloadJsonButton.disabled = downloadCsvButton.disabled;
-  } catch (error) {
-    console.error(error);
-    stimulusStatus.textContent = 'Could not prepare the experiment.';
-    setStatus(error.message || 'Unknown error', 'error');
-  }
-}
-
-startButton.addEventListener('click', () => {
-  if (allTrials.length === 0) {
-    setStatus('Stimuli are not ready yet.', 'error');
-    return;
-  }
-  jsPsych.data.reset();
-  completedTrials = 0;
-  updateProgress();
-  // Shuffle trial order before running
-  const trialOrder = jsPsych.randomization.shuffle(allTrials.slice());
-  const timeline = buildTimeline(trialOrder);
-  setStatus('');
-  jspsychContainer.classList.add('active');
-  startButton.disabled = true;
-  stopButton.disabled = false;
-  experimentRunning = true;
-
-  // Update progress after each trial completes (the response node)
-  jsPsych.opts.on_data_update = (data) => {
-    if (data.task === 'attentional-blink-bistable') {
-      completedTrials += 1;
-      jsPsych.setProgressBar(completedTrials / totalTrials);
-      updateProgress();
-    }
-  };
-
-  jsPsych.run(timeline);
-});
-
-stopButton.addEventListener('click', () => {
-  if (!experimentRunning) return;
-  jsPsych.endExperiment('Experiment stopped early. You may close this window or download your data below.');
-  finalizeSession('stopped');
-});
-
-downloadCsvButton.addEventListener('click', () => {
-  if (!downloadCsvButton.disabled) download('csv');
-});
-
-downloadJsonButton.addEventListener('click', () => {
-  if (!downloadJsonButton.disabled) download('json');
-});
-
-prepare();
+  main().catch((e) => page(`<h2>Something went wrong</h2><p>${e && e.message ? e.message : e}</p>`));
+})();
