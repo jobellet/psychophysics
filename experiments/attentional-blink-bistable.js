@@ -71,7 +71,7 @@
 
   // ------------------------------------------------------------------ saving
   const HEAD = ["participant", "session_id", "set", "trial", "practice", "lag", "t1_pos", "t2_pos", "t1_file", "t2_file", "t1_mirrored", "t2_mirrored",
-    "foils", "selected", "n_selected", "correct_t1", "correct_t2", "false_alarms", "rt_ms", "frame_ms_target", "refresh_ms", "refreshes_per_item",
+    "foils", "foils_mirrored", "selected", "n_selected", "correct_t1", "correct_t2", "false_alarms", "rt_ms", "frame_ms_target", "refresh_ms", "refreshes_per_item",
     "t1_ms", "t2_ms", "mean_item_ms", "max_item_dev_ms", "stream_ms", "hidden_during_stream", "screen", "dpr", "user_agent", "time_iso"];
   const csv = () => { const q = (v) => { v = v === undefined || v === null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
     return [HEAD.join(",")].concat(rows.map((r) => HEAD.map((h) => q(r[h])).join(","))).join("\n"); };
@@ -216,7 +216,7 @@
       const c1 = files.includes(tr.t1), c2 = files.includes(tr.t2);
       rows.push({ participant, session_id: sessionId, set: CFG.set, trial: isPractice ? k + 1 : mainIdx + 1, practice: isPractice ? 1 : 0, lag: tr.lag,
         t1_pos: tr.t1Pos + 1, t2_pos: tr.t2Pos + 1, t1_file: tr.t1, t2_file: tr.t2, t1_mirrored: tr.t1Mir ? 1 : 0, t2_mirrored: tr.t2Mir ? 1 : 0,
-        foils: tr.foils.join(";"), selected: files.join(";"), n_selected: files.length, correct_t1: c1 ? 1 : 0, correct_t2: c2 ? 1 : 0,
+        foils: tr.foils.join(";"), foils_mirrored: tr.foilMir.map((v) => (v ? 1 : 0)).join(";"), selected: files.join(";"), n_selected: files.length, correct_t1: c1 ? 1 : 0, correct_t2: c2 ? 1 : 0,
         false_alarms: r.chosen.filter((c) => c.kind === "foil").length, rt_ms: r.rt, frame_ms_target: CFG.frameMs, refresh_ms: refresh.toFixed(2),
         refreshes_per_item: st.per, t1_ms: st.t1.toFixed(1), t2_ms: st.t2.toFixed(1), mean_item_ms: st.mean.toFixed(1), max_item_dev_ms: st.maxDev.toFixed(1),
         stream_ms: st.total.toFixed(0), hidden_during_stream: st.hidden ? 1 : 0, screen: `${innerWidth}x${innerHeight}`, dpr: window.devicePixelRatio || 1,
