@@ -1,0 +1,4172 @@
+{
+"name": "ab_multi",
+"animals": [
+"duck",
+"rabbit",
+"cat",
+"squirrel"
+],
+"note": "Attentional-blink set: 128 good duck/rabbit anagrams (+ their single-animal controls) and the 63 species-pair anagrams rated good in the diamond review (duck/squirrel 24, rabbit/cat 15, duck/cat 12, cat/squirrel 9, rabbit/squirrel 3). a = upright reading (clockwise turn), b = reading after a 90 deg anticlockwise turn. Single-animal controls for cat and squirrel (pair \"single\"): same sampler with one prompt (scripts/animal_controls.py); answer pictures: ab_icons/.",
+"items": [
+{
+"id": "duck_squirrel:41",
+"file": "species_good/s200041_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:424",
+"file": "species_good/s200424_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:808",
+"file": "species_good/s500808_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:331",
+"file": "species_good/s200331_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_cat:659",
+"file": "species_good/s100659_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:198",
+"file": "species_good/s500198_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:86",
+"file": "species_good/s300086_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:372",
+"file": "species_good/s300372_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:906",
+"file": "species_good/s200906_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:761",
+"file": "species_good/s200761_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:51",
+"file": "species_good/s200051_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:468",
+"file": "species_good/s300468_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:402",
+"file": "species_good/s200402_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:127",
+"file": "species_good/s500127_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_cat:12",
+"file": "species_good/s100012_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_cat:300",
+"file": "species_good/s100300_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:575",
+"file": "species_good/s200575_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:261",
+"file": "species_good/s200261_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_cat:74",
+"file": "species_good/s100074_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:774",
+"file": "species_good/s200774_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_cat:225",
+"file": "species_good/s100225_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:88",
+"file": "species_good/s300088_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_cat:532",
+"file": "species_good/s100532_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:434",
+"file": "species_good/s200434_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:620",
+"file": "species_good/s200620_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:256",
+"file": "species_good/s200256_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:750",
+"file": "species_good/s200750_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:950",
+"file": "species_good/s300950_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_squirrel:227",
+"file": "species_good/s400227_bistable.png",
+"pair": "rabbit_squirrel",
+"a": "rabbit",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:72",
+"file": "species_good/s300072_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:173",
+"file": "species_good/s500173_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:164",
+"file": "species_good/s300164_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_squirrel:743",
+"file": "species_good/s400743_bistable.png",
+"pair": "rabbit_squirrel",
+"a": "rabbit",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:316",
+"file": "species_good/s200316_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_cat:136",
+"file": "species_good/s100136_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:658",
+"file": "species_good/s300658_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_cat:745",
+"file": "species_good/s100745_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:452",
+"file": "species_good/s300452_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:325",
+"file": "species_good/s500325_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:788",
+"file": "species_good/s300788_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_cat:630",
+"file": "species_good/s100630_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:58",
+"file": "species_good/s200058_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:375",
+"file": "species_good/s200375_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:424",
+"file": "species_good/s300424_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_cat:83",
+"file": "species_good/s100083_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:806",
+"file": "species_good/s300806_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:167",
+"file": "species_good/s500167_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:735",
+"file": "species_good/s300735_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:107",
+"file": "species_good/s200107_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:744",
+"file": "species_good/s200744_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:87",
+"file": "species_good/s200087_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:212",
+"file": "species_good/s300212_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:547",
+"file": "species_good/s200547_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:502",
+"file": "species_good/s200502_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "rabbit_cat:291",
+"file": "species_good/s300291_bistable.png",
+"pair": "rabbit_cat",
+"a": "rabbit",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "rabbit_squirrel:850",
+"file": "species_good/s400850_bistable.png",
+"pair": "rabbit_squirrel",
+"a": "rabbit",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:840",
+"file": "species_good/s500840_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:164",
+"file": "species_good/s500164_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:160",
+"file": "species_good/s200160_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "cat_squirrel:203",
+"file": "species_good/s500203_bistable.png",
+"pair": "cat_squirrel",
+"a": "cat",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_squirrel:722",
+"file": "species_good/s200722_bistable.png",
+"pair": "duck_squirrel",
+"a": "duck",
+"b": "squirrel",
+"type": "bistable"
+},
+{
+"id": "duck_cat:695",
+"file": "species_good/s100695_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_cat:495",
+"file": "species_good/s100495_bistable.png",
+"pair": "duck_cat",
+"a": "duck",
+"b": "cat",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10007",
+"file": "duck_rabbit/s10007_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10007:A",
+"file": "duck_rabbit/s10007_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10007:B",
+"file": "duck_rabbit/s10007_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10018",
+"file": "duck_rabbit/s10018_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10018:A",
+"file": "duck_rabbit/s10018_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10018:B",
+"file": "duck_rabbit/s10018_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10027",
+"file": "duck_rabbit/s10027_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10027:A",
+"file": "duck_rabbit/s10027_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10027:B",
+"file": "duck_rabbit/s10027_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10055",
+"file": "duck_rabbit/s10055_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10055:A",
+"file": "duck_rabbit/s10055_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10055:B",
+"file": "duck_rabbit/s10055_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10066",
+"file": "duck_rabbit/s10066_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10066:A",
+"file": "duck_rabbit/s10066_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10066:B",
+"file": "duck_rabbit/s10066_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10067",
+"file": "duck_rabbit/s10067_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10067:A",
+"file": "duck_rabbit/s10067_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10067:B",
+"file": "duck_rabbit/s10067_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10080",
+"file": "duck_rabbit/s10080_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10080:A",
+"file": "duck_rabbit/s10080_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10080:B",
+"file": "duck_rabbit/s10080_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10083",
+"file": "duck_rabbit/s10083_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10083:A",
+"file": "duck_rabbit/s10083_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10083:B",
+"file": "duck_rabbit/s10083_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10087",
+"file": "duck_rabbit/s10087_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10087:A",
+"file": "duck_rabbit/s10087_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10087:B",
+"file": "duck_rabbit/s10087_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10115",
+"file": "duck_rabbit/s10115_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10115:A",
+"file": "duck_rabbit/s10115_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10115:B",
+"file": "duck_rabbit/s10115_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10141",
+"file": "duck_rabbit/s10141_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10141:A",
+"file": "duck_rabbit/s10141_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10141:B",
+"file": "duck_rabbit/s10141_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10150",
+"file": "duck_rabbit/s10150_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10150:A",
+"file": "duck_rabbit/s10150_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10150:B",
+"file": "duck_rabbit/s10150_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10171",
+"file": "duck_rabbit/s10171_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10171:A",
+"file": "duck_rabbit/s10171_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10171:B",
+"file": "duck_rabbit/s10171_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10179",
+"file": "duck_rabbit/s10179_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10179:A",
+"file": "duck_rabbit/s10179_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10179:B",
+"file": "duck_rabbit/s10179_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10188",
+"file": "duck_rabbit/s10188_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10188:A",
+"file": "duck_rabbit/s10188_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10188:B",
+"file": "duck_rabbit/s10188_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10189",
+"file": "duck_rabbit/s10189_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10189:A",
+"file": "duck_rabbit/s10189_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10189:B",
+"file": "duck_rabbit/s10189_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10197",
+"file": "duck_rabbit/s10197_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10197:A",
+"file": "duck_rabbit/s10197_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10197:B",
+"file": "duck_rabbit/s10197_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10202",
+"file": "duck_rabbit/s10202_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10202:A",
+"file": "duck_rabbit/s10202_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10202:B",
+"file": "duck_rabbit/s10202_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10204",
+"file": "duck_rabbit/s10204_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10204:A",
+"file": "duck_rabbit/s10204_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10204:B",
+"file": "duck_rabbit/s10204_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10208",
+"file": "duck_rabbit/s10208_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10208:A",
+"file": "duck_rabbit/s10208_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10208:B",
+"file": "duck_rabbit/s10208_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10230",
+"file": "duck_rabbit/s10230_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10230:A",
+"file": "duck_rabbit/s10230_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10230:B",
+"file": "duck_rabbit/s10230_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10235",
+"file": "duck_rabbit/s10235_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10235:A",
+"file": "duck_rabbit/s10235_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10235:B",
+"file": "duck_rabbit/s10235_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10236",
+"file": "duck_rabbit/s10236_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10236:A",
+"file": "duck_rabbit/s10236_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10236:B",
+"file": "duck_rabbit/s10236_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10250",
+"file": "duck_rabbit/s10250_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10250:A",
+"file": "duck_rabbit/s10250_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10250:B",
+"file": "duck_rabbit/s10250_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10259",
+"file": "duck_rabbit/s10259_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10259:A",
+"file": "duck_rabbit/s10259_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10259:B",
+"file": "duck_rabbit/s10259_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10260",
+"file": "duck_rabbit/s10260_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10260:A",
+"file": "duck_rabbit/s10260_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10260:B",
+"file": "duck_rabbit/s10260_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10263",
+"file": "duck_rabbit/s10263_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10263:A",
+"file": "duck_rabbit/s10263_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10263:B",
+"file": "duck_rabbit/s10263_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10289",
+"file": "duck_rabbit/s10289_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10289:A",
+"file": "duck_rabbit/s10289_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10289:B",
+"file": "duck_rabbit/s10289_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10293",
+"file": "duck_rabbit/s10293_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10293:A",
+"file": "duck_rabbit/s10293_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10293:B",
+"file": "duck_rabbit/s10293_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10298",
+"file": "duck_rabbit/s10298_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10298:A",
+"file": "duck_rabbit/s10298_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10298:B",
+"file": "duck_rabbit/s10298_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10305",
+"file": "duck_rabbit/s10305_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10305:A",
+"file": "duck_rabbit/s10305_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10305:B",
+"file": "duck_rabbit/s10305_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10306",
+"file": "duck_rabbit/s10306_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10306:A",
+"file": "duck_rabbit/s10306_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10306:B",
+"file": "duck_rabbit/s10306_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10313",
+"file": "duck_rabbit/s10313_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10313:A",
+"file": "duck_rabbit/s10313_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10313:B",
+"file": "duck_rabbit/s10313_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10328",
+"file": "duck_rabbit/s10328_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10328:A",
+"file": "duck_rabbit/s10328_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10328:B",
+"file": "duck_rabbit/s10328_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10334",
+"file": "duck_rabbit/s10334_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10334:A",
+"file": "duck_rabbit/s10334_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10334:B",
+"file": "duck_rabbit/s10334_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10343",
+"file": "duck_rabbit/s10343_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10343:A",
+"file": "duck_rabbit/s10343_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10343:B",
+"file": "duck_rabbit/s10343_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10348",
+"file": "duck_rabbit/s10348_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10348:A",
+"file": "duck_rabbit/s10348_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10348:B",
+"file": "duck_rabbit/s10348_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10356",
+"file": "duck_rabbit/s10356_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10356:A",
+"file": "duck_rabbit/s10356_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10356:B",
+"file": "duck_rabbit/s10356_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10372",
+"file": "duck_rabbit/s10372_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10372:A",
+"file": "duck_rabbit/s10372_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10372:B",
+"file": "duck_rabbit/s10372_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10374",
+"file": "duck_rabbit/s10374_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10374:A",
+"file": "duck_rabbit/s10374_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10374:B",
+"file": "duck_rabbit/s10374_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10379",
+"file": "duck_rabbit/s10379_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10379:A",
+"file": "duck_rabbit/s10379_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10379:B",
+"file": "duck_rabbit/s10379_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10416",
+"file": "duck_rabbit/s10416_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10416:A",
+"file": "duck_rabbit/s10416_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10416:B",
+"file": "duck_rabbit/s10416_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10422",
+"file": "duck_rabbit/s10422_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10422:A",
+"file": "duck_rabbit/s10422_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10422:B",
+"file": "duck_rabbit/s10422_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10431",
+"file": "duck_rabbit/s10431_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10431:A",
+"file": "duck_rabbit/s10431_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10431:B",
+"file": "duck_rabbit/s10431_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10437",
+"file": "duck_rabbit/s10437_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10437:A",
+"file": "duck_rabbit/s10437_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10437:B",
+"file": "duck_rabbit/s10437_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10441",
+"file": "duck_rabbit/s10441_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10441:A",
+"file": "duck_rabbit/s10441_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10441:B",
+"file": "duck_rabbit/s10441_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10451",
+"file": "duck_rabbit/s10451_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10451:A",
+"file": "duck_rabbit/s10451_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10451:B",
+"file": "duck_rabbit/s10451_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10455",
+"file": "duck_rabbit/s10455_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10455:A",
+"file": "duck_rabbit/s10455_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10455:B",
+"file": "duck_rabbit/s10455_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10460",
+"file": "duck_rabbit/s10460_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10460:A",
+"file": "duck_rabbit/s10460_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10460:B",
+"file": "duck_rabbit/s10460_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10468",
+"file": "duck_rabbit/s10468_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10468:A",
+"file": "duck_rabbit/s10468_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10468:B",
+"file": "duck_rabbit/s10468_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10490",
+"file": "duck_rabbit/s10490_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10490:A",
+"file": "duck_rabbit/s10490_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10490:B",
+"file": "duck_rabbit/s10490_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10495",
+"file": "duck_rabbit/s10495_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10495:A",
+"file": "duck_rabbit/s10495_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10495:B",
+"file": "duck_rabbit/s10495_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10536",
+"file": "duck_rabbit/s10536_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10536:A",
+"file": "duck_rabbit/s10536_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10536:B",
+"file": "duck_rabbit/s10536_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10540",
+"file": "duck_rabbit/s10540_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10540:A",
+"file": "duck_rabbit/s10540_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10540:B",
+"file": "duck_rabbit/s10540_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10548",
+"file": "duck_rabbit/s10548_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10548:A",
+"file": "duck_rabbit/s10548_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10548:B",
+"file": "duck_rabbit/s10548_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10563",
+"file": "duck_rabbit/s10563_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10563:A",
+"file": "duck_rabbit/s10563_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10563:B",
+"file": "duck_rabbit/s10563_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10570",
+"file": "duck_rabbit/s10570_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10570:A",
+"file": "duck_rabbit/s10570_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10570:B",
+"file": "duck_rabbit/s10570_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10590",
+"file": "duck_rabbit/s10590_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10590:A",
+"file": "duck_rabbit/s10590_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10590:B",
+"file": "duck_rabbit/s10590_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10611",
+"file": "duck_rabbit/s10611_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10611:A",
+"file": "duck_rabbit/s10611_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10611:B",
+"file": "duck_rabbit/s10611_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10615",
+"file": "duck_rabbit/s10615_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10615:A",
+"file": "duck_rabbit/s10615_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10615:B",
+"file": "duck_rabbit/s10615_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10623",
+"file": "duck_rabbit/s10623_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10623:A",
+"file": "duck_rabbit/s10623_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10623:B",
+"file": "duck_rabbit/s10623_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10630",
+"file": "duck_rabbit/s10630_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10630:A",
+"file": "duck_rabbit/s10630_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10630:B",
+"file": "duck_rabbit/s10630_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10701",
+"file": "duck_rabbit/s10701_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10701:A",
+"file": "duck_rabbit/s10701_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10701:B",
+"file": "duck_rabbit/s10701_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10704",
+"file": "duck_rabbit/s10704_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10704:A",
+"file": "duck_rabbit/s10704_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10704:B",
+"file": "duck_rabbit/s10704_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10708",
+"file": "duck_rabbit/s10708_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10708:A",
+"file": "duck_rabbit/s10708_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10708:B",
+"file": "duck_rabbit/s10708_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10712",
+"file": "duck_rabbit/s10712_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10712:A",
+"file": "duck_rabbit/s10712_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10712:B",
+"file": "duck_rabbit/s10712_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10745",
+"file": "duck_rabbit/s10745_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10745:A",
+"file": "duck_rabbit/s10745_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10745:B",
+"file": "duck_rabbit/s10745_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10752",
+"file": "duck_rabbit/s10752_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10752:A",
+"file": "duck_rabbit/s10752_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10752:B",
+"file": "duck_rabbit/s10752_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10763",
+"file": "duck_rabbit/s10763_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10763:A",
+"file": "duck_rabbit/s10763_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10763:B",
+"file": "duck_rabbit/s10763_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10779",
+"file": "duck_rabbit/s10779_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10779:A",
+"file": "duck_rabbit/s10779_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10779:B",
+"file": "duck_rabbit/s10779_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10780",
+"file": "duck_rabbit/s10780_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10780:A",
+"file": "duck_rabbit/s10780_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10780:B",
+"file": "duck_rabbit/s10780_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10785",
+"file": "duck_rabbit/s10785_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10785:A",
+"file": "duck_rabbit/s10785_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10785:B",
+"file": "duck_rabbit/s10785_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10799",
+"file": "duck_rabbit/s10799_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10799:A",
+"file": "duck_rabbit/s10799_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10799:B",
+"file": "duck_rabbit/s10799_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10804",
+"file": "duck_rabbit/s10804_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10804:A",
+"file": "duck_rabbit/s10804_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10804:B",
+"file": "duck_rabbit/s10804_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10836",
+"file": "duck_rabbit/s10836_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10836:A",
+"file": "duck_rabbit/s10836_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10836:B",
+"file": "duck_rabbit/s10836_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10840",
+"file": "duck_rabbit/s10840_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10840:A",
+"file": "duck_rabbit/s10840_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10840:B",
+"file": "duck_rabbit/s10840_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10867",
+"file": "duck_rabbit/s10867_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10867:A",
+"file": "duck_rabbit/s10867_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10867:B",
+"file": "duck_rabbit/s10867_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10873",
+"file": "duck_rabbit/s10873_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10873:A",
+"file": "duck_rabbit/s10873_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10873:B",
+"file": "duck_rabbit/s10873_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10879",
+"file": "duck_rabbit/s10879_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10879:A",
+"file": "duck_rabbit/s10879_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10879:B",
+"file": "duck_rabbit/s10879_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10882",
+"file": "duck_rabbit/s10882_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10882:A",
+"file": "duck_rabbit/s10882_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10882:B",
+"file": "duck_rabbit/s10882_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10888",
+"file": "duck_rabbit/s10888_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10888:A",
+"file": "duck_rabbit/s10888_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10888:B",
+"file": "duck_rabbit/s10888_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10894",
+"file": "duck_rabbit/s10894_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10894:A",
+"file": "duck_rabbit/s10894_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10894:B",
+"file": "duck_rabbit/s10894_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10903",
+"file": "duck_rabbit/s10903_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10903:A",
+"file": "duck_rabbit/s10903_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10903:B",
+"file": "duck_rabbit/s10903_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10924",
+"file": "duck_rabbit/s10924_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10924:A",
+"file": "duck_rabbit/s10924_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10924:B",
+"file": "duck_rabbit/s10924_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10939",
+"file": "duck_rabbit/s10939_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10939:A",
+"file": "duck_rabbit/s10939_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10939:B",
+"file": "duck_rabbit/s10939_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10943",
+"file": "duck_rabbit/s10943_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10943:A",
+"file": "duck_rabbit/s10943_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10943:B",
+"file": "duck_rabbit/s10943_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10945",
+"file": "duck_rabbit/s10945_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10945:A",
+"file": "duck_rabbit/s10945_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10945:B",
+"file": "duck_rabbit/s10945_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10946",
+"file": "duck_rabbit/s10946_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10946:A",
+"file": "duck_rabbit/s10946_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10946:B",
+"file": "duck_rabbit/s10946_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:10978",
+"file": "duck_rabbit/s10978_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:10978:A",
+"file": "duck_rabbit/s10978_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:10978:B",
+"file": "duck_rabbit/s10978_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:12242",
+"file": "duck_rabbit/s12242_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:12242:A",
+"file": "duck_rabbit/s12242_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:12242:B",
+"file": "duck_rabbit/s12242_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:17507",
+"file": "duck_rabbit/s17507_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:17507:A",
+"file": "duck_rabbit/s17507_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:17507:B",
+"file": "duck_rabbit/s17507_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:17794",
+"file": "duck_rabbit/s17794_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:17794:A",
+"file": "duck_rabbit/s17794_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:17794:B",
+"file": "duck_rabbit/s17794_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:18400",
+"file": "duck_rabbit/s18400_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:18400:A",
+"file": "duck_rabbit/s18400_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:18400:B",
+"file": "duck_rabbit/s18400_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:18820",
+"file": "duck_rabbit/s18820_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:18820:A",
+"file": "duck_rabbit/s18820_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:18820:B",
+"file": "duck_rabbit/s18820_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:19172",
+"file": "duck_rabbit/s19172_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:19172:A",
+"file": "duck_rabbit/s19172_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:19172:B",
+"file": "duck_rabbit/s19172_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:19518",
+"file": "duck_rabbit/s19518_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:19518:A",
+"file": "duck_rabbit/s19518_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:19518:B",
+"file": "duck_rabbit/s19518_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:19641",
+"file": "duck_rabbit/s19641_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:19641:A",
+"file": "duck_rabbit/s19641_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:19641:B",
+"file": "duck_rabbit/s19641_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:20514",
+"file": "duck_rabbit/s20514_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:20514:A",
+"file": "duck_rabbit/s20514_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:20514:B",
+"file": "duck_rabbit/s20514_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50359",
+"file": "duck_rabbit/s50359_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50359:A",
+"file": "duck_rabbit/s50359_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50359:B",
+"file": "duck_rabbit/s50359_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50360",
+"file": "duck_rabbit/s50360_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50360:A",
+"file": "duck_rabbit/s50360_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50360:B",
+"file": "duck_rabbit/s50360_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50362",
+"file": "duck_rabbit/s50362_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50362:A",
+"file": "duck_rabbit/s50362_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50362:B",
+"file": "duck_rabbit/s50362_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50502",
+"file": "duck_rabbit/s50502_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50502:A",
+"file": "duck_rabbit/s50502_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50502:B",
+"file": "duck_rabbit/s50502_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50686",
+"file": "duck_rabbit/s50686_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50686:A",
+"file": "duck_rabbit/s50686_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50686:B",
+"file": "duck_rabbit/s50686_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50724",
+"file": "duck_rabbit/s50724_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50724:A",
+"file": "duck_rabbit/s50724_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50724:B",
+"file": "duck_rabbit/s50724_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50786",
+"file": "duck_rabbit/s50786_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50786:A",
+"file": "duck_rabbit/s50786_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50786:B",
+"file": "duck_rabbit/s50786_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:50982",
+"file": "duck_rabbit/s50982_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:50982:A",
+"file": "duck_rabbit/s50982_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:50982:B",
+"file": "duck_rabbit/s50982_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51004",
+"file": "duck_rabbit/s51004_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51004:A",
+"file": "duck_rabbit/s51004_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51004:B",
+"file": "duck_rabbit/s51004_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51248",
+"file": "duck_rabbit/s51248_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51248:A",
+"file": "duck_rabbit/s51248_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51248:B",
+"file": "duck_rabbit/s51248_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51287",
+"file": "duck_rabbit/s51287_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51287:A",
+"file": "duck_rabbit/s51287_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51287:B",
+"file": "duck_rabbit/s51287_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51444",
+"file": "duck_rabbit/s51444_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51444:A",
+"file": "duck_rabbit/s51444_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51444:B",
+"file": "duck_rabbit/s51444_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51759",
+"file": "duck_rabbit/s51759_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51759:A",
+"file": "duck_rabbit/s51759_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51759:B",
+"file": "duck_rabbit/s51759_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51786",
+"file": "duck_rabbit/s51786_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51786:A",
+"file": "duck_rabbit/s51786_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51786:B",
+"file": "duck_rabbit/s51786_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51876",
+"file": "duck_rabbit/s51876_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51876:A",
+"file": "duck_rabbit/s51876_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51876:B",
+"file": "duck_rabbit/s51876_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51884",
+"file": "duck_rabbit/s51884_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51884:A",
+"file": "duck_rabbit/s51884_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51884:B",
+"file": "duck_rabbit/s51884_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:51956",
+"file": "duck_rabbit/s51956_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:51956:A",
+"file": "duck_rabbit/s51956_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:51956:B",
+"file": "duck_rabbit/s51956_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:52050",
+"file": "duck_rabbit/s52050_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:52050:A",
+"file": "duck_rabbit/s52050_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:52050:B",
+"file": "duck_rabbit/s52050_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:52164",
+"file": "duck_rabbit/s52164_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:52164:A",
+"file": "duck_rabbit/s52164_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:52164:B",
+"file": "duck_rabbit/s52164_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:52698",
+"file": "duck_rabbit/s52698_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:52698:A",
+"file": "duck_rabbit/s52698_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:52698:B",
+"file": "duck_rabbit/s52698_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:52957",
+"file": "duck_rabbit/s52957_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:52957:A",
+"file": "duck_rabbit/s52957_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:52957:B",
+"file": "duck_rabbit/s52957_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:53222",
+"file": "duck_rabbit/s53222_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:53222:A",
+"file": "duck_rabbit/s53222_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:53222:B",
+"file": "duck_rabbit/s53222_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:53539",
+"file": "duck_rabbit/s53539_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:53539:A",
+"file": "duck_rabbit/s53539_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:53539:B",
+"file": "duck_rabbit/s53539_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:53838",
+"file": "duck_rabbit/s53838_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:53838:A",
+"file": "duck_rabbit/s53838_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:53838:B",
+"file": "duck_rabbit/s53838_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:53961",
+"file": "duck_rabbit/s53961_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:53961:A",
+"file": "duck_rabbit/s53961_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:53961:B",
+"file": "duck_rabbit/s53961_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:53977",
+"file": "duck_rabbit/s53977_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:53977:A",
+"file": "duck_rabbit/s53977_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:53977:B",
+"file": "duck_rabbit/s53977_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:54172",
+"file": "duck_rabbit/s54172_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:54172:A",
+"file": "duck_rabbit/s54172_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:54172:B",
+"file": "duck_rabbit/s54172_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:54332",
+"file": "duck_rabbit/s54332_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:54332:A",
+"file": "duck_rabbit/s54332_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:54332:B",
+"file": "duck_rabbit/s54332_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:54435",
+"file": "duck_rabbit/s54435_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:54435:A",
+"file": "duck_rabbit/s54435_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:54435:B",
+"file": "duck_rabbit/s54435_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "duck_rabbit:54725",
+"file": "duck_rabbit/s54725_bistable.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "bistable"
+},
+{
+"id": "duck_rabbit:54725:A",
+"file": "duck_rabbit/s54725_control_a.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "duck"
+},
+{
+"id": "duck_rabbit:54725:B",
+"file": "duck_rabbit/s54725_control_b.png",
+"pair": "duck_rabbit",
+"a": "duck",
+"b": "rabbit",
+"type": "control",
+"animal": "rabbit"
+},
+{
+"id": "single:cat_s022",
+"file": "single_animals/cat_s022.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s023",
+"file": "single_animals/cat_s023.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s000",
+"file": "single_animals/cat_s000.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s002",
+"file": "single_animals/cat_s002.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s003",
+"file": "single_animals/cat_s003.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s015",
+"file": "single_animals/cat_s015.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s004",
+"file": "single_animals/cat_s004.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s016",
+"file": "single_animals/cat_s016.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s009",
+"file": "single_animals/cat_s009.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s013",
+"file": "single_animals/cat_s013.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s019",
+"file": "single_animals/cat_s019.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s011",
+"file": "single_animals/cat_s011.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s010",
+"file": "single_animals/cat_s010.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s014",
+"file": "single_animals/cat_s014.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s017",
+"file": "single_animals/cat_s017.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s012",
+"file": "single_animals/cat_s012.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s008",
+"file": "single_animals/cat_s008.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s001",
+"file": "single_animals/cat_s001.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s005",
+"file": "single_animals/cat_s005.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s006",
+"file": "single_animals/cat_s006.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s007",
+"file": "single_animals/cat_s007.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s020",
+"file": "single_animals/cat_s020.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:cat_s018",
+"file": "single_animals/cat_s018.png",
+"pair": "single",
+"type": "control",
+"animal": "cat"
+},
+{
+"id": "single:squirrel_s022",
+"file": "single_animals/squirrel_s022.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s007",
+"file": "single_animals/squirrel_s007.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s006",
+"file": "single_animals/squirrel_s006.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s020",
+"file": "single_animals/squirrel_s020.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s002",
+"file": "single_animals/squirrel_s002.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s012",
+"file": "single_animals/squirrel_s012.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s005",
+"file": "single_animals/squirrel_s005.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s003",
+"file": "single_animals/squirrel_s003.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s001",
+"file": "single_animals/squirrel_s001.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s008",
+"file": "single_animals/squirrel_s008.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s016",
+"file": "single_animals/squirrel_s016.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s017",
+"file": "single_animals/squirrel_s017.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s004",
+"file": "single_animals/squirrel_s004.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s011",
+"file": "single_animals/squirrel_s011.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s014",
+"file": "single_animals/squirrel_s014.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s000",
+"file": "single_animals/squirrel_s000.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s015",
+"file": "single_animals/squirrel_s015.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s013",
+"file": "single_animals/squirrel_s013.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s019",
+"file": "single_animals/squirrel_s019.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s018",
+"file": "single_animals/squirrel_s018.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s010",
+"file": "single_animals/squirrel_s010.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s009",
+"file": "single_animals/squirrel_s009.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+},
+{
+"id": "single:squirrel_s023",
+"file": "single_animals/squirrel_s023.png",
+"pair": "single",
+"type": "control",
+"animal": "squirrel"
+}
+],
+"icons": {
+"cat": "ab_icons/cat.png",
+"duck": "ab_icons/duck.png",
+"rabbit": "ab_icons/rabbit.png",
+"squirrel": "ab_icons/squirrel.png"
+}
+}

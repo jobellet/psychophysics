@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>Two pictures in a rapid stream</title>
+<title>Animals in a rapid stream</title>
 <style>
   html, body { margin: 0; height: 100%; background: #fff; color: #111; overflow: hidden; overscroll-behavior: none;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -22,9 +22,12 @@
   canvas#stage { display: block; }
   #resp { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   #resp .q { font-size: clamp(15px, 2.4vh, 20px); text-align: center; padding: 0 10px; }
-  #grid { display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); gap: 8px; }
+  #grid { display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: auto; gap: 8px; }
   .cand { width: var(--cell); height: var(--cell); border: 3px solid #e5e7eb; border-radius: 12px; background: #fff; padding: 0; position: relative; cursor: pointer; }
   .cand img { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .cand.animal { height: auto; display: flex; flex-direction: column; align-items: center; }
+  .cand.animal img { width: var(--cell); height: var(--cell); object-fit: contain; }
+  .cand .lab { font-size: 16px; font-weight: 600; padding: 2px 0 4px; color: #111; }
   .cand img.mir { transform: scaleX(-1); }
   .cand.sel { border-color: #2563eb; background: #eff6ff; }
   .cand.sel::after { content: "\2713"; position: absolute; top: 4px; right: 8px; font-weight: 800; color: #2563eb; font-size: 22px; }
